@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T16:51:31Z",
- "scraped_at": "2026-11-27T23:44:05.784759",
+ "generated_at": "2026-11-28T19:40:13Z",
+ "scraped_at": "2026-11-28T12:39:50.672044",
  "total": 27,
  "scopes": {
   "unknown": 24,
@@ -14,7 +14,7 @@
    "price": "$4.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 4.99
   },
@@ -26,7 +26,7 @@
    "state": "AREA",
    "area_name": "participating US",
    "market": "US",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "participating_location_note": "Valid at participating US locations",
    "scope": "national",
    "price_value": 5.0
@@ -39,7 +39,7 @@
    "state": "AREA",
    "area_name": "participating US",
    "market": "US",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "participating_location_note": "Valid at participating US locations",
    "scope": "national",
    "price_value": 5.0
@@ -54,7 +54,7 @@
    "address": "11100 Sean Haggerty Dr",
    "market": "TX",
    "expiration": "12/01/2026",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "salon",
    "price_value": 6.99,
    "city_keys": [
@@ -67,7 +67,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -77,7 +77,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -87,7 +87,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -97,7 +97,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -107,7 +107,7 @@
    "price": "$8.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 8.99
   },
@@ -117,7 +117,7 @@
    "price": "$8.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 8.99
   },
@@ -127,7 +127,7 @@
    "price": "$9.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 9.99
   },
@@ -137,7 +137,7 @@
    "price": "$9.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 9.99
   },
@@ -147,7 +147,7 @@
    "price": "$9.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 9.99
   },
@@ -159,7 +159,7 @@
    "state": "AREA",
    "area_name": "participating CSRA",
    "market": "CSRA",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "participating_location_note": "Valid at participating locations in CSRA",
    "scope": "unknown",
    "price_value": 9.99
@@ -170,7 +170,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -180,7 +180,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -190,7 +190,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -200,7 +200,7 @@
    "price": "$11.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 11.99
   },
@@ -210,7 +210,7 @@
    "price": "$12.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 12.99
   },
@@ -220,7 +220,7 @@
    "price": "$12.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 12.99
   },
@@ -230,7 +230,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -240,7 +240,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -250,7 +250,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -260,7 +260,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -270,7 +270,7 @@
    "price": "$15.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 15.99
   },
@@ -280,7 +280,7 @@
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 17.99
   },
@@ -290,7 +290,7 @@
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-11-27",
+   "last_verified": "2026-11-28",
    "scope": "unknown",
    "price_value": 17.99
   }
