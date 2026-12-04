@@ -2107,12 +2107,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://greatclipsdeal.com/salons/ct/enfield</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://greatclipsdeal.com/salons/ct/groton</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -5467,6 +5461,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://greatclipsdeal.com/salons/ks/ft-leavenworth</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://greatclipsdeal.com/salons/ks/garden-city</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -5996,6 +5996,12 @@
   </url>
   <url>
     <loc>https://greatclipsdeal.com/salons/ma/ludlow</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://greatclipsdeal.com/salons/ma/marlborough</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -8629,6 +8635,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://greatclipsdeal.com/salons/nc/whitsett</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://greatclipsdeal.com/salons/nc/wilkesboro</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -10382,6 +10394,12 @@
   </url>
   <url>
     <loc>https://greatclipsdeal.com/salons/oh/south-lebanon</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://greatclipsdeal.com/salons/oh/south-point</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -13100,6 +13118,12 @@
   </url>
   <url>
     <loc>https://greatclipsdeal.com/salons/tx/leander</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://greatclipsdeal.com/salons/tx/levelland</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

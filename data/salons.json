@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-11-03T16:04:39Z",
+ "fetched_at": "2026-12-04T06:50:22Z",
  "source": "https://salons.greatclips.com/",
- "total_salons": 4302,
- "total_cities": 2561,
+ "total_salons": 4304,
+ "total_cities": 2565,
  "salons": [
   {
    "path": "us/ak/anchorage/1142-n-muldoon-rd",
@@ -352,11 +352,11 @@
    "lat": 33.35591,
    "lng": -86.844088,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8:30 AM - 7 PM",
+    "Tuesday": "8:30 AM - 7 PM",
+    "Wednesday": "8:30 AM - 7 PM",
+    "Thursday": "8:30 AM - 7 PM",
+    "Friday": "8:30 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -1933,7 +1933,7 @@
     "Thursday": "10 AM - 6 PM",
     "Friday": "10 AM - 6 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "12 PM - 5 PM"
+    "Sunday": "11 AM - 5 PM"
    }
   },
   {
@@ -2242,11 +2242,11 @@
    "lat": 35.249847,
    "lng": -91.697898,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "8:30 AM - 6:30 PM",
+    "Tuesday": "8:30 AM - 6:30 PM",
+    "Wednesday": "8:30 AM - 6:30 PM",
+    "Thursday": "8:30 AM - 6:30 PM",
+    "Friday": "8:30 AM - 6:30 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -2788,11 +2788,11 @@
    "lat": 33.348302,
    "lng": -111.857409,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -2914,11 +2914,11 @@
    "lat": 33.377408,
    "lng": -111.723059,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -2998,11 +2998,11 @@
    "lat": 33.351529,
    "lng": -111.689663,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -3037,8 +3037,8 @@
    "state": "AZ",
    "zip": "85298",
    "phone": "(480) 279-2020",
-   "lat": 33.232748,
-   "lng": -111.721498,
+   "lat": 33.232743,
+   "lng": -111.721522,
    "hours": {
     "Monday": "8 AM - 8 PM",
     "Tuesday": "8 AM - 8 PM",
@@ -3688,8 +3688,8 @@
    "state": "AZ",
    "zip": "85207",
    "phone": "(480) 325-3935",
-   "lat": 33.465576,
-   "lng": -111.682287,
+   "lat": 33.465671,
+   "lng": -111.682178,
    "hours": {
     "Monday": "8 AM - 7 PM",
     "Tuesday": "8 AM - 7 PM",
@@ -4927,8 +4927,8 @@
    "state": "AZ",
    "zip": "85379",
    "phone": "(623) 214-3611",
-   "lat": 33.60809,
-   "lng": -112.392649,
+   "lat": 33.608079,
+   "lng": -112.392057,
    "hours": {
     "Monday": "8 AM - 8 PM",
     "Tuesday": "8 AM - 8 PM",
@@ -5560,11 +5560,11 @@
    "lat": 37.963124,
    "lng": -121.732964,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -5938,13 +5938,13 @@
    "lat": 34.162447,
    "lng": -118.314581,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
-    "Sunday": "9 AM - 6 PM"
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "8 AM - 6 PM"
    }
   },
   {
@@ -6148,11 +6148,11 @@
    "lat": 32.616125,
    "lng": -117.026454,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 7 PM"
    }
@@ -6190,11 +6190,11 @@
    "lat": 32.638427,
    "lng": -117.04979,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7:30 PM",
+    "Tuesday": "9 AM - 7:30 PM",
+    "Wednesday": "9 AM - 7:30 PM",
+    "Thursday": "9 AM - 7:30 PM",
+    "Friday": "9 AM - 7:30 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 7 PM"
    }
@@ -6211,11 +6211,11 @@
    "lat": 32.648836,
    "lng": -116.96616,
    "hours": {
-    "Monday": "8 AM - 9 PM",
-    "Tuesday": "8 AM - 9 PM",
-    "Wednesday": "8 AM - 9 PM",
-    "Thursday": "8 AM - 9 PM",
-    "Friday": "8 AM - 9 PM",
+    "Monday": "8 AM - 8:30 PM",
+    "Tuesday": "8 AM - 8:30 PM",
+    "Wednesday": "8 AM - 8:30 PM",
+    "Thursday": "8 AM - 8:30 PM",
+    "Friday": "8 AM - 8:30 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "8 AM - 7 PM"
    }
@@ -6274,11 +6274,11 @@
    "lat": 37.95248,
    "lng": -121.954299,
    "hours": {
-    "Monday": "8:30 AM - 7 PM",
-    "Tuesday": "8:30 AM - 7 PM",
-    "Wednesday": "8:30 AM - 7 PM",
-    "Thursday": "8:30 AM - 7 PM",
-    "Friday": "8:30 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -6547,11 +6547,11 @@
    "lat": 37.901084,
    "lng": -122.30025,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -7240,13 +7240,13 @@
    "lat": 34.42636,
    "lng": -117.372006,
    "hours": {
-    "Monday": "9 AM - 5 PM",
-    "Tuesday": "9 AM - 5 PM",
-    "Wednesday": "9 AM - 5 PM",
-    "Thursday": "9 AM - 5 PM",
-    "Friday": "9 AM - 5 PM",
-    "Saturday": "9 AM - 5 PM",
-    "Sunday": "9 AM - 5 PM"
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "8 AM - 6 PM"
    }
   },
   {
@@ -7345,11 +7345,11 @@
    "lat": 32.583614,
    "lng": -117.115656,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7:30 PM",
+    "Tuesday": "9 AM - 7:30 PM",
+    "Wednesday": "9 AM - 7:30 PM",
+    "Thursday": "9 AM - 7:30 PM",
+    "Friday": "9 AM - 7:30 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "8 AM - 7 PM"
    }
@@ -7434,8 +7434,8 @@
     "Wednesday": "9 AM - 6 PM",
     "Thursday": "9 AM - 6 PM",
     "Friday": "9 AM - 6 PM",
-    "Saturday": "8 AM - 6 PM",
-    "Sunday": "8 AM - 6 PM"
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "9 AM - 6 PM"
    }
   },
   {
@@ -7450,11 +7450,11 @@
    "lat": 32.747692,
    "lng": -116.960617,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "8 AM - 7 PM"
    }
@@ -7534,11 +7534,11 @@
    "lat": 37.89185,
    "lng": -122.122041,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -7749,8 +7749,8 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 5 PM",
-    "Sunday": "8 AM - 3:30 PM"
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "8 AM - 6 PM"
    }
   },
   {
@@ -8374,12 +8374,12 @@
    "lat": 33.207464,
    "lng": -117.288179,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 7 PM",
     "Sunday": "9 AM - 6 PM"
    }
   },
@@ -9266,6 +9266,27 @@
    }
   },
   {
+   "path": "us/ca/rocklin/920-university-ave",
+   "url": "https://salons.greatclips.com/us/ca/rocklin/920-university-ave",
+   "country": "US",
+   "street": "920 University Ave",
+   "city": "Rocklin",
+   "state": "CA",
+   "zip": "95765",
+   "phone": "(916) 303-2093",
+   "lat": 38.830921,
+   "lng": -121.294833,
+   "hours": {
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "9 AM - 6 PM"
+   }
+  },
+  {
    "path": "us/ca/rohnert-park/360-rohnert-park-expy-w",
    "url": "https://salons.greatclips.com/us/ca/rohnert-park/360-rohnert-park-expy-w",
    "country": "US",
@@ -9828,7 +9849,7 @@
     "Wednesday": "9 AM - 8 PM",
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
-    "Saturday": "9 AM - 8 PM",
+    "Saturday": "9 AM - 7 PM",
     "Sunday": "9 AM - 6 PM"
    }
   },
@@ -9844,11 +9865,11 @@
    "lat": 32.581941,
    "lng": -117.033282,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 7 PM"
    }
@@ -10075,11 +10096,11 @@
    "lat": 37.220617,
    "lng": -121.862001,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -10899,8 +10920,8 @@
     "Wednesday": "9 AM - 8 PM",
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
-    "Saturday": "9 AM - 7 PM",
-    "Sunday": "9 AM - 7 PM"
+    "Saturday": "8 AM - 7 PM",
+    "Sunday": "8 AM - 7 PM"
    }
   },
   {
@@ -11440,11 +11461,11 @@
    "lat": 39.651277,
    "lng": -104.769662,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -11503,11 +11524,11 @@
    "lat": 39.600801,
    "lng": -104.710025,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -11566,11 +11587,11 @@
    "lat": 39.592931,
    "lng": -104.806383,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -12637,11 +12658,11 @@
    "lat": 40.079041,
    "lng": -104.803236,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -12742,11 +12763,11 @@
    "lat": 39.72289,
    "lng": -105.193357,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -13760,27 +13781,6 @@
    }
   },
   {
-   "path": "us/ct/enfield/130-elm-st",
-   "url": "https://salons.greatclips.com/us/ct/enfield/130-elm-st",
-   "country": "US",
-   "street": "130 Elm St",
-   "city": "Enfield",
-   "state": "CT",
-   "zip": "06082",
-   "phone": "(860) 253-0020",
-   "lat": 41.997734,
-   "lng": -72.576897,
-   "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
-    "Saturday": "9 AM - 6 PM",
-    "Sunday": "9 AM - 5 PM"
-   }
-  },
-  {
    "path": "us/ct/groton/985-poquonnock-road",
    "url": "https://salons.greatclips.com/us/ct/groton/985-poquonnock-road",
    "country": "US",
@@ -14149,12 +14149,12 @@
    "lat": 39.158591,
    "lng": -75.557606,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 5 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -14275,13 +14275,13 @@
    "lat": 39.305712,
    "lng": -75.610767,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 5 PM"
+    "Monday": "9 AM - 5 PM",
+    "Tuesday": "9 AM - 5 PM",
+    "Wednesday": "9 AM - 5 PM",
+    "Thursday": "9 AM - 5 PM",
+    "Friday": "9 AM - 5 PM",
+    "Sunday": "9 AM - 5 PM",
+    "Saturday": "8 AM - 5 PM"
    }
   },
   {
@@ -14659,7 +14659,7 @@
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "9:30 AM - 4:30 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -14821,13 +14821,13 @@
    "lat": 28.531605,
    "lng": -82.514942,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 7:30 PM",
+    "Tuesday": "9 AM - 7:30 PM",
+    "Wednesday": "9 AM - 7:30 PM",
+    "Thursday": "9 AM - 7:30 PM",
+    "Friday": "9 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "12 PM - 5 PM"
+    "Sunday": "11 AM - 5 PM"
    }
   },
   {
@@ -14989,11 +14989,11 @@
    "lat": 28.303806,
    "lng": -81.570402,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -15309,8 +15309,8 @@
     "Wednesday": "9 AM - 7:30 PM",
     "Thursday": "9 AM - 7:30 PM",
     "Friday": "9 AM - 7:30 PM",
-    "Sunday": "9 AM - 7:30 PM",
-    "Saturday": "9 AM - 6 PM"
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -15409,11 +15409,11 @@
    "lat": 28.907387,
    "lng": -81.246978,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -16039,13 +16039,13 @@
    "lat": 28.32969,
    "lng": -82.66694,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8 AM - 7:30 PM",
+    "Tuesday": "8 AM - 7:30 PM",
+    "Wednesday": "8 AM - 7:30 PM",
+    "Thursday": "8 AM - 7:30 PM",
+    "Friday": "8 AM - 7:30 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "12 PM - 5 PM"
+    "Sunday": "11 AM - 5 PM"
    }
   },
   {
@@ -16438,11 +16438,11 @@
    "lat": 28.340159,
    "lng": -81.408603,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -17215,11 +17215,11 @@
    "lat": 26.067396,
    "lng": -81.700649,
    "hours": {
-    "Monday": "8:30 AM - 5 PM",
-    "Tuesday": "8:30 AM - 5 PM",
-    "Wednesday": "8:30 AM - 5 PM",
-    "Thursday": "8:30 AM - 5 PM",
-    "Friday": "8:30 AM - 5 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 5:30 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -17299,11 +17299,11 @@
    "lat": 26.212142,
    "lng": -81.771746,
    "hours": {
-    "Monday": "8:30 AM - 6 PM",
-    "Tuesday": "8:30 AM - 6 PM",
-    "Wednesday": "8:30 AM - 6 PM",
-    "Thursday": "8:30 AM - 6 PM",
-    "Friday": "8:30 AM - 6 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 5:30 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -17341,11 +17341,11 @@
    "lat": 26.137319,
    "lng": -81.748084,
    "hours": {
-    "Monday": "8:30 AM - 6 PM",
-    "Tuesday": "8:30 AM - 6 PM",
-    "Wednesday": "8:30 AM - 6 PM",
-    "Thursday": "8:30 AM - 6 PM",
-    "Friday": "8:30 AM - 6 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 5:30 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -17362,11 +17362,11 @@
    "lat": 26.155057,
    "lng": -81.721909,
    "hours": {
-    "Monday": "8:30 AM - 5 PM",
-    "Tuesday": "8:30 AM - 5 PM",
-    "Wednesday": "8:30 AM - 5 PM",
-    "Thursday": "8:30 AM - 5 PM",
-    "Friday": "8:30 AM - 5 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 5:30 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -17404,13 +17404,13 @@
    "lat": 28.283257,
    "lng": -82.677771,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8 AM - 7:30 PM",
+    "Tuesday": "8 AM - 7:30 PM",
+    "Wednesday": "8 AM - 7:30 PM",
+    "Thursday": "8 AM - 7:30 PM",
+    "Friday": "8 AM - 7:30 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "12 PM - 5 PM"
+    "Sunday": "11 AM - 5 PM"
    }
   },
   {
@@ -19315,13 +19315,13 @@
    "lat": 28.458072,
    "lng": -82.628868,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 7:30 PM",
+    "Tuesday": "9 AM - 7:30 PM",
+    "Wednesday": "9 AM - 7:30 PM",
+    "Thursday": "9 AM - 7:30 PM",
+    "Friday": "9 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "12 PM - 5 PM"
+    "Sunday": "11 AM - 5 PM"
    }
   },
   {
@@ -19819,11 +19819,11 @@
    "lat": 28.784415,
    "lng": -81.750948,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -20288,6 +20288,27 @@
     "Friday": "8 AM - 8 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
+   }
+  },
+  {
+   "path": "us/fl/winter-haven/4279-dundee-rd",
+   "url": "https://salons.greatclips.com/us/fl/winter-haven/4279-dundee-rd",
+   "country": "US",
+   "street": "4279 Dundee Rd",
+   "city": "Winter Haven",
+   "state": "FL",
+   "zip": "33884",
+   "phone": "(863) 360-4260",
+   "lat": 28.023515,
+   "lng": -81.662864,
+   "hours": {
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -21793,11 +21814,11 @@
    "lat": 34.073427,
    "lng": -83.915333,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -22171,11 +22192,11 @@
    "lat": 34.54983,
    "lng": -83.282631,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "12 PM - 5 PM"
    }
@@ -22570,11 +22591,11 @@
    "lat": 33.886965,
    "lng": -84.742698,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -22696,11 +22717,11 @@
    "lat": 33.992895,
    "lng": -84.599449,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -23326,13 +23347,13 @@
    "lat": 33.392951,
    "lng": -84.760496,
    "hours": {
-    "Monday": "8:30 AM - 7 PM",
-    "Tuesday": "8:30 AM - 7 PM",
-    "Wednesday": "8:30 AM - 7 PM",
-    "Thursday": "8:30 AM - 7 PM",
-    "Friday": "8:30 AM - 7 PM",
-    "Saturday": "8:30 AM - 6 PM",
-    "Sunday": "10 AM - 6 PM"
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -23347,13 +23368,13 @@
    "lat": 33.378096,
    "lng": -84.751751,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
-    "Sunday": "11 AM - 5 PM"
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -23704,11 +23725,11 @@
    "lat": 34.061786,
    "lng": -84.422306,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -24355,11 +24376,11 @@
    "lat": 34.086611,
    "lng": -84.485354,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -25825,12 +25846,12 @@
    "lat": 43.667341,
    "lng": -116.278948,
    "hours": {
-    "Monday": "9 AM - 5:30 PM",
-    "Tuesday": "9 AM - 5:30 PM",
-    "Wednesday": "9 AM - 5:30 PM",
-    "Thursday": "9 AM - 5:30 PM",
-    "Friday": "9 AM - 5:30 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -25909,11 +25930,11 @@
    "lat": 43.633247,
    "lng": -116.643271,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -26649,7 +26670,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -26985,7 +27006,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -27300,7 +27321,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -27421,11 +27442,11 @@
    "lat": 39.817497,
    "lng": -88.882672,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -28324,13 +28345,13 @@
    "lat": 41.87904,
    "lng": -88.018623,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "10 AM - 4 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -29038,11 +29059,11 @@
    "lat": 41.60353,
    "lng": -87.846712,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -29127,7 +29148,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -29883,7 +29904,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -30198,7 +30219,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -30340,11 +30361,11 @@
    "lat": 38.872041,
    "lng": -90.069917,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -30850,7 +30871,7 @@
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 5:30 PM"
+    "Sunday": "9 AM - 5 PM"
    }
   },
   {
@@ -31138,11 +31159,11 @@
    "lat": 38.012749,
    "lng": -87.576238,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -31936,11 +31957,11 @@
    "lat": 39.904288,
    "lng": -86.084235,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -33941,6 +33962,27 @@
    }
   },
   {
+   "path": "us/ks/ft-leavenworth/330-kansas-ave-bldg-700",
+   "url": "https://salons.greatclips.com/us/ks/ft-leavenworth/330-kansas-ave-bldg-700",
+   "country": "US",
+   "street": "330 Kansas Ave, Bldg 700",
+   "city": "Ft Leavenworth",
+   "state": "KS",
+   "zip": "66027",
+   "phone": "(913) 417-2662",
+   "lat": 39.338344,
+   "lng": -94.920324,
+   "hours": {
+    "Monday": "8 AM - 6 PM",
+    "Tuesday": "8 AM - 6 PM",
+    "Wednesday": "8 AM - 6 PM",
+    "Thursday": "8 AM - 6 PM",
+    "Friday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "9 AM - 5 PM"
+   }
+  },
+  {
    "path": "us/ks/garden-city/1660-larue-rd",
    "url": "https://salons.greatclips.com/us/ks/garden-city/1660-larue-rd",
    "country": "US",
@@ -34624,11 +34666,11 @@
    "lat": 38.989032,
    "lng": -94.609174,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -34645,11 +34687,11 @@
    "lat": 39.038825,
    "lng": -94.640242,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -34687,11 +34729,11 @@
    "lat": 38.785134,
    "lng": -97.612974,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -34735,7 +34777,7 @@
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 5 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -35044,11 +35086,11 @@
    "lat": 38.483451,
    "lng": -82.657758,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -36094,11 +36136,11 @@
    "lat": 38.189745,
    "lng": -85.565351,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -37108,7 +37150,7 @@
     "Thursday": "9 AM - 6 PM",
     "Friday": "9 AM - 6 PM",
     "Saturday": "9 AM - 5 PM",
-    "Sunday": "10 AM - 4 PM"
+    "Sunday": "12 AM - 12 AM"
    }
   },
   {
@@ -37238,6 +37280,27 @@
    }
   },
   {
+   "path": "us/ma/marlborough/197-boston-post-rd-w",
+   "url": "https://salons.greatclips.com/us/ma/marlborough/197-boston-post-rd-w",
+   "country": "US",
+   "street": "197 Boston Post Rd W",
+   "city": "Marlborough",
+   "state": "MA",
+   "zip": "01752",
+   "phone": "(508) 683-9474",
+   "lat": 42.340417,
+   "lng": -71.590562,
+   "hours": {
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "8 AM - 5 PM"
+   }
+  },
+  {
    "path": "us/ma/mashpee/28-bates-rd",
    "url": "https://salons.greatclips.com/us/ma/mashpee/28-bates-rd",
    "country": "US",
@@ -37359,8 +37422,8 @@
     "Wednesday": "9 AM - 5 PM",
     "Thursday": "9 AM - 5 PM",
     "Friday": "9 AM - 5 PM",
-    "Sunday": "9 AM - 5 PM",
-    "Saturday": "9 AM - 2 PM"
+    "Saturday": "9 AM - 5 PM",
+    "Sunday": "9 AM - 5 PM"
    }
   },
   {
@@ -37380,7 +37443,7 @@
     "Wednesday": "9 AM - 5 PM",
     "Thursday": "9 AM - 5 PM",
     "Friday": "9 AM - 5 PM",
-    "Saturday": "9 AM - 2 PM",
+    "Saturday": "9 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
   },
@@ -37837,11 +37900,11 @@
    "lat": 39.606201,
    "lng": -75.791365,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "9 AM - 5 PM",
+    "Tuesday": "9 AM - 5 PM",
+    "Wednesday": "9 AM - 5 PM",
+    "Thursday": "9 AM - 5 PM",
+    "Friday": "9 AM - 5 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -38404,11 +38467,11 @@
    "lat": 42.97304,
    "lng": -85.912919,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -38703,7 +38766,7 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "8 AM - 3 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
   },
@@ -38803,11 +38866,11 @@
    "lat": 42.795811,
    "lng": -85.507866,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -38824,11 +38887,11 @@
    "lat": 42.320015,
    "lng": -83.48507,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39097,13 +39160,13 @@
    "lat": 41.936218,
    "lng": -84.964595,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "12 AM - 12 AM"
    }
   },
   {
@@ -39139,11 +39202,11 @@
    "lat": 42.603488,
    "lng": -83.447635,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39223,11 +39286,11 @@
    "lat": 42.30321,
    "lng": -83.260549,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39517,11 +39580,11 @@
    "lat": 42.994628,
    "lng": -85.593062,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39643,11 +39706,11 @@
    "lat": 42.84219,
    "lng": -85.62541,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39685,11 +39748,11 @@
    "lat": 42.884183,
    "lng": -85.73976,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -39706,11 +39769,11 @@
    "lat": 43.176566,
    "lng": -85.285949,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -39753,7 +39816,7 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 5 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -39775,7 +39838,7 @@
     "Thursday": "10 AM - 6 PM",
     "Friday": "10 AM - 6 PM",
     "Saturday": "8 AM - 4 PM",
-    "Sunday": "12 AM - 12 AM"
+    "Sunday": "9 AM - 2 PM"
    }
   },
   {
@@ -40042,11 +40105,11 @@
    "lat": 42.941211,
    "lng": -85.07671,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -40378,11 +40441,11 @@
    "lat": 42.396946,
    "lng": -83.350105,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -40588,11 +40651,11 @@
    "lat": 43.581224,
    "lng": -84.76836,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -40714,11 +40777,11 @@
    "lat": 42.725294,
    "lng": -84.413823,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -40756,11 +40819,11 @@
    "lat": 45.348932,
    "lng": -84.966934,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -40783,7 +40846,7 @@
     "Thursday": "10 AM - 6 PM",
     "Friday": "10 AM - 6 PM",
     "Saturday": "8 AM - 4 PM",
-    "Sunday": "9 AM - 2 PM"
+    "Sunday": "12 AM - 12 AM"
    }
   },
   {
@@ -40987,13 +41050,13 @@
    "lat": 42.641575,
    "lng": -83.20055,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "10 AM - 5 PM"
+    "Sunday": "10 AM - 4 PM"
    }
   },
   {
@@ -41239,12 +41302,12 @@
    "lat": 42.645357,
    "lng": -83.033773,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 4 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
+    "Saturday": "9 AM - 7 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -41349,8 +41412,8 @@
     "Wednesday": "10 AM - 6 PM",
     "Thursday": "10 AM - 6 PM",
     "Friday": "10 AM - 6 PM",
-    "Saturday": "9 AM - 5 PM",
-    "Sunday": "12 AM - 12 AM"
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "9 AM - 2 PM"
    }
   },
   {
@@ -41617,11 +41680,11 @@
    "lat": 42.715004,
    "lng": -83.029356,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -41680,11 +41743,11 @@
    "lat": 42.67224,
    "lng": -85.658054,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -41722,11 +41785,11 @@
    "lat": 42.310178,
    "lng": -83.351931,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -41795,27 +41858,6 @@
    }
   },
   {
-   "path": "us/mi/wyoming/1266-b-28th-st-sw",
-   "url": "https://salons.greatclips.com/us/mi/wyoming/1266-b-28th-st-sw",
-   "country": "US",
-   "street": "1266-B 28th St SW",
-   "city": "Wyoming",
-   "state": "MI",
-   "zip": "49509",
-   "phone": "(616) 403-9505",
-   "lat": 42.913279,
-   "lng": -85.69775,
-   "hours": {
-    "Monday": "9 AM - 5 PM",
-    "Tuesday": "9 AM - 5 PM",
-    "Wednesday": "9 AM - 5 PM",
-    "Thursday": "9 AM - 5 PM",
-    "Friday": "9 AM - 5 PM",
-    "Saturday": "8 AM - 5 PM",
-    "Sunday": "12 AM - 12 AM"
-   }
-  },
-  {
    "path": "us/mi/wyoming/2355-health-dr-sw",
    "url": "https://salons.greatclips.com/us/mi/wyoming/2355-health-dr-sw",
    "country": "US",
@@ -41848,11 +41890,11 @@
    "lat": 42.866426,
    "lng": -85.666996,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -41911,11 +41953,11 @@
    "lat": 45.233044,
    "lng": -93.661583,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8 AM - 7:30 PM",
+    "Tuesday": "8 AM - 7:30 PM",
+    "Wednesday": "8 AM - 7:30 PM",
+    "Thursday": "8 AM - 7:30 PM",
+    "Friday": "8 AM - 7:30 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -41932,11 +41974,11 @@
    "lat": 45.848155,
    "lng": -95.385983,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -42352,11 +42394,11 @@
    "lat": 44.776894,
    "lng": -93.275931,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -42436,11 +42478,11 @@
    "lat": 44.82909,
    "lng": -93.598161,
    "hours": {
-    "Monday": "10 AM - 7 PM",
-    "Tuesday": "10 AM - 7 PM",
-    "Wednesday": "10 AM - 7 PM",
-    "Thursday": "10 AM - 7 PM",
-    "Friday": "10 AM - 7 PM",
+    "Monday": "10 AM - 8 PM",
+    "Tuesday": "10 AM - 8 PM",
+    "Wednesday": "10 AM - 8 PM",
+    "Thursday": "10 AM - 8 PM",
+    "Friday": "10 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -42527,27 +42569,6 @@
     "Friday": "10 AM - 5 PM",
     "Saturday": "9 AM - 4 PM",
     "Sunday": "12 AM - 12 AM"
-   }
-  },
-  {
-   "path": "us/mn/cottage-grove/7430-80th-st",
-   "url": "https://salons.greatclips.com/us/mn/cottage-grove/7430-80th-st",
-   "country": "US",
-   "street": "7430 80th St",
-   "city": "Cottage Grove",
-   "state": "MN",
-   "zip": "55016",
-   "phone": "(651) 459-0613",
-   "lat": 44.834102,
-   "lng": -92.956561,
-   "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -42772,11 +42793,11 @@
    "lat": 44.911385,
    "lng": -93.353187,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43045,11 +43066,11 @@
    "lat": 45.164938,
    "lng": -93.016037,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43108,11 +43129,11 @@
    "lat": 44.716711,
    "lng": -93.172432,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "8:30 AM - 7 PM",
+    "Tuesday": "8:30 AM - 7 PM",
+    "Wednesday": "8:30 AM - 7 PM",
+    "Thursday": "8:30 AM - 7 PM",
+    "Friday": "8:30 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43129,11 +43150,11 @@
    "lat": 44.694075,
    "lng": -93.215104,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43276,12 +43297,12 @@
    "lat": 45.014614,
    "lng": -93.019317,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -43318,11 +43339,11 @@
    "lat": 45.045579,
    "lng": -93.530502,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43344,7 +43365,7 @@
     "Wednesday": "10 AM - 7 PM",
     "Thursday": "10 AM - 7 PM",
     "Friday": "10 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Saturday": "9 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -43381,11 +43402,11 @@
    "lat": 44.973581,
    "lng": -93.421854,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "8 AM - 6 PM",
+    "Tuesday": "8 AM - 6 PM",
+    "Wednesday": "8 AM - 6 PM",
+    "Thursday": "8 AM - 6 PM",
+    "Friday": "8 AM - 6 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 2 PM"
    }
@@ -43402,11 +43423,11 @@
    "lat": 44.933937,
    "lng": -93.424421,
    "hours": {
-    "Monday": "10 AM - 7 PM",
-    "Tuesday": "10 AM - 7 PM",
-    "Wednesday": "10 AM - 7 PM",
-    "Thursday": "10 AM - 7 PM",
-    "Friday": "10 AM - 7 PM",
+    "Monday": "10 AM - 8 PM",
+    "Tuesday": "10 AM - 8 PM",
+    "Wednesday": "10 AM - 8 PM",
+    "Thursday": "10 AM - 8 PM",
+    "Friday": "10 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -43528,11 +43549,11 @@
    "lat": 44.542924,
    "lng": -93.564406,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "8 AM - 4 PM"
    }
@@ -43675,11 +43696,11 @@
    "lat": 44.994561,
    "lng": -93.503355,
    "hours": {
-    "Monday": "10 AM - 7 PM",
-    "Tuesday": "10 AM - 7 PM",
-    "Wednesday": "10 AM - 7 PM",
-    "Thursday": "10 AM - 7 PM",
-    "Friday": "10 AM - 7 PM",
+    "Monday": "10 AM - 8 PM",
+    "Tuesday": "10 AM - 8 PM",
+    "Wednesday": "10 AM - 8 PM",
+    "Thursday": "10 AM - 8 PM",
+    "Friday": "10 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -43696,11 +43717,11 @@
    "lat": 45.031182,
    "lng": -93.446714,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43717,12 +43738,12 @@
    "lat": 45.03486,
    "lng": -93.407989,
    "hours": {
-    "Monday": "8:30 AM - 7:30 PM",
-    "Tuesday": "8:30 AM - 7:30 PM",
-    "Wednesday": "8:30 AM - 7:30 PM",
-    "Thursday": "8:30 AM - 7:30 PM",
-    "Friday": "8:30 AM - 7:30 PM",
-    "Saturday": "8:30 AM - 5:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
   },
@@ -43780,11 +43801,11 @@
    "lat": 44.565972,
    "lng": -92.585901,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -43927,11 +43948,11 @@
    "lat": 44.729954,
    "lng": -93.140987,
    "hours": {
-    "Monday": "8 AM - 7:30 PM",
-    "Tuesday": "8 AM - 7:30 PM",
-    "Wednesday": "8 AM - 7:30 PM",
-    "Thursday": "8 AM - 7:30 PM",
-    "Friday": "8 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -43990,11 +44011,11 @@
    "lat": 45.039971,
    "lng": -93.219164,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -44137,11 +44158,11 @@
    "lat": 44.746808,
    "lng": -93.383136,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -44158,11 +44179,11 @@
    "lat": 44.780766,
    "lng": -93.509901,
    "hours": {
-    "Monday": "8 AM - 7:30 PM",
-    "Tuesday": "8 AM - 7:30 PM",
-    "Wednesday": "8 AM - 7:30 PM",
-    "Thursday": "8 AM - 7:30 PM",
-    "Friday": "8 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -44221,11 +44242,11 @@
    "lat": 44.936884,
    "lng": -93.38336,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -44326,11 +44347,11 @@
    "lat": 44.836327,
    "lng": -93.798534,
    "hours": {
-    "Monday": "10 AM - 7 PM",
-    "Tuesday": "10 AM - 7 PM",
-    "Wednesday": "10 AM - 7 PM",
-    "Thursday": "10 AM - 7 PM",
-    "Friday": "10 AM - 7 PM",
+    "Monday": "10 AM - 8 PM",
+    "Tuesday": "10 AM - 8 PM",
+    "Wednesday": "10 AM - 8 PM",
+    "Thursday": "10 AM - 8 PM",
+    "Friday": "10 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -44431,11 +44452,11 @@
    "lat": 44.034995,
    "lng": -91.618791,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 5 PM",
+    "Tuesday": "9 AM - 5 PM",
+    "Wednesday": "9 AM - 5 PM",
+    "Thursday": "9 AM - 5 PM",
+    "Friday": "9 AM - 5 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "12 AM - 12 AM"
    }
@@ -44578,11 +44599,11 @@
    "lat": 38.816176,
    "lng": -94.523836,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -44641,11 +44662,11 @@
    "lat": 38.740369,
    "lng": -90.399935,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -44746,11 +44767,11 @@
    "lat": 38.659358,
    "lng": -90.552514,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -45313,13 +45334,13 @@
    "lat": 37.363922,
    "lng": -89.633834,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "12 AM - 12 AM"
+    "Sunday": "12 PM - 5 PM"
    }
   },
   {
@@ -46720,11 +46741,11 @@
    "lat": 38.579725,
    "lng": -90.625706,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -47371,11 +47392,11 @@
    "lat": 35.620817,
    "lng": -82.555108,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -47602,11 +47623,11 @@
    "lat": 35.916266,
    "lng": -79.095638,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -47791,11 +47812,11 @@
    "lat": 35.042545,
    "lng": -80.84955,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9:30 AM - 5 PM"
    }
@@ -47833,11 +47854,11 @@
    "lat": 35.224503,
    "lng": -80.635695,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9:30 AM - 5 PM"
    }
@@ -47896,11 +47917,11 @@
    "lat": 35.161556,
    "lng": -80.973278,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9:30 AM - 5 PM"
    }
@@ -48043,11 +48064,11 @@
    "lat": 35.105472,
    "lng": -80.807383,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9:30 AM - 5 PM"
    }
@@ -48190,11 +48211,11 @@
    "lat": 36.020013,
    "lng": -80.406586,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -48379,11 +48400,11 @@
    "lat": 35.910323,
    "lng": -78.937084,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -48421,11 +48442,11 @@
    "lat": 35.96654,
    "lng": -78.960618,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -48526,11 +48547,11 @@
    "lat": 35.046762,
    "lng": -78.93104,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -49261,11 +49282,11 @@
    "lat": 36.056421,
    "lng": -79.08346,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -49345,11 +49366,11 @@
    "lat": 35.442563,
    "lng": -80.861121,
    "hours": {
-    "Monday": "10 AM - 6 PM",
-    "Tuesday": "10 AM - 6 PM",
-    "Wednesday": "10 AM - 6 PM",
-    "Thursday": "10 AM - 6 PM",
-    "Friday": "10 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -49470,6 +49491,27 @@
    "phone": "(704) 784-8002",
    "lat": 35.451537,
    "lng": -80.606104,
+   "hours": {
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "10 AM - 5 PM"
+   }
+  },
+  {
+   "path": "us/nc/kannapolis/4927-dogwood-blvd",
+   "url": "https://salons.greatclips.com/us/nc/kannapolis/4927-dogwood-blvd",
+   "country": "US",
+   "street": "4927 Dogwood Blvd",
+   "city": "Kannapolis",
+   "state": "NC",
+   "zip": "28081",
+   "phone": "(980) 255-8734",
+   "lat": 35.468534,
+   "lng": -80.668141,
    "hours": {
     "Monday": "9 AM - 7 PM",
     "Tuesday": "9 AM - 7 PM",
@@ -49744,11 +49786,11 @@
    "lat": 35.650176,
    "lng": -82.030411,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -49786,12 +49828,12 @@
    "lat": 35.1282,
    "lng": -80.702184,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9:30 AM - 5 PM"
    }
   },
@@ -50548,7 +50590,7 @@
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "11 AM - 5 PM"
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -51119,6 +51161,27 @@
    }
   },
   {
+   "path": "us/nc/whitsett/6307-burlington-rd",
+   "url": "https://salons.greatclips.com/us/nc/whitsett/6307-burlington-rd",
+   "country": "US",
+   "street": "6307 Burlington Rd",
+   "city": "Whitsett",
+   "state": "NC",
+   "zip": "27377",
+   "phone": "(336) 918-0441",
+   "lat": 36.064454,
+   "lng": -79.607369,
+   "hours": {
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "10 AM - 6 PM"
+   }
+  },
+  {
    "path": "us/nc/wilkesboro/1802-us-hwy-421",
    "url": "https://salons.greatclips.com/us/nc/wilkesboro/1802-us-hwy-421",
    "country": "US",
@@ -51319,11 +51382,11 @@
    "lat": 36.068587,
    "lng": -80.322669,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8:30 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -51340,11 +51403,11 @@
    "lat": 36.090511,
    "lng": -80.276022,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -51718,11 +51781,11 @@
    "lat": 41.292489,
    "lng": -96.231956,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -51850,7 +51913,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -51871,7 +51934,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -51892,7 +51955,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -51913,20 +51976,20 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
-   "path": "us/ne/lincoln/5310-s-56th-st",
-   "url": "https://salons.greatclips.com/us/ne/lincoln/5310-s-56th-st",
+   "path": "us/ne/lincoln/5400-s-56th-st",
+   "url": "https://salons.greatclips.com/us/ne/lincoln/5400-s-56th-st",
    "country": "US",
-   "street": "5310 S 56th St",
+   "street": "5400 S 56th St",
    "city": "Lincoln",
    "state": "NE",
    "zip": "68516",
    "phone": "(402) 261-3941",
-   "lat": 40.759129,
-   "lng": -96.64263,
+   "lat": 40.758725,
+   "lng": -96.640402,
    "hours": {
     "Monday": "9 AM - 8 PM",
     "Tuesday": "9 AM - 8 PM",
@@ -51934,7 +51997,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -51955,7 +52018,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -51976,7 +52039,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 3 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -52138,11 +52201,11 @@
    "lat": 41.294499,
    "lng": -96.139791,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -52768,12 +52831,12 @@
    "lat": 40.650059,
    "lng": -74.641459,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
+    "Saturday": "8:30 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
   },
@@ -52878,7 +52941,7 @@
     "Wednesday": "9 AM - 7:30 PM",
     "Thursday": "9 AM - 7:30 PM",
     "Friday": "9 AM - 7:30 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 4 PM"
    }
   },
@@ -53377,11 +53440,11 @@
    "lat": 40.548571,
    "lng": -74.584881,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -53797,11 +53860,11 @@
    "lat": 39.745813,
    "lng": -74.993666,
    "hours": {
-    "Monday": "9 AM - 6:30 PM",
-    "Tuesday": "9 AM - 6:30 PM",
-    "Wednesday": "9 AM - 6:30 PM",
-    "Thursday": "9 AM - 6:30 PM",
-    "Friday": "9 AM - 6:30 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -54070,11 +54133,11 @@
    "lat": 40.63967,
    "lng": -74.424683,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -54255,17 +54318,17 @@
    "city": "Albuquerque",
    "state": "NM",
    "zip": "87112",
-   "phone": "(505) 420-1411",
+   "phone": "(505) 228-3812",
    "lat": 35.104258,
    "lng": -106.549436,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 7 PM",
-    "Sunday": "9 AM - 7 PM"
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "9 AM - 6 PM"
    }
   },
   {
@@ -54340,8 +54403,8 @@
    "state": "NM",
    "zip": "87109",
    "phone": "(505) 295-3963",
-   "lat": 35.131456,
-   "lng": -106.588696,
+   "lat": 35.131606,
+   "lng": -106.588697,
    "hours": {
     "Monday": "9 AM - 7 PM",
     "Tuesday": "9 AM - 7 PM",
@@ -54784,11 +54847,11 @@
    "lat": 39.188202,
    "lng": -119.759746,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "8 AM - 5 PM"
    }
@@ -54805,11 +54868,11 @@
    "lat": 39.262924,
    "lng": -119.58298,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "8 AM - 5 PM"
    }
@@ -54910,11 +54973,11 @@
    "lat": 36.063367,
    "lng": -115.051508,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -54937,7 +55000,7 @@
     "Thursday": "10 AM - 7 PM",
     "Friday": "10 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "8 AM - 7 PM"
+    "Sunday": "9 AM - 6 PM"
    }
   },
   {
@@ -55288,11 +55351,11 @@
    "lat": 36.035256,
    "lng": -115.205941,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "10 AM - 7 PM",
+    "Tuesday": "10 AM - 7 PM",
+    "Wednesday": "10 AM - 7 PM",
+    "Thursday": "10 AM - 7 PM",
+    "Friday": "10 AM - 7 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -55372,11 +55435,11 @@
    "lat": 36.271108,
    "lng": -115.207293,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "8 AM - 6 PM"
    }
@@ -55540,11 +55603,11 @@
    "lat": 36.301208,
    "lng": -115.279688,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "8 AM - 6 PM"
    }
@@ -57514,11 +57577,11 @@
    "lat": 39.293543,
    "lng": -84.39425,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -57535,11 +57598,11 @@
    "lat": 39.293543,
    "lng": -84.39425,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -57640,11 +57703,11 @@
    "lat": 39.286238,
    "lng": -84.462826,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -57797,27 +57860,6 @@
    }
   },
   {
-   "path": "us/oh/cincinnati/6947-harrison-ave",
-   "url": "https://salons.greatclips.com/us/oh/cincinnati/6947-harrison-ave",
-   "country": "US",
-   "street": "6947 Harrison Ave",
-   "city": "Cincinnati",
-   "state": "OH",
-   "zip": "45247",
-   "phone": "(513) 353-2547",
-   "lat": 39.204609,
-   "lng": -84.674479,
-   "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
-    "Saturday": "8 AM - 5 PM",
-    "Sunday": "11 AM - 4 PM"
-   }
-  },
-  {
    "path": "us/oh/cincinnati/7392-wooster-pike",
    "url": "https://salons.greatclips.com/us/oh/cincinnati/7392-wooster-pike",
    "country": "US",
@@ -57913,11 +57955,11 @@
    "lat": 39.584073,
    "lng": -82.948731,
    "hours": {
-    "Monday": "8:30 AM - 7 PM",
-    "Tuesday": "8:30 AM - 7 PM",
-    "Wednesday": "8:30 AM - 7 PM",
-    "Thursday": "8:30 AM - 7 PM",
-    "Friday": "8:30 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -57960,7 +58002,7 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 5 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
   },
@@ -58039,11 +58081,11 @@
    "lat": 40.141295,
    "lng": -82.987582,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -58249,11 +58291,11 @@
    "lat": 40.080702,
    "lng": -82.848836,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -58501,11 +58543,11 @@
    "lat": 40.267163,
    "lng": -83.070776,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -58522,13 +58564,13 @@
    "lat": 40.313481,
    "lng": -83.111543,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "9 AM - 5 PM"
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -58627,11 +58669,11 @@
    "lat": 40.104578,
    "lng": -83.161542,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -58795,11 +58837,11 @@
    "lat": 39.336395,
    "lng": -84.563967,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -58984,11 +59026,11 @@
    "lat": 40.011107,
    "lng": -82.864746,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -59320,11 +59362,11 @@
    "lat": 39.22604,
    "lng": -83.623587,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -59425,11 +59467,11 @@
    "lat": 41.239748,
    "lng": -81.447563,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -59446,11 +59488,11 @@
    "lat": 40.146105,
    "lng": -82.70886,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -59677,11 +59719,11 @@
    "lat": 40.166426,
    "lng": -83.019111,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -60076,11 +60118,11 @@
    "lat": 40.231913,
    "lng": -83.340644,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -60475,11 +60517,11 @@
    "lat": 39.160194,
    "lng": -84.274353,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "8 AM - 7:30 PM",
+    "Tuesday": "8 AM - 7:30 PM",
+    "Wednesday": "8 AM - 7:30 PM",
+    "Thursday": "8 AM - 7:30 PM",
+    "Friday": "8 AM - 7:30 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -60601,11 +60643,11 @@
    "lat": 40.401887,
    "lng": -82.444029,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -60622,11 +60664,11 @@
    "lat": 40.089455,
    "lng": -82.825633,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -60664,11 +60706,11 @@
    "lat": 40.085256,
    "lng": -82.428162,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -60979,11 +61021,11 @@
    "lat": 41.385492,
    "lng": -81.761475,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -61304,6 +61346,27 @@
    }
   },
   {
+   "path": "us/oh/south-point/208-private-drive-288",
+   "url": "https://salons.greatclips.com/us/oh/south-point/208-private-drive-288",
+   "country": "US",
+   "street": "208 Private Drive 288",
+   "city": "South Point",
+   "state": "OH",
+   "zip": "45680",
+   "phone": "(740) 744-4914",
+   "lat": 38.411802,
+   "lng": -82.527164,
+   "hours": {
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
+    "Saturday": "9 AM - 6 PM",
+    "Sunday": "11 AM - 5 PM"
+   }
+  },
+  {
    "path": "us/oh/springboro/234-w-central-ave",
    "url": "https://salons.greatclips.com/us/oh/springboro/234-w-central-ave",
    "country": "US",
@@ -61567,11 +61630,11 @@
    "lat": 40.245542,
    "lng": -82.869156,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -61693,13 +61756,13 @@
    "lat": 41.701787,
    "lng": -83.646825,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "10 AM - 4 PM"
+    "Sunday": "9 AM - 4 PM"
    }
   },
   {
@@ -61741,7 +61804,7 @@
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 5 PM"
+    "Sunday": "8 AM - 5 PM"
    }
   },
   {
@@ -62218,11 +62281,11 @@
    "lat": 40.149383,
    "lng": -82.920385,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -63016,11 +63079,11 @@
    "lat": 35.191504,
    "lng": -97.423982,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -63100,12 +63163,12 @@
    "lat": 35.615066,
    "lng": -97.548936,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
-    "Saturday": "8 AM - 7 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 6 PM"
    }
   },
@@ -63163,11 +63226,11 @@
    "lat": 35.608274,
    "lng": -97.618203,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8 AM - 7 PM",
     "Sunday": "10 AM - 6 PM"
    }
@@ -63751,13 +63814,13 @@
    "lat": 42.376931,
    "lng": -122.906688,
    "hours": {
-    "Monday": "9 AM - 5 PM",
-    "Tuesday": "9 AM - 5 PM",
-    "Wednesday": "9 AM - 5 PM",
-    "Thursday": "9 AM - 5 PM",
-    "Friday": "9 AM - 5 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "10 AM - 5 PM"
+    "Sunday": "9 AM - 5 PM"
    }
   },
   {
@@ -64092,8 +64155,8 @@
     "Wednesday": "9 AM - 5 PM",
     "Thursday": "9 AM - 5 PM",
     "Friday": "9 AM - 5 PM",
-    "Saturday": "10 AM - 3 PM",
-    "Sunday": "10 AM - 3:30 PM"
+    "Saturday": "10 AM - 4 PM",
+    "Sunday": "10 AM - 3 PM"
    }
   },
   {
@@ -64197,8 +64260,8 @@
     "Wednesday": "10 AM - 7 PM",
     "Thursday": "10 AM - 7 PM",
     "Friday": "10 AM - 7 PM",
-    "Saturday": "9 AM - 4 PM",
-    "Sunday": "10 AM - 4 PM"
+    "Saturday": "9 AM - 5 PM",
+    "Sunday": "10 AM - 5 PM"
    }
   },
   {
@@ -64276,11 +64339,11 @@
    "lat": 42.309088,
    "lng": -122.854114,
    "hours": {
-    "Monday": "9 AM - 5 PM",
-    "Tuesday": "9 AM - 5 PM",
-    "Wednesday": "9 AM - 5 PM",
-    "Thursday": "9 AM - 5 PM",
-    "Friday": "9 AM - 5 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -65305,11 +65368,11 @@
    "lat": 39.994515,
    "lng": -76.839666,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -65452,11 +65515,11 @@
    "lat": 40.677364,
    "lng": -75.263059,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 7 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -65830,11 +65893,11 @@
    "lat": 39.824075,
    "lng": -76.997298,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -66108,7 +66171,7 @@
     "Wednesday": "8 AM - 7 PM",
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
   },
@@ -66124,11 +66187,11 @@
    "lat": 40.08881,
    "lng": -76.279548,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -66376,11 +66439,11 @@
    "lat": 40.687224,
    "lng": -80.05528,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8:30 AM - 5:30 PM",
     "Sunday": "9 AM - 4:30 PM"
    }
@@ -66491,16 +66554,16 @@
    }
   },
   {
-   "path": "us/pa/monroeville/4187-william-penn-hwy",
-   "url": "https://salons.greatclips.com/us/pa/monroeville/4187-william-penn-hwy",
+   "path": "us/pa/monroeville/4184-william-penn-hwy",
+   "url": "https://salons.greatclips.com/us/pa/monroeville/4184-william-penn-hwy",
    "country": "US",
-   "street": "4187 William Penn Hwy",
+   "street": "4184 William Penn Hwy",
    "city": "Monroeville",
    "state": "PA",
    "zip": "15146",
    "phone": "(412) 229-8988",
-   "lat": 40.43847,
-   "lng": -79.765005,
+   "lat": 40.438394,
+   "lng": -79.764672,
    "hours": {
     "Monday": "8:30 AM - 8 PM",
     "Tuesday": "8:30 AM - 8 PM",
@@ -67258,11 +67321,11 @@
    "lat": 39.769677,
    "lng": -76.672263,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -67909,11 +67972,11 @@
    "lat": 34.530959,
    "lng": -82.63629,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "12 PM - 5 PM"
    }
@@ -67993,11 +68056,11 @@
    "lat": 32.427599,
    "lng": -80.72991,
    "hours": {
-    "Monday": "9 AM - 4 PM",
-    "Tuesday": "9 AM - 4 PM",
-    "Wednesday": "9 AM - 4 PM",
-    "Thursday": "9 AM - 4 PM",
-    "Friday": "9 AM - 4 PM",
+    "Monday": "9 AM - 5 PM",
+    "Tuesday": "9 AM - 5 PM",
+    "Wednesday": "9 AM - 5 PM",
+    "Thursday": "9 AM - 5 PM",
+    "Friday": "9 AM - 5 PM",
     "Saturday": "9 AM - 5 PM",
     "Sunday": "10 AM - 4 PM"
    }
@@ -68061,7 +68124,7 @@
     "Wednesday": "9 AM - 5 PM",
     "Thursday": "9 AM - 5 PM",
     "Friday": "9 AM - 5 PM",
-    "Saturday": "9 AM - 5 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 4 PM"
    }
   },
@@ -68371,11 +68434,11 @@
    "lat": 34.152834,
    "lng": -80.913023,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "8:30 AM - 7 PM",
+    "Tuesday": "8:30 AM - 7 PM",
+    "Wednesday": "8:30 AM - 7 PM",
+    "Thursday": "8:30 AM - 7 PM",
+    "Friday": "8:30 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 6 PM"
    }
@@ -69463,11 +69526,11 @@
    "lat": 34.807263,
    "lng": -82.231675,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "12 PM - 5 PM"
    }
@@ -69589,11 +69652,11 @@
    "lat": 32.967414,
    "lng": -80.167411,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }
@@ -69757,12 +69820,12 @@
    "lat": 35.046733,
    "lng": -80.991685,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -69883,11 +69946,11 @@
    "lat": 44.082528,
    "lng": -103.263167,
    "hours": {
-    "Monday": "10 AM - 6 PM",
-    "Tuesday": "10 AM - 6 PM",
-    "Wednesday": "10 AM - 6 PM",
-    "Thursday": "10 AM - 6 PM",
-    "Friday": "10 AM - 6 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -70072,11 +70135,11 @@
    "lat": 42.909608,
    "lng": -97.396087,
    "hours": {
-    "Monday": "9 AM - 5 PM",
-    "Tuesday": "9 AM - 5 PM",
-    "Wednesday": "9 AM - 5 PM",
-    "Thursday": "9 AM - 5 PM",
-    "Friday": "9 AM - 5 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
     "Saturday": "9 AM - 5 PM",
     "Sunday": "12 AM - 12 AM"
    }
@@ -70324,11 +70387,11 @@
    "lat": 35.016369,
    "lng": -85.374238,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -70345,11 +70408,11 @@
    "lat": 35.065029,
    "lng": -85.308811,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -70366,11 +70429,11 @@
    "lat": 35.095901,
    "lng": -85.330016,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -70393,7 +70456,7 @@
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
-    "Sunday": "11 AM - 6 PM"
+    "Sunday": "10 AM - 6 PM"
    }
   },
   {
@@ -70702,11 +70765,11 @@
    "lat": 35.17136,
    "lng": -89.794813,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -71164,32 +71227,11 @@
    "lat": 35.140569,
    "lng": -85.245113,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
-    "Saturday": "8 AM - 6 PM",
-    "Sunday": "9 AM - 5 PM"
-   }
-  },
-  {
-   "path": "us/tn/hixson/5756-hwy-153",
-   "url": "https://salons.greatclips.com/us/tn/hixson/5756-hwy-153",
-   "country": "US",
-   "street": "5756 Hwy 153",
-   "city": "Hixson",
-   "state": "TN",
-   "zip": "37343",
-   "phone": "(423) 877-6161",
-   "lat": 35.156228,
-   "lng": -85.246969,
-   "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -71206,11 +71248,11 @@
    "lat": 35.147234,
    "lng": -85.207055,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -71589,7 +71631,7 @@
     "Wednesday": "8 AM - 7 PM",
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
-    "Saturday": "8 AM - 4 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "12 PM - 5 PM"
    }
   },
@@ -71668,11 +71710,11 @@
    "lat": 35.470436,
    "lng": -86.793531,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -72618,7 +72660,7 @@
     "Wednesday": "9 AM - 6 PM",
     "Thursday": "9 AM - 6 PM",
     "Friday": "9 AM - 6 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -73369,11 +73411,11 @@
    "lat": 30.22995,
    "lng": -97.886529,
    "hours": {
-    "Monday": "10 AM - 6 PM",
-    "Tuesday": "10 AM - 6 PM",
-    "Wednesday": "10 AM - 6 PM",
-    "Thursday": "10 AM - 6 PM",
-    "Friday": "10 AM - 6 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -73768,11 +73810,11 @@
    "lat": 31.731672,
    "lng": -98.975143,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -73978,11 +74020,11 @@
    "lat": 32.591766,
    "lng": -96.936008,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -74184,7 +74226,7 @@
    "city": "Conroe",
    "state": "TX",
    "zip": "77385",
-   "phone": "(936) 224-5390",
+   "phone": "(346) 279-0082",
    "lat": 30.206459,
    "lng": -95.426101,
    "hours": {
@@ -75238,13 +75280,13 @@
    "lat": 30.351351,
    "lng": -97.391759,
    "hours": {
-    "Monday": "10 AM - 6 PM",
-    "Tuesday": "10 AM - 6 PM",
-    "Wednesday": "10 AM - 6 PM",
-    "Thursday": "10 AM - 6 PM",
-    "Friday": "10 AM - 6 PM",
-    "Saturday": "9 AM - 6 PM",
-    "Sunday": "12 PM - 6 PM"
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
+    "Saturday": "9 AM - 7 PM",
+    "Sunday": "12 PM - 7 PM"
    }
   },
   {
@@ -75889,11 +75931,11 @@
    "lat": 33.115295,
    "lng": -96.837619,
    "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
+    "Monday": "8:30 AM - 7:30 PM",
+    "Tuesday": "8:30 AM - 7:30 PM",
+    "Wednesday": "8:30 AM - 7:30 PM",
+    "Thursday": "8:30 AM - 7:30 PM",
+    "Friday": "8:30 AM - 7:30 PM",
     "Saturday": "8:30 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -76162,11 +76204,11 @@
    "lat": 32.455227,
    "lng": -97.728756,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -76183,11 +76225,11 @@
    "lat": 32.433659,
    "lng": -97.783556,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -76683,7 +76725,7 @@
    "city": "Houston",
    "state": "TX",
    "zip": "77080",
-   "phone": "(281) 888-2460",
+   "phone": "(346) 279-0220",
    "lat": 29.821144,
    "lng": -95.546559,
    "hours": {
@@ -76771,11 +76813,11 @@
    "lat": 30.708664,
    "lng": -95.56766,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -77083,8 +77125,8 @@
    "state": "TX",
    "zip": "77493",
    "phone": "(346) 387-9098",
-   "lat": 29.846133,
-   "lng": -95.855596,
+   "lat": 29.846122,
+   "lng": -95.855581,
    "hours": {
     "Monday": "9 AM - 8 PM",
     "Tuesday": "9 AM - 8 PM",
@@ -77642,6 +77684,27 @@
    }
   },
   {
+   "path": "us/tx/levelland/409-e-hwy-114",
+   "url": "https://salons.greatclips.com/us/tx/levelland/409-e-hwy-114",
+   "country": "US",
+   "street": "409 E Hwy 114",
+   "city": "Levelland",
+   "state": "TX",
+   "zip": "79336",
+   "phone": "(806) 579-2600",
+   "lat": 33.594505,
+   "lng": -102.360739,
+   "hours": {
+    "Monday": "8 AM - 8 PM",
+    "Tuesday": "8 AM - 8 PM",
+    "Wednesday": "8 AM - 8 PM",
+    "Thursday": "8 AM - 8 PM",
+    "Friday": "8 AM - 8 PM",
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "9 AM - 5 PM"
+   }
+  },
+  {
    "path": "us/tx/lewisville/1079-w-fm-3040",
    "url": "https://salons.greatclips.com/us/tx/lewisville/1079-w-fm-3040",
    "country": "US",
@@ -77800,11 +77863,11 @@
    "lat": 30.710273,
    "lng": -94.950832,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -77902,8 +77965,8 @@
    "state": "TX",
    "zip": "79407",
    "phone": "(806) 799-1777",
-   "lat": 33.577152,
-   "lng": -101.905609,
+   "lat": 33.577368,
+   "lng": -101.905679,
    "hours": {
     "Monday": "8:30 AM - 8 PM",
     "Tuesday": "8:30 AM - 8 PM",
@@ -77944,8 +78007,8 @@
    "state": "TX",
    "zip": "79424",
    "phone": "(806) 319-1366",
-   "lat": 33.489955,
-   "lng": -101.906398,
+   "lat": 33.489961,
+   "lng": -101.906404,
    "hours": {
     "Monday": "8:30 AM - 8 PM",
     "Tuesday": "8:30 AM - 8 PM",
@@ -77965,8 +78028,8 @@
    "state": "TX",
    "zip": "79401",
    "phone": "(806) 747-3212",
-   "lat": 33.589867,
-   "lng": -101.870136,
+   "lat": 33.589899,
+   "lng": -101.870156,
    "hours": {
     "Monday": "9 AM - 8 PM",
     "Tuesday": "9 AM - 8 PM",
@@ -78498,7 +78561,7 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "8:30 AM - 6 PM",
+    "Saturday": "8:30 AM - 5 PM",
     "Sunday": "9 AM - 6 PM"
    }
   },
@@ -79078,8 +79141,8 @@
    "state": "TX",
    "zip": "75093",
    "phone": "(972) 798-7800",
-   "lat": 33.043234,
-   "lng": -96.791486,
+   "lat": 33.043316,
+   "lng": -96.791632,
    "hours": {
     "Monday": "9 AM - 7 PM",
     "Tuesday": "9 AM - 7 PM",
@@ -79585,11 +79648,11 @@
    "lat": 30.478857,
    "lng": -97.669337,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 6 PM"
    }
@@ -80929,11 +80992,11 @@
    "lat": 32.648531,
    "lng": -96.536839,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8:30 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -81307,11 +81370,11 @@
    "lat": 32.737663,
    "lng": -96.30466,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -81408,7 +81471,7 @@
    "city": "The Woodlands",
    "state": "TX",
    "zip": "77382",
-   "phone": "(281) 362-5021",
+   "phone": "(346) 279-0434",
    "lat": 30.183012,
    "lng": -95.537224,
    "hours": {
@@ -82164,7 +82227,7 @@
    "city": "Cottonwood Heights",
    "state": "UT",
    "zip": "84121",
-   "phone": "(385) 308-8968",
+   "phone": "(801) 614-2685",
    "lat": 40.608445,
    "lng": -111.797972,
    "hours": {
@@ -82955,27 +83018,6 @@
    }
   },
   {
-   "path": "us/ut/salt-lake-city/1400-s-foothill-blvd",
-   "url": "https://salons.greatclips.com/us/ut/salt-lake-city/1400-s-foothill-blvd",
-   "country": "US",
-   "street": "1400 S Foothill Blvd",
-   "city": "Salt Lake City",
-   "state": "UT",
-   "zip": "84108",
-   "phone": "(801) 583-7696",
-   "lat": 40.739166,
-   "lng": -111.827064,
-   "hours": {
-    "Monday": "9 AM - 8 PM",
-    "Tuesday": "9 AM - 8 PM",
-    "Wednesday": "9 AM - 8 PM",
-    "Thursday": "9 AM - 8 PM",
-    "Friday": "9 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
-    "Sunday": "9 AM - 5 PM"
-   }
-  },
-  {
    "path": "us/ut/salt-lake-city/2065-s-2300-e",
    "url": "https://salons.greatclips.com/us/ut/salt-lake-city/2065-s-2300-e",
    "country": "US",
@@ -82992,7 +83034,7 @@
     "Wednesday": "8 AM - 8 PM",
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
-    "Saturday": "8 AM - 6 PM",
+    "Saturday": "8 AM - 7 PM",
     "Sunday": "9 AM - 5 PM"
    }
   },
@@ -83995,11 +84037,11 @@
    "lat": 36.716534,
    "lng": -76.188016,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
     "Saturday": "9 AM - 7 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -84042,7 +84084,7 @@
     "Wednesday": "9 AM - 8 PM",
     "Thursday": "9 AM - 8 PM",
     "Friday": "9 AM - 8 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Saturday": "9 AM - 7 PM",
     "Sunday": "10 AM - 6 PM"
    }
   },
@@ -84352,11 +84394,11 @@
    "lat": 38.369567,
    "lng": -77.526936,
    "hours": {
-    "Monday": "10 AM - 7 PM",
-    "Tuesday": "10 AM - 7 PM",
-    "Wednesday": "10 AM - 7 PM",
-    "Thursday": "10 AM - 7 PM",
-    "Friday": "10 AM - 7 PM",
+    "Monday": "10 AM - 6 PM",
+    "Tuesday": "10 AM - 6 PM",
+    "Wednesday": "10 AM - 6 PM",
+    "Thursday": "10 AM - 6 PM",
+    "Friday": "10 AM - 6 PM",
     "Saturday": "9 AM - 7 PM",
     "Sunday": "12 PM - 6 PM"
    }
@@ -85276,11 +85318,11 @@
    "lat": 36.786356,
    "lng": -76.589286,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 6 PM"
    }
@@ -85381,11 +85423,11 @@
    "lat": 36.875947,
    "lng": -76.038637,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -85717,11 +85759,11 @@
    "lat": 46.97572,
    "lng": -123.804147,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -86032,11 +86074,11 @@
    "lat": 46.67739,
    "lng": -122.976672,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 6 PM",
+    "Tuesday": "9 AM - 6 PM",
+    "Wednesday": "9 AM - 6 PM",
+    "Thursday": "9 AM - 6 PM",
+    "Friday": "9 AM - 6 PM",
     "Saturday": "9 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
@@ -86515,11 +86557,11 @@
    "lat": 47.05926,
    "lng": -122.764264,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -86557,11 +86599,11 @@
    "lat": 47.039792,
    "lng": -122.830258,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -86604,7 +86646,7 @@
     "Wednesday": "9 AM - 7 PM",
     "Thursday": "9 AM - 7 PM",
     "Friday": "9 AM - 7 PM",
-    "Saturday": "9 AM - 3 PM",
+    "Saturday": "9 AM - 6 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -86688,7 +86730,7 @@
     "Wednesday": "10 AM - 6 PM",
     "Thursday": "10 AM - 6 PM",
     "Friday": "10 AM - 6 PM",
-    "Saturday": "9 AM - 6 PM",
+    "Saturday": "9 AM - 5 PM",
     "Sunday": "10 AM - 5 PM"
    }
   },
@@ -86704,11 +86746,11 @@
    "lat": 48.936771,
    "lng": -122.483583,
    "hours": {
-    "Monday": "8 AM - 7 PM",
-    "Tuesday": "8 AM - 7 PM",
-    "Wednesday": "8 AM - 7 PM",
-    "Thursday": "8 AM - 7 PM",
-    "Friday": "8 AM - 7 PM",
+    "Monday": "9 AM - 7 PM",
+    "Tuesday": "9 AM - 7 PM",
+    "Wednesday": "9 AM - 7 PM",
+    "Thursday": "9 AM - 7 PM",
+    "Friday": "9 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "10 AM - 3 PM"
    }
@@ -86746,11 +86788,11 @@
    "lat": 47.820903,
    "lng": -122.317255,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "8 AM - 5 PM"
    }
@@ -87040,11 +87082,11 @@
    "lat": 47.75805,
    "lng": -122.659892,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -87130,7 +87172,7 @@
     "Thursday": "8 AM - 8 PM",
     "Friday": "8 AM - 8 PM",
     "Saturday": "8 AM - 6 PM",
-    "Sunday": "8:30 AM - 5 PM"
+    "Sunday": "8 AM - 5 PM"
    }
   },
   {
@@ -87229,11 +87271,11 @@
    "lat": 47.4441,
    "lng": -122.153085,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "9 AM - 5 PM"
    }
@@ -87481,11 +87523,11 @@
    "lat": 47.531291,
    "lng": -121.873297,
    "hours": {
-    "Monday": "9 AM - 7:30 PM",
-    "Tuesday": "9 AM - 7:30 PM",
-    "Wednesday": "9 AM - 7:30 PM",
-    "Thursday": "9 AM - 7:30 PM",
-    "Friday": "9 AM - 7:30 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "8:30 AM - 4:30 PM"
    }
@@ -88048,11 +88090,11 @@
    "lat": 47.754696,
    "lng": -122.157939,
    "hours": {
-    "Monday": "8 AM - 8 PM",
-    "Tuesday": "8 AM - 8 PM",
-    "Wednesday": "8 AM - 8 PM",
-    "Thursday": "8 AM - 8 PM",
-    "Friday": "8 AM - 8 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "8 AM - 6 PM",
     "Sunday": "9 AM - 6 PM"
    }
@@ -88195,13 +88237,13 @@
    "lat": 42.525097,
    "lng": -88.983538,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 2 PM"
+    "Sunday": "8 AM - 2 PM"
    }
   },
   {
@@ -88279,11 +88321,11 @@
    "lat": 42.628484,
    "lng": -88.612451,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -88930,13 +88972,13 @@
    "lat": 44.685889,
    "lng": -90.157883,
    "hours": {
-    "Monday": "9 AM - 6 PM",
-    "Tuesday": "9 AM - 6 PM",
-    "Wednesday": "9 AM - 6 PM",
-    "Thursday": "9 AM - 6 PM",
-    "Friday": "9 AM - 6 PM",
-    "Saturday": "9 AM - 3 PM",
-    "Sunday": "12 AM - 12 AM"
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
+    "Saturday": "8 AM - 5 PM",
+    "Sunday": "9 AM - 1 PM"
    }
   },
   {
@@ -89161,11 +89203,11 @@
    "lat": 42.956735,
    "lng": -88.107071,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 2 PM"
    }
@@ -89187,8 +89229,8 @@
     "Wednesday": "8 AM - 7 PM",
     "Thursday": "8 AM - 7 PM",
     "Friday": "8 AM - 7 PM",
-    "Saturday": "8 AM - 5 PM",
-    "Sunday": "9 AM - 4 PM"
+    "Saturday": "8 AM - 6 PM",
+    "Sunday": "8 AM - 4 PM"
    }
   },
   {
@@ -89728,11 +89770,11 @@
    "lat": 42.996475,
    "lng": -88.042746,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 4 PM"
    }
@@ -89749,13 +89791,13 @@
    "lat": 43.396828,
    "lng": -88.193479,
    "hours": {
-    "Monday": "9 AM - 3 PM",
-    "Tuesday": "9 AM - 3 PM",
-    "Wednesday": "9 AM - 3 PM",
-    "Thursday": "9 AM - 3 PM",
-    "Friday": "9 AM - 3 PM",
+    "Monday": "9 AM - 5 PM",
+    "Tuesday": "9 AM - 5 PM",
+    "Wednesday": "9 AM - 5 PM",
+    "Thursday": "9 AM - 5 PM",
+    "Friday": "9 AM - 5 PM",
     "Saturday": "8 AM - 2 PM",
-    "Sunday": "12 AM - 12 AM"
+    "Sunday": "10 AM - 4 PM"
    }
   },
   {
@@ -89791,11 +89833,11 @@
    "lat": 44.90965,
    "lng": -89.593416,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "8 AM - 7 PM",
+    "Tuesday": "8 AM - 7 PM",
+    "Wednesday": "8 AM - 7 PM",
+    "Thursday": "8 AM - 7 PM",
+    "Friday": "8 AM - 7 PM",
     "Saturday": "8 AM - 5 PM",
     "Sunday": "9 AM - 3 PM"
    }
@@ -89854,11 +89896,11 @@
    "lat": 38.42181,
    "lng": -82.288667,
    "hours": {
-    "Monday": "9 AM - 7 PM",
-    "Tuesday": "9 AM - 7 PM",
-    "Wednesday": "9 AM - 7 PM",
-    "Thursday": "9 AM - 7 PM",
-    "Friday": "9 AM - 7 PM",
+    "Monday": "9 AM - 8 PM",
+    "Tuesday": "9 AM - 8 PM",
+    "Wednesday": "9 AM - 8 PM",
+    "Thursday": "9 AM - 8 PM",
+    "Friday": "9 AM - 8 PM",
     "Saturday": "9 AM - 6 PM",
     "Sunday": "11 AM - 5 PM"
    }

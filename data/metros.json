@@ -1,6 +1,6 @@
 {
- "total_cities": 2550,
- "total_metros": 646,
+ "total_cities": 2554,
+ "total_metros": 647,
  "metros": {
   "AK/eagle-river": {
    "name": "Anchorage",
@@ -1161,18 +1161,18 @@
    "states": [
     "CA"
    ],
-   "salon_count": 37,
+   "salon_count": 38,
    "city_count": 19,
    "reach_mi": 35.0,
    "city_keys": [
     "CA/sacramento",
     "CA/roseville",
     "CA/elk-grove",
+    "CA/rocklin",
     "CA/citrus-heights",
     "CA/el-dorado-hills",
     "CA/folsom",
     "CA/rancho-cordova",
-    "CA/rocklin",
     "CA/antelope",
     "CA/auburn",
     "CA/cameron-park",
@@ -1673,14 +1673,14 @@
    "states": [
     "FL"
    ],
-   "salon_count": 10,
+   "salon_count": 11,
    "city_count": 4,
    "reach_mi": 25.0,
    "city_keys": [
     "FL/lakeland",
+    "FL/winter-haven",
     "FL/bartow",
-    "FL/lake-wales",
-    "FL/winter-haven"
+    "FL/lake-wales"
    ]
   },
   "FL/crestview": {
@@ -4152,6 +4152,41 @@
     "KS/hutchinson"
    ]
   },
+  "KS/lenexa": {
+   "name": "Kansas City-Overland Park",
+   "display_name": "Kansas City-Overland Park, KS/MO",
+   "anchor_city": "Lenexa",
+   "anchor_state": "KS",
+   "states": [
+    "KS",
+    "MO"
+   ],
+   "salon_count": 50,
+   "city_count": 20,
+   "reach_mi": 35.0,
+   "city_keys": [
+    "MO/kansas-city",
+    "KS/overland-park",
+    "KS/olathe",
+    "MO/lees-summit",
+    "KS/lawrence",
+    "KS/lenexa",
+    "KS/shawnee",
+    "MO/belton",
+    "KS/bonner-springs",
+    "KS/fort-leavenworth",
+    "KS/gardner",
+    "MO/harrisonville",
+    "KS/kansas-city",
+    "KS/leavenworth",
+    "KS/leawood",
+    "KS/merriam",
+    "KS/paola",
+    "KS/prairie-village",
+    "MO/raymore",
+    "KS/roeland-park"
+   ]
+  },
   "KS/manhattan": {
    "name": "Manhattan",
    "display_name": "Manhattan, KS",
@@ -4166,39 +4201,6 @@
    "city_keys": [
     "KS/manhattan",
     "KS/junction-city"
-   ]
-  },
-  "KS/olathe": {
-   "name": "Overland Park",
-   "display_name": "Overland Park, KS/MO",
-   "anchor_city": "Olathe",
-   "anchor_state": "KS",
-   "states": [
-    "KS",
-    "MO"
-   ],
-   "salon_count": 37,
-   "city_count": 18,
-   "reach_mi": 35.0,
-   "city_keys": [
-    "KS/overland-park",
-    "KS/olathe",
-    "MO/lees-summit",
-    "KS/lawrence",
-    "KS/lenexa",
-    "KS/shawnee",
-    "MO/belton",
-    "KS/bonner-springs",
-    "KS/gardner",
-    "MO/harrisonville",
-    "KS/kansas-city",
-    "KS/leavenworth",
-    "KS/leawood",
-    "KS/merriam",
-    "KS/paola",
-    "KS/prairie-village",
-    "MO/raymore",
-    "KS/roeland-park"
    ]
   },
   "KS/pittsburg": {
@@ -4262,21 +4264,6 @@
     "KS/andover",
     "KS/bel-aire",
     "KS/derby"
-   ]
-  },
-  "KY/ashland": {
-   "name": "Huntington",
-   "display_name": "Huntington Area, KY",
-   "anchor_city": "Ashland",
-   "anchor_state": "KY",
-   "states": [
-    "KY"
-   ],
-   "salon_count": 1,
-   "city_count": 1,
-   "reach_mi": 18.0,
-   "city_keys": [
-    "KY/ashland"
    ]
   },
   "KY/berea": {
@@ -4579,22 +4566,36 @@
     "LA/shreveport"
    ]
   },
+  "MA/athol": {
+   "name": "Athol",
+   "display_name": "Athol, MA",
+   "anchor_city": "Athol",
+   "anchor_state": "MA",
+   "states": [
+    "MA"
+   ],
+   "salon_count": 2,
+   "city_count": 2,
+   "reach_mi": 18.0,
+   "city_keys": [
+    "MA/athol",
+    "MA/gardner"
+   ]
+  },
   "MA/chicopee": {
    "name": "Springfield",
-   "display_name": "Springfield Area, CT/MA",
+   "display_name": "Springfield Area, MA",
    "anchor_city": "Chicopee",
    "anchor_state": "MA",
    "states": [
-    "CT",
     "MA"
    ],
-   "salon_count": 9,
-   "city_count": 9,
+   "salon_count": 8,
+   "city_count": 8,
    "reach_mi": 25.0,
    "city_keys": [
     "MA/chicopee",
     "MA/east-longmeadow",
-    "CT/enfield",
     "MA/feeding-hills",
     "MA/holyoke",
     "MA/ludlow",
@@ -4650,24 +4651,6 @@
     "MA/greenfield"
    ]
   },
-  "MA/leominster": {
-   "name": "Leominster",
-   "display_name": "Leominster, MA",
-   "anchor_city": "Leominster",
-   "anchor_state": "MA",
-   "states": [
-    "MA"
-   ],
-   "salon_count": 5,
-   "city_count": 4,
-   "reach_mi": 25.0,
-   "city_keys": [
-    "MA/leominster",
-    "MA/athol",
-    "MA/gardner",
-    "MA/westford"
-   ]
-  },
   "MA/mashpee": {
    "name": "Hyannis",
    "display_name": "Hyannis, MA",
@@ -4683,24 +4666,6 @@
     "MA/hyannis",
     "MA/mashpee",
     "MA/south-yarmouth"
-   ]
-  },
-  "MA/oxford": {
-   "name": "Worcester",
-   "display_name": "Worcester, MA",
-   "anchor_city": "Oxford",
-   "anchor_state": "MA",
-   "states": [
-    "MA"
-   ],
-   "salon_count": 4,
-   "city_count": 4,
-   "reach_mi": 18.0,
-   "city_keys": [
-    "MA/oxford",
-    "MA/shrewsbury",
-    "MA/sutton",
-    "MA/westborough"
    ]
   },
   "MA/pembroke": {
@@ -4732,6 +4697,48 @@
    "city_keys": [
     "MA/norwood",
     "MA/plainville"
+   ]
+  },
+  "MA/shrewsbury": {
+   "name": "Worcester",
+   "display_name": "Worcester, MA",
+   "anchor_city": "Shrewsbury",
+   "anchor_state": "MA",
+   "states": [
+    "MA"
+   ],
+   "salon_count": 5,
+   "city_count": 5,
+   "reach_mi": 25.0,
+   "city_keys": [
+    "MA/marlborough",
+    "MA/oxford",
+    "MA/shrewsbury",
+    "MA/sutton",
+    "MA/westborough"
+   ]
+  },
+  "MA/westford": {
+   "name": "Boston",
+   "display_name": "Boston, MA/NH",
+   "anchor_city": "Westford",
+   "anchor_state": "MA",
+   "states": [
+    "MA",
+    "NH"
+   ],
+   "salon_count": 10,
+   "city_count": 8,
+   "reach_mi": 25.0,
+   "city_keys": [
+    "MA/leominster",
+    "NH/nashua",
+    "MA/bedford",
+    "MA/billerica",
+    "NH/hudson",
+    "NH/merrimack",
+    "NH/salem",
+    "MA/westford"
    ]
   },
   "MD/berlin": {
@@ -5050,15 +5057,15 @@
    "states": [
     "MI"
    ],
-   "salon_count": 37,
+   "salon_count": 36,
    "city_count": 21,
    "reach_mi": 35.0,
    "city_keys": [
     "MI/grand-rapids",
     "MI/holland",
     "MI/muskegon",
-    "MI/wyoming",
     "MI/hudsonville",
+    "MI/wyoming",
     "MI/allendale",
     "MI/byron-center",
     "MI/caledonia",
@@ -5609,8 +5616,8 @@
    "states": [
     "MN"
    ],
-   "salon_count": 85,
-   "city_count": 56,
+   "salon_count": 83,
+   "city_count": 55,
    "reach_mi": 45.0,
    "city_keys": [
     "MN/blaine",
@@ -5623,7 +5630,6 @@
     "MN/white-bear-lake",
     "MN/burnsville",
     "MN/coon-rapids",
-    "MN/cottage-grove",
     "MN/eden-prairie",
     "MN/edina",
     "MN/forest-lake",
@@ -5672,17 +5678,18 @@
    ]
   },
   "MN/red-wing": {
-   "name": "Hastings",
-   "display_name": "Hastings, MN",
+   "name": "Cottage Grove",
+   "display_name": "Cottage Grove, MN",
    "anchor_city": "Red Wing",
    "anchor_state": "MN",
    "states": [
     "MN"
    ],
-   "salon_count": 2,
-   "city_count": 2,
+   "salon_count": 3,
+   "city_count": 3,
    "reach_mi": 25.0,
    "city_keys": [
+    "MN/cottage-grove",
     "MN/hastings",
     "MN/red-wing"
    ]
@@ -5874,18 +5881,17 @@
    ]
   },
   "MO/excelsior-springs": {
-   "name": "Kansas City",
-   "display_name": "Kansas City, MO",
+   "name": "Independence",
+   "display_name": "Independence, MO",
    "anchor_city": "Excelsior Springs",
    "anchor_state": "MO",
    "states": [
     "MO"
    ],
-   "salon_count": 20,
-   "city_count": 6,
+   "salon_count": 8,
+   "city_count": 5,
    "reach_mi": 35.0,
    "city_keys": [
-    "MO/kansas-city",
     "MO/independence",
     "MO/blue-springs",
     "MO/excelsior-springs",
@@ -6435,7 +6441,7 @@
     "NC",
     "SC"
    ],
-   "salon_count": 52,
+   "salon_count": 53,
    "city_count": 21,
    "reach_mi": 35.0,
    "city_keys": [
@@ -6447,12 +6453,12 @@
     "NC/cornelius",
     "SC/fort-mill",
     "NC/harrisburg",
+    "NC/kannapolis",
     "NC/matthews",
     "NC/monroe",
     "NC/albemarle",
     "SC/indian-land",
     "NC/indian-trail",
-    "NC/kannapolis",
     "SC/lake-wylie",
     "NC/locust",
     "NC/marvin",
@@ -6509,8 +6515,8 @@
    "states": [
     "NC"
    ],
-   "salon_count": 23,
-   "city_count": 13,
+   "salon_count": 24,
+   "city_count": 14,
    "reach_mi": 35.0,
    "city_keys": [
     "NC/greensboro",
@@ -6525,7 +6531,8 @@
     "NC/randleman",
     "NC/reidsville",
     "NC/thomasville",
-    "NC/walkertown"
+    "NC/walkertown",
+    "NC/whitsett"
    ]
   },
   "NC/kitty-hawk": {
@@ -6800,8 +6807,8 @@
    ]
   },
   "NE/hastings": {
-   "name": "Hastings Area",
-   "display_name": "Hastings Area, NE",
+   "name": "Hastings",
+   "display_name": "Hastings, NE",
    "anchor_city": "Hastings",
    "anchor_state": "NE",
    "states": [
@@ -6897,66 +6904,45 @@
     "NE/scottsbluff"
    ]
   },
-  "NH/concord": {
+  "NH/epping": {
    "name": "Manchester",
    "display_name": "Manchester, NH",
-   "anchor_city": "Concord",
+   "anchor_city": "Epping",
    "anchor_state": "NH",
    "states": [
     "NH"
    ],
-   "salon_count": 5,
-   "city_count": 5,
+   "salon_count": 12,
+   "city_count": 12,
    "reach_mi": 25.0,
    "city_keys": [
     "NH/bedford",
     "NH/concord",
-    "NH/gilford",
-    "NH/hooksett",
-    "NH/manchester"
-   ]
-  },
-  "NH/plaistow": {
-   "name": "Lowell",
-   "display_name": "Lowell, MA/NH",
-   "anchor_city": "Plaistow",
-   "anchor_state": "NH",
-   "states": [
-    "MA",
-    "NH"
-   ],
-   "salon_count": 12,
-   "city_count": 11,
-   "reach_mi": 25.0,
-   "city_keys": [
-    "NH/nashua",
-    "MA/bedford",
-    "MA/billerica",
     "NH/derry",
+    "NH/dover",
     "NH/epping",
     "NH/exeter",
-    "NH/hudson",
-    "NH/merrimack",
+    "NH/hooksett",
+    "NH/manchester",
     "NH/plaistow",
-    "NH/salem",
+    "NH/portsmouth",
+    "NH/rochester",
     "NH/seabrook"
    ]
   },
-  "NH/rochester": {
-   "name": "Portsmouth",
-   "display_name": "Portsmouth, NH",
-   "anchor_city": "Rochester",
+  "NH/gilford": {
+   "name": "Gilford",
+   "display_name": "Gilford, NH",
+   "anchor_city": "Gilford",
    "anchor_state": "NH",
    "states": [
     "NH"
    ],
-   "salon_count": 3,
-   "city_count": 3,
-   "reach_mi": 25.0,
+   "salon_count": 1,
+   "city_count": 1,
+   "reach_mi": 18.0,
    "city_keys": [
-    "NH/dover",
-    "NH/portsmouth",
-    "NH/rochester"
+    "NH/gilford"
    ]
   },
   "NJ/galloway": {
@@ -7771,7 +7757,7 @@
     "KY",
     "OH"
    ],
-   "salon_count": 69,
+   "salon_count": 68,
    "city_count": 36,
    "reach_mi": 45.0,
    "city_keys": [
@@ -7864,6 +7850,25 @@
    "city_keys": [
     "OH/norwalk",
     "OH/sandusky"
+   ]
+  },
+  "OH/south-point": {
+   "name": "Huntington",
+   "display_name": "Huntington, KY/OH/WV",
+   "anchor_city": "South Point",
+   "anchor_state": "OH",
+   "states": [
+    "KY",
+    "OH",
+    "WV"
+   ],
+   "salon_count": 3,
+   "city_count": 3,
+   "reach_mi": 18.0,
+   "city_keys": [
+    "KY/ashland",
+    "WV/barboursville",
+    "OH/south-point"
    ]
   },
   "OH/st-clairsville": {
@@ -9021,15 +9026,15 @@
     "GA",
     "TN"
    ],
-   "salon_count": 19,
+   "salon_count": 18,
    "city_count": 8,
    "reach_mi": 25.0,
    "city_keys": [
     "TN/chattanooga",
     "TN/cleveland",
-    "TN/hixson",
     "TN/ooltewah",
     "GA/fort-oglethorpe",
+    "TN/hixson",
     "GA/dalton",
     "TN/harrison",
     "TN/soddy-daisy"
@@ -9993,6 +9998,21 @@
     "TX/laredo"
    ]
   },
+  "TX/levelland": {
+   "name": "Levelland",
+   "display_name": "Levelland, TX",
+   "anchor_city": "Levelland",
+   "anchor_state": "TX",
+   "states": [
+    "TX"
+   ],
+   "salon_count": 1,
+   "city_count": 1,
+   "reach_mi": 25.0,
+   "city_keys": [
+    "TX/levelland"
+   ]
+  },
   "TX/livingston": {
    "name": "Livingston",
    "display_name": "Livingston, TX",
@@ -10018,7 +10038,7 @@
    ],
    "salon_count": 7,
    "city_count": 1,
-   "reach_mi": 18.0,
+   "reach_mi": 25.0,
    "city_keys": [
     "TX/lubbock"
    ]
@@ -10486,7 +10506,7 @@
    "states": [
     "UT"
    ],
-   "salon_count": 46,
+   "salon_count": 45,
    "city_count": 27,
    "reach_mi": 35.0,
    "city_keys": [
@@ -11513,18 +11533,17 @@
    ]
   },
   "WV/hurricane": {
-   "name": "Barboursville",
-   "display_name": "Barboursville, WV",
+   "name": "Hurricane",
+   "display_name": "Hurricane, WV",
    "anchor_city": "Hurricane",
    "anchor_state": "WV",
    "states": [
     "WV"
    ],
-   "salon_count": 2,
-   "city_count": 2,
+   "salon_count": 1,
+   "city_count": 1,
    "reach_mi": 18.0,
    "city_keys": [
-    "WV/barboursville",
     "WV/hurricane"
    ]
   },
@@ -12465,7 +12484,7 @@
    "salon_count": 11,
    "metro_key": "AZ/phoenix",
    "lat": 33.319614,
-   "lng": -111.736264
+   "lng": -111.736266
   },
   "AZ/glendale": {
    "city": "Glendale",
@@ -12563,8 +12582,8 @@
    "slug": "mesa",
    "salon_count": 13,
    "metro_key": "AZ/phoenix",
-   "lat": 33.396243,
-   "lng": -111.727751
+   "lat": 33.39625,
+   "lng": -111.727743
   },
   "AZ/oro-valley": {
    "city": "Oro Valley",
@@ -12689,8 +12708,8 @@
    "slug": "surprise",
    "salon_count": 5,
    "metro_key": "AZ/phoenix",
-   "lat": 33.639156,
-   "lng": -112.39221
+   "lat": 33.639154,
+   "lng": -112.392092
   },
   "AZ/tempe": {
    "city": "Tempe",
@@ -13911,10 +13930,10 @@
    "city": "Rocklin",
    "state": "CA",
    "slug": "rocklin",
-   "salon_count": 2,
+   "salon_count": 3,
    "metro_key": "CA/rancho-cordova",
-   "lat": 38.808549,
-   "lng": -121.231393
+   "lat": 38.816006,
+   "lng": -121.25254
   },
   "CA/rohnert-park": {
    "city": "Rohnert Park",
@@ -14797,15 +14816,6 @@
    "metro_key": "CT/derby",
    "lat": 41.330915,
    "lng": -73.085802
-  },
-  "CT/enfield": {
-   "city": "Enfield",
-   "state": "CT",
-   "slug": "enfield",
-   "salon_count": 1,
-   "metro_key": "MA/chicopee",
-   "lat": 41.997734,
-   "lng": -72.576897
   },
   "CT/groton": {
    "city": "Groton",
@@ -16260,10 +16270,10 @@
    "city": "Winter Haven",
    "state": "FL",
    "slug": "winter-haven",
-   "salon_count": 1,
+   "salon_count": 2,
    "metro_key": "FL/bartow",
-   "lat": 28.002798,
-   "lng": -81.716569
+   "lat": 28.013157,
+   "lng": -81.689717
   },
   "FL/winter-park": {
    "city": "Winter Park",
@@ -19807,7 +19817,7 @@
    "state": "KS",
    "slug": "bonner-springs",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.085711,
    "lng": -94.882493
   },
@@ -19838,6 +19848,15 @@
    "lat": 38.426086,
    "lng": -96.216561
   },
+  "KS/fort-leavenworth": {
+   "city": "Ft Leavenworth",
+   "state": "KS",
+   "slug": "ft-leavenworth",
+   "salon_count": 1,
+   "metro_key": "KS/lenexa",
+   "lat": 39.338344,
+   "lng": -94.920324
+  },
   "KS/garden-city": {
    "city": "Garden City",
    "state": "KS",
@@ -19852,7 +19871,7 @@
    "state": "KS",
    "slug": "gardner",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.810669,
    "lng": -94.889841
   },
@@ -19888,7 +19907,7 @@
    "state": "KS",
    "slug": "kansas-city",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.12929,
    "lng": -94.829333
   },
@@ -19897,7 +19916,7 @@
    "state": "KS",
    "slug": "lawrence",
    "salon_count": 3,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.953051,
    "lng": -95.276795
   },
@@ -19906,7 +19925,7 @@
    "state": "KS",
    "slug": "leavenworth",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.267338,
    "lng": -94.930493
   },
@@ -19915,7 +19934,7 @@
    "state": "KS",
    "slug": "leawood",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.913312,
    "lng": -94.636487
   },
@@ -19924,7 +19943,7 @@
    "state": "KS",
    "slug": "lenexa",
    "salon_count": 3,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.947824,
    "lng": -94.771043
   },
@@ -19942,7 +19961,7 @@
    "state": "KS",
    "slug": "merriam",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.025291,
    "lng": -94.689129
   },
@@ -19951,7 +19970,7 @@
    "state": "KS",
    "slug": "olathe",
    "salon_count": 6,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.876058,
    "lng": -94.784465
   },
@@ -19960,7 +19979,7 @@
    "state": "KS",
    "slug": "overland-park",
    "salon_count": 7,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.919318,
    "lng": -94.685184
   },
@@ -19969,7 +19988,7 @@
    "state": "KS",
    "slug": "paola",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.572898,
    "lng": -94.861479
   },
@@ -19987,7 +20006,7 @@
    "state": "KS",
    "slug": "prairie-village",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.989032,
    "lng": -94.609174
   },
@@ -19996,7 +20015,7 @@
    "state": "KS",
    "slug": "roeland-park",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.038825,
    "lng": -94.640242
   },
@@ -20014,7 +20033,7 @@
    "state": "KS",
    "slug": "shawnee",
    "salon_count": 2,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 39.01181,
    "lng": -94.785378
   },
@@ -20041,7 +20060,7 @@
    "state": "KY",
    "slug": "ashland",
    "salon_count": 1,
-   "metro_key": "KY/ashland",
+   "metro_key": "OH/south-point",
    "lat": 38.483451,
    "lng": -82.657758
   },
@@ -20509,7 +20528,7 @@
    "state": "MA",
    "slug": "athol",
    "salon_count": 1,
-   "metro_key": "MA/leominster",
+   "metro_key": "MA/athol",
    "lat": 42.580115,
    "lng": -72.188046
   },
@@ -20518,7 +20537,7 @@
    "state": "MA",
    "slug": "bedford",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.484576,
    "lng": -71.264054
   },
@@ -20527,7 +20546,7 @@
    "state": "MA",
    "slug": "billerica",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.556192,
    "lng": -71.262831
   },
@@ -20581,7 +20600,7 @@
    "state": "MA",
    "slug": "gardner",
    "salon_count": 1,
-   "metro_key": "MA/leominster",
+   "metro_key": "MA/athol",
    "lat": 42.558857,
    "lng": -71.989084
   },
@@ -20626,7 +20645,7 @@
    "state": "MA",
    "slug": "leominster",
    "salon_count": 2,
-   "metro_key": "MA/leominster",
+   "metro_key": "MA/westford",
    "lat": 42.539417,
    "lng": -71.74632
   },
@@ -20638,6 +20657,15 @@
    "metro_key": "MA/chicopee",
    "lat": 42.168787,
    "lng": -72.483292
+  },
+  "MA/marlborough": {
+   "city": "Marlborough",
+   "state": "MA",
+   "slug": "marlborough",
+   "salon_count": 1,
+   "metro_key": "MA/shrewsbury",
+   "lat": 42.340417,
+   "lng": -71.590562
   },
   "MA/mashpee": {
    "city": "Mashpee",
@@ -20680,7 +20708,7 @@
    "state": "MA",
    "slug": "oxford",
    "salon_count": 1,
-   "metro_key": "MA/oxford",
+   "metro_key": "MA/shrewsbury",
    "lat": 42.113461,
    "lng": -71.846812
   },
@@ -20707,7 +20735,7 @@
    "state": "MA",
    "slug": "shrewsbury",
    "salon_count": 1,
-   "metro_key": "MA/oxford",
+   "metro_key": "MA/shrewsbury",
    "lat": 42.273867,
    "lng": -71.752624
   },
@@ -20725,7 +20753,7 @@
    "state": "MA",
    "slug": "sutton",
    "salon_count": 1,
-   "metro_key": "MA/oxford",
+   "metro_key": "MA/shrewsbury",
    "lat": 42.159807,
    "lng": -71.734644
   },
@@ -20743,7 +20771,7 @@
    "state": "MA",
    "slug": "westborough",
    "salon_count": 1,
-   "metro_key": "MA/oxford",
+   "metro_key": "MA/shrewsbury",
    "lat": 42.281183,
    "lng": -71.647108
   },
@@ -20761,7 +20789,7 @@
    "state": "MA",
    "slug": "westford",
    "salon_count": 1,
-   "metro_key": "MA/leominster",
+   "metro_key": "MA/westford",
    "lat": 42.5658,
    "lng": -71.427808
   },
@@ -22110,10 +22138,10 @@
    "city": "Wyoming",
    "state": "MI",
    "slug": "wyoming",
-   "salon_count": 3,
+   "salon_count": 2,
    "metro_key": "MI/comstock-park",
-   "lat": 42.880058,
-   "lng": -85.695659
+   "lat": 42.863447,
+   "lng": -85.694614
   },
   "MI/ypsilanti": {
    "city": "Ypsilanti",
@@ -22344,10 +22372,10 @@
    "city": "Cottage Grove",
    "state": "MN",
    "slug": "cottage-grove",
-   "salon_count": 2,
-   "metro_key": "MN/plymouth",
-   "lat": 44.824833,
-   "lng": -92.943083
+   "salon_count": 1,
+   "metro_key": "MN/red-wing",
+   "lat": 44.815565,
+   "lng": -92.929604
   },
   "MN/crystal": {
    "city": "Crystal",
@@ -22948,7 +22976,7 @@
    "state": "MO",
    "slug": "belton",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.816176,
    "lng": -94.523836
   },
@@ -23128,7 +23156,7 @@
    "state": "MO",
    "slug": "harrisonville",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.652003,
    "lng": -94.359997
   },
@@ -23200,7 +23228,7 @@
    "state": "MO",
    "slug": "kansas-city",
    "salon_count": 12,
-   "metro_key": "MO/excelsior-springs",
+   "metro_key": "KS/lenexa",
    "lat": 39.16407,
    "lng": -94.583239
   },
@@ -23236,7 +23264,7 @@
    "state": "MO",
    "slug": "lees-summit",
    "salon_count": 4,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.916479,
    "lng": -94.373553
   },
@@ -23335,7 +23363,7 @@
    "state": "MO",
    "slug": "raymore",
    "salon_count": 1,
-   "metro_key": "KS/olathe",
+   "metro_key": "KS/lenexa",
    "lat": 38.812994,
    "lng": -94.467817
   },
@@ -24063,10 +24091,10 @@
    "city": "Kannapolis",
    "state": "NC",
    "slug": "kannapolis",
-   "salon_count": 1,
+   "salon_count": 2,
    "metro_key": "NC/harrisburg",
-   "lat": 35.451537,
-   "lng": -80.606104
+   "lat": 35.460036,
+   "lng": -80.637123
   },
   "NC/kernersville": {
    "city": "Kernersville",
@@ -24581,6 +24609,15 @@
    "lat": 35.226325,
    "lng": -79.396502
   },
+  "NC/whitsett": {
+   "city": "Whitsett",
+   "state": "NC",
+   "slug": "whitsett",
+   "salon_count": 1,
+   "metro_key": "NC/jamestown",
+   "lat": 36.064454,
+   "lng": -79.607369
+  },
   "NC/wilkesboro": {
    "city": "Wilkesboro",
    "state": "NC",
@@ -24758,8 +24795,8 @@
    "slug": "lincoln",
    "salon_count": 7,
    "metro_key": "NE/lincoln",
-   "lat": 40.786263,
-   "lng": -96.638931
+   "lat": 40.786205,
+   "lng": -96.638613
   },
   "NE/norfolk": {
    "city": "Norfolk",
@@ -24802,7 +24839,7 @@
    "state": "NH",
    "slug": "bedford",
    "salon_count": 1,
-   "metro_key": "NH/concord",
+   "metro_key": "NH/epping",
    "lat": 42.964275,
    "lng": -71.482977
   },
@@ -24811,7 +24848,7 @@
    "state": "NH",
    "slug": "concord",
    "salon_count": 1,
-   "metro_key": "NH/concord",
+   "metro_key": "NH/epping",
    "lat": 43.220218,
    "lng": -71.485784
   },
@@ -24820,7 +24857,7 @@
    "state": "NH",
    "slug": "derry",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "NH/epping",
    "lat": 42.881898,
    "lng": -71.323481
   },
@@ -24829,7 +24866,7 @@
    "state": "NH",
    "slug": "dover",
    "salon_count": 1,
-   "metro_key": "NH/rochester",
+   "metro_key": "NH/epping",
    "lat": 43.21831,
    "lng": -70.880488
   },
@@ -24838,7 +24875,7 @@
    "state": "NH",
    "slug": "epping",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "NH/epping",
    "lat": 43.024737,
    "lng": -71.077673
   },
@@ -24847,7 +24884,7 @@
    "state": "NH",
    "slug": "exeter",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "NH/epping",
    "lat": 42.98593,
    "lng": -70.935363
   },
@@ -24856,7 +24893,7 @@
    "state": "NH",
    "slug": "gilford",
    "salon_count": 1,
-   "metro_key": "NH/concord",
+   "metro_key": "NH/gilford",
    "lat": 43.561517,
    "lng": -71.44469
   },
@@ -24865,7 +24902,7 @@
    "state": "NH",
    "slug": "hooksett",
    "salon_count": 1,
-   "metro_key": "NH/concord",
+   "metro_key": "NH/epping",
    "lat": 43.046838,
    "lng": -71.461303
   },
@@ -24874,7 +24911,7 @@
    "state": "NH",
    "slug": "hudson",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.775373,
    "lng": -71.443402
   },
@@ -24883,7 +24920,7 @@
    "state": "NH",
    "slug": "manchester",
    "salon_count": 1,
-   "metro_key": "NH/concord",
+   "metro_key": "NH/epping",
    "lat": 42.961263,
    "lng": -71.442603
   },
@@ -24892,7 +24929,7 @@
    "state": "NH",
    "slug": "merrimack",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.849683,
    "lng": -71.494093
   },
@@ -24901,7 +24938,7 @@
    "state": "NH",
    "slug": "nashua",
    "salon_count": 2,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.743791,
    "lng": -71.470045
   },
@@ -24910,7 +24947,7 @@
    "state": "NH",
    "slug": "plaistow",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "NH/epping",
    "lat": 42.816354,
    "lng": -71.103671
   },
@@ -24919,7 +24956,7 @@
    "state": "NH",
    "slug": "portsmouth",
    "salon_count": 1,
-   "metro_key": "NH/rochester",
+   "metro_key": "NH/epping",
    "lat": 43.093332,
    "lng": -70.793086
   },
@@ -24928,7 +24965,7 @@
    "state": "NH",
    "slug": "rochester",
    "salon_count": 1,
-   "metro_key": "NH/rochester",
+   "metro_key": "NH/epping",
    "lat": 43.292404,
    "lng": -70.99721
   },
@@ -24937,7 +24974,7 @@
    "state": "NH",
    "slug": "salem",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "MA/westford",
    "lat": 42.766922,
    "lng": -71.220893
   },
@@ -24946,7 +24983,7 @@
    "state": "NH",
    "slug": "seabrook",
    "salon_count": 1,
-   "metro_key": "NH/plaistow",
+   "metro_key": "NH/epping",
    "lat": 42.89153,
    "lng": -70.87055
   },
@@ -25496,7 +25533,7 @@
    "slug": "albuquerque",
    "salon_count": 16,
    "metro_key": "NM/albuquerque",
-   "lat": 35.127093,
+   "lat": 35.127102,
    "lng": -106.603912
   },
   "NM/carlsbad": {
@@ -26214,10 +26251,10 @@
    "city": "Cincinnati",
    "state": "OH",
    "slug": "cincinnati",
-   "salon_count": 21,
+   "salon_count": 20,
    "metro_key": "OH/mason",
-   "lat": 39.180653,
-   "lng": -84.435107
+   "lat": 39.179455,
+   "lng": -84.423138
   },
   "OH/circleville": {
    "city": "Circleville",
@@ -27235,6 +27272,15 @@
    "metro_key": "OH/mason",
    "lat": 39.3804,
    "lng": -84.221242
+  },
+  "OH/south-point": {
+   "city": "South Point",
+   "state": "OH",
+   "slug": "south-point",
+   "salon_count": 1,
+   "metro_key": "OH/south-point",
+   "lat": 38.411802,
+   "lng": -82.527164
   },
   "OH/springboro": {
    "city": "Springboro",
@@ -28709,8 +28755,8 @@
    "slug": "monroeville",
    "salon_count": 1,
    "metro_key": "PA/verona",
-   "lat": 40.43847,
-   "lng": -79.765005
+   "lat": 40.438394,
+   "lng": -79.764672
   },
   "PA/moon-township": {
    "city": "Moon Township",
@@ -29958,10 +30004,10 @@
    "city": "Hixson",
    "state": "TN",
    "slug": "hixson",
-   "salon_count": 3,
+   "salon_count": 2,
    "metro_key": "TN/chattanooga",
-   "lat": 35.14801,
-   "lng": -85.233046
+   "lat": 35.143901,
+   "lng": -85.226084
   },
   "TN/jacksboro": {
    "city": "Jacksboro",
@@ -31139,8 +31185,8 @@
    "slug": "katy",
    "salon_count": 11,
    "metro_key": "TX/houston",
-   "lat": 29.780287,
-   "lng": -95.807611
+   "lat": 29.780286,
+   "lng": -95.80761
   },
   "TX/kaufman": {
    "city": "Kaufman",
@@ -31295,6 +31341,15 @@
    "lat": 30.575038,
    "lng": -97.852222
   },
+  "TX/levelland": {
+   "city": "Levelland",
+   "state": "TX",
+   "slug": "levelland",
+   "salon_count": 1,
+   "metro_key": "TX/levelland",
+   "lat": 33.594505,
+   "lng": -102.360739
+  },
   "TX/lewisville": {
    "city": "Lewisville",
    "state": "TX",
@@ -31382,8 +31437,8 @@
    "slug": "lubbock",
    "salon_count": 7,
    "metro_key": "TX/lubbock",
-   "lat": 33.537693,
-   "lng": -101.911904
+   "lat": 33.537729,
+   "lng": -101.911918
   },
   "TX/lucas": {
    "city": "Lucas",
@@ -31679,8 +31734,8 @@
    "slug": "plano",
    "salon_count": 7,
    "metro_key": "TX/farmers-branch",
-   "lat": 33.05968,
-   "lng": -96.767972
+   "lat": 33.059692,
+   "lng": -96.767993
   },
   "TX/pleasanton": {
    "city": "Pleasanton",
@@ -32469,10 +32524,10 @@
    "city": "Salt Lake City",
    "state": "UT",
    "slug": "salt-lake-city",
-   "salon_count": 8,
+   "salon_count": 7,
    "metro_key": "UT/salt-lake-city",
-   "lat": 40.710554,
-   "lng": -111.844703
+   "lat": 40.706466,
+   "lng": -111.847223
   },
   "UT/sandy": {
    "city": "Sandy",
@@ -34423,7 +34478,7 @@
    "state": "WV",
    "slug": "barboursville",
    "salon_count": 1,
-   "metro_key": "WV/hurricane",
+   "metro_key": "OH/south-point",
    "lat": 38.42181,
    "lng": -82.288667
   },
