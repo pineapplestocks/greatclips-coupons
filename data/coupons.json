@@ -1,9 +1,9 @@
 {
-  "scraped_at": "2026-12-04T13:26:39.011732",
-  "total_coupons": 41,
+  "scraped_at": "2026-12-04T23:31:06.439071",
+  "total_coupons": 42,
   "verification": {
-    "attempted": 41,
-    "verified": 41,
+    "attempted": 42,
+    "verified": 42,
     "removed": 0,
     "unavailable": 0
   },
@@ -409,6 +409,20 @@
     {
       "url": "https://offers.greatclips.com/YNGpEgE",
       "coupon_code": "YNGpEgE",
+      "image_url": "https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8462/50707-002-1200x600-10.99.jpg",
+      "state": "UNKNOWN",
+      "price": "$10.99",
+      "market": "UNKNOWN",
+      "expiration": null,
+      "last_verified": "2026-12-04",
+      "source": "facebook_ad_library",
+      "participating_location_note": null,
+      "added_date": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "url": "https://offers.greatclips.com/EviATX1",
+      "coupon_code": "EviATX1",
       "image_url": "https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8462/50707-002-1200x600-10.99.jpg",
       "state": "UNKNOWN",
       "price": "$10.99",

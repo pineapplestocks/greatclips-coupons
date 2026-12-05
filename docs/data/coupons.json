@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-04T20:26:51Z",
- "scraped_at": "2026-12-04T13:26:39.011732",
- "total": 41,
+ "generated_at": "2026-12-05T06:31:27Z",
+ "scraped_at": "2026-12-04T23:31:06.439071",
+ "total": 42,
  "scopes": {
-  "unknown": 39,
+  "unknown": 40,
   "national": 1,
   "area": 1
  },
@@ -328,6 +328,16 @@
   {
    "url": "https://offers.greatclips.com/YNGpEgE",
    "coupon_code": "YNGpEgE",
+   "price": "$10.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-04",
+   "scope": "unknown",
+   "price_value": 10.99
+  },
+  {
+   "url": "https://offers.greatclips.com/EviATX1",
+   "coupon_code": "EviATX1",
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
