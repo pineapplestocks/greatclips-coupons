@@ -1,24 +1,6 @@
 {
   "history": [
     {
-      "coupon_url": "https://offers.greatclips.com/2SXfKr1"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/tjVfvhA"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/WwsRrEB"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/R12OToz"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/vMaE8CK"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/gS1yuyY"
-    },
-    {
       "coupon_url": "https://offers.greatclips.com/8nLBx6P"
     },
     {
@@ -1751,9 +1733,33 @@
       "provider": "buffer",
       "tweet_id": null,
       "tweet_text": "Great Clips savings update: $6.99 coupon in UNKNOWN. Limited time offer.\n\nCheck availability: https://greatclipsdeal.com/coupon-codes/#HfutroH\n\n#GreatClips #SaveMoney"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/4ECj50d"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/EDIVtMW"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/Iq7XsJZ"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/aCAtuVU"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/sO7Zl41"
+    },
+    {
+      "coupon_code": "9rnpzFR",
+      "coupon_url": "https://offers.greatclips.com/9rnpzFR",
+      "post_id": "6b1491716f7991d6c5ebc736",
+      "posted_at": "2026-12-05T22:34:25Z",
+      "provider": "buffer",
+      "tweet_id": null,
+      "tweet_text": "Fresh haircut savings: $7.99 in UNKNOWN. Limited time offer.\n\nMore coupons: https://greatclipsdeal.com/coupon-codes/#9rnpzFR\n\n#GreatClips #HaircutDeals"
     }
   ],
-  "last_post": "2026-12-05T11:41:13Z",
+  "last_post": "2026-12-05T22:34:25Z",
   "posted": [
     "https://offers.greatclips.com/0EauRlu",
     "https://offers.greatclips.com/0GYOPx2",
@@ -1802,6 +1808,7 @@
     "https://offers.greatclips.com/8nLBx6P",
     "https://offers.greatclips.com/90e1ema",
     "https://offers.greatclips.com/9dfsvKP",
+    "https://offers.greatclips.com/9rnpzFR",
     "https://offers.greatclips.com/A8jOa9H",
     "https://offers.greatclips.com/AKZtFDP",
     "https://offers.greatclips.com/Ao59KZQ",
