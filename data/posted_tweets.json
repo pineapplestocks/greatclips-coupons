@@ -1,18 +1,6 @@
 {
   "history": [
     {
-      "coupon_url": "https://offers.greatclips.com/0GYOPx2"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/c0Vjn1o"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/WA4FJ3X"
-    },
-    {
-      "coupon_url": "https://offers.greatclips.com/3PTd2BK"
-    },
-    {
       "coupon_url": "https://offers.greatclips.com/EDIVtMW"
     },
     {
@@ -1739,9 +1727,27 @@
       "provider": "buffer",
       "tweet_id": null,
       "tweet_text": "Great Clips savings update: $5.99 coupon in UNKNOWN. Limited time offer.\n\nCheck availability: https://greatclipsdeal.com/coupon-codes/#EuaKrxx\n\n#GreatClips #SaveMoney"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/MSVhpN1"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/MefwWgj"
+    },
+    {
+      "coupon_url": "https://offers.greatclips.com/p0k2yZ0"
+    },
+    {
+      "coupon_code": "8CuYmPi",
+      "coupon_url": "https://offers.greatclips.com/8CuYmPi",
+      "post_id": "6b1384df553e4aa09ce42d3c",
+      "posted_at": "2026-12-05T03:28:32Z",
+      "provider": "buffer",
+      "tweet_id": null,
+      "tweet_text": "Great Clips savings update: $6.99 coupon in UNKNOWN. Limited time offer.\n\nCheck availability: https://greatclipsdeal.com/coupon-codes/#8CuYmPi\n\n#GreatClips #SaveMoney"
     }
   ],
-  "last_post": "2026-12-04T22:57:50Z",
+  "last_post": "2026-12-05T03:28:32Z",
   "posted": [
     "https://offers.greatclips.com/0EauRlu",
     "https://offers.greatclips.com/0GYOPx2",
@@ -1780,6 +1786,7 @@
     "https://offers.greatclips.com/6bWu89Y",
     "https://offers.greatclips.com/7mvadpZ",
     "https://offers.greatclips.com/7zUyCOc",
+    "https://offers.greatclips.com/8CuYmPi",
     "https://offers.greatclips.com/8FJ8mLg",
     "https://offers.greatclips.com/8NUmR2H",
     "https://offers.greatclips.com/8RKvAIm",
