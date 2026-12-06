@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-05T19:59:32Z",
- "scraped_at": "2026-12-05T12:59:18.734299",
- "total": 42,
+ "generated_at": "2026-12-06T06:18:07Z",
+ "scraped_at": "2026-12-05T23:17:47.293627",
+ "total": 53,
  "scopes": {
-  "unknown": 40,
+  "unknown": 51,
   "national": 1,
   "area": 1
  },
@@ -132,6 +132,46 @@
    "price_value": 7.99
   },
   {
+   "url": "https://offers.greatclips.com/59CBSru",
+   "coupon_code": "59CBSru",
+   "price": "$7.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 7.99
+  },
+  {
+   "url": "https://offers.greatclips.com/7H6SDWl",
+   "coupon_code": "7H6SDWl",
+   "price": "$7.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 7.99
+  },
+  {
+   "url": "https://offers.greatclips.com/gtxjbGj",
+   "coupon_code": "gtxjbGj",
+   "price": "$7.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 7.99
+  },
+  {
+   "url": "https://offers.greatclips.com/mJ8Q92q",
+   "coupon_code": "mJ8Q92q",
+   "price": "$7.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 7.99
+  },
+  {
    "url": "https://offers.greatclips.com/yJoSr8A",
    "coupon_code": "yJoSr8A",
    "price": "$8.99",
@@ -144,6 +184,16 @@
   {
    "url": "https://offers.greatclips.com/KN98e0E",
    "coupon_code": "KN98e0E",
+   "price": "$8.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 8.99
+  },
+  {
+   "url": "https://offers.greatclips.com/P3bPhs7",
+   "coupon_code": "P3bPhs7",
    "price": "$8.99",
    "state": "Other",
    "market": "UNKNOWN",
@@ -386,6 +436,36 @@
    "price_value": 12.99
   },
   {
+   "url": "https://offers.greatclips.com/BPxNfhv",
+   "coupon_code": "BPxNfhv",
+   "price": "$12.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 12.99
+  },
+  {
+   "url": "https://offers.greatclips.com/ZC24btB",
+   "coupon_code": "ZC24btB",
+   "price": "$12.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 12.99
+  },
+  {
+   "url": "https://offers.greatclips.com/6vdPfgJ",
+   "coupon_code": "6vdPfgJ",
+   "price": "$13.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 13.99
+  },
+  {
    "url": "https://offers.greatclips.com/vlvGBO2",
    "coupon_code": "vlvGBO2",
    "price": "$14.99",
@@ -426,6 +506,16 @@
    "price_value": 14.99
   },
   {
+   "url": "https://offers.greatclips.com/cL69afO",
+   "coupon_code": "cL69afO",
+   "price": "$14.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 14.99
+  },
+  {
    "url": "https://offers.greatclips.com/Bheza7v",
    "coupon_code": "Bheza7v",
    "price": "$15.99",
@@ -434,6 +524,16 @@
    "last_verified": "2026-12-05",
    "scope": "unknown",
    "price_value": 15.99
+  },
+  {
+   "url": "https://offers.greatclips.com/wtf21Tj",
+   "coupon_code": "wtf21Tj",
+   "price": "$16.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 16.99
   },
   {
    "url": "https://offers.greatclips.com/o98ZFt9",
@@ -458,6 +558,16 @@
   {
    "url": "https://offers.greatclips.com/PywFnTc",
    "coupon_code": "PywFnTc",
+   "price": "$17.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-05",
+   "scope": "unknown",
+   "price_value": 17.99
+  },
+  {
+   "url": "https://offers.greatclips.com/Og4y0Bf",
+   "coupon_code": "Og4y0Bf",
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
