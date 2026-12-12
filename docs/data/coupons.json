@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-12T01:28:54Z",
- "scraped_at": "2026-12-11T01:58:43.449192",
- "total": 55,
+ "generated_at": "2026-12-12T05:20:47Z",
+ "scraped_at": "2026-12-11T22:20:27.143781",
+ "total": 57,
  "scopes": {
-  "unknown": 52,
+  "unknown": 54,
   "national": 1,
   "area": 2
  },
@@ -251,6 +251,26 @@
    "market": "CSRA",
    "last_verified": "2026-12-11",
    "participating_location_note": "Valid at participating locations in CSRA",
+   "scope": "unknown",
+   "price_value": 9.99
+  },
+  {
+   "url": "https://offers.greatclips.com/mQFpQ69",
+   "coupon_code": "mQFpQ69",
+   "price": "$9.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-11",
+   "scope": "unknown",
+   "price_value": 9.99
+  },
+  {
+   "url": "https://offers.greatclips.com/6CbHTJT",
+   "coupon_code": "6CbHTJT",
+   "price": "$9.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-11",
    "scope": "unknown",
    "price_value": 9.99
   },

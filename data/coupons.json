@@ -1,9 +1,9 @@
 {
-  "scraped_at": "2026-12-11T01:58:43.449192",
-  "total_coupons": 55,
+  "scraped_at": "2026-12-11T22:20:27.143781",
+  "total_coupons": 57,
   "verification": {
-    "attempted": 55,
-    "verified": 55,
+    "attempted": 57,
+    "verified": 57,
     "removed": 0,
     "unavailable": 0
   },
@@ -162,7 +162,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-04",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/9rnpzFR",
@@ -176,7 +176,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-04",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/59CBSru",
@@ -204,7 +204,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-05",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/gtxjbGj",
@@ -218,7 +218,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-05",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/mJ8Q92q",
@@ -232,7 +232,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-05",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/OmhgQpY",
@@ -347,6 +347,34 @@
       "participating_location_note": "Valid at participating locations in CSRA",
       "added_date": "2026-11-21",
       "last_seen": "2026-11-24"
+    },
+    {
+      "url": "https://offers.greatclips.com/mQFpQ69",
+      "coupon_code": "mQFpQ69",
+      "image_url": "https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8460/50707-002-1200x600-9.99.jpg",
+      "state": "UNKNOWN",
+      "price": "$9.99",
+      "market": "UNKNOWN",
+      "expiration": null,
+      "last_verified": "2026-12-11",
+      "source": "facebook_ad_library",
+      "participating_location_note": null,
+      "added_date": "2026-12-11",
+      "last_seen": "2026-12-11"
+    },
+    {
+      "url": "https://offers.greatclips.com/6CbHTJT",
+      "coupon_code": "6CbHTJT",
+      "image_url": "https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8460/50707-002-1200x600-9.99.jpg",
+      "state": "UNKNOWN",
+      "price": "$9.99",
+      "market": "UNKNOWN",
+      "expiration": null,
+      "last_verified": "2026-12-11",
+      "source": "facebook_ad_library",
+      "participating_location_note": null,
+      "added_date": "2026-12-11",
+      "last_seen": "2026-12-11"
     },
     {
       "url": "https://offers.greatclips.com/S4UF84l",
@@ -784,7 +812,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-05",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-11"
     }
   ]
 }
