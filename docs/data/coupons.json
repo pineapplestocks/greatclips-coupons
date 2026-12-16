@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-16T03:42:48Z",
- "scraped_at": "2026-12-15T02:38:54.311759",
- "total": 57,
+ "generated_at": "2026-12-16T05:40:27Z",
+ "scraped_at": "2026-12-15T22:40:07.780032",
+ "total": 58,
  "scopes": {
-  "unknown": 54,
+  "unknown": 55,
   "national": 1,
   "area": 2
  },
@@ -458,6 +458,16 @@
     "TX/pflugerville",
     "TX/taylor"
    ]
+  },
+  {
+   "url": "https://offers.greatclips.com/Uc4JXAU",
+   "coupon_code": "Uc4JXAU",
+   "price": "$10.99",
+   "state": "Other",
+   "market": "UNKNOWN",
+   "last_verified": "2026-12-15",
+   "scope": "unknown",
+   "price_value": 10.99
   },
   {
    "url": "https://offers.greatclips.com/wtXMVaZ",

@@ -1,9 +1,9 @@
 {
-  "scraped_at": "2026-12-15T02:38:54.311759",
-  "total_coupons": 57,
+  "scraped_at": "2026-12-15T22:40:07.780032",
+  "total_coupons": 58,
   "verification": {
-    "attempted": 57,
-    "verified": 57,
+    "attempted": 58,
+    "verified": 58,
     "removed": 0,
     "unavailable": 0
   },
@@ -561,6 +561,20 @@
       "participating_location_note": "Valid at participating locations in Austin",
       "added_date": "2026-12-06",
       "last_seen": "2026-12-11"
+    },
+    {
+      "url": "https://offers.greatclips.com/Uc4JXAU",
+      "coupon_code": "Uc4JXAU",
+      "image_url": "https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8462/50707-002-1200x600-10.99.jpg",
+      "state": "UNKNOWN",
+      "price": "$10.99",
+      "market": "UNKNOWN",
+      "expiration": null,
+      "last_verified": "2026-12-15",
+      "source": "facebook_ad_library",
+      "participating_location_note": null,
+      "added_date": "2026-12-15",
+      "last_seen": "2026-12-15"
     },
     {
       "url": "https://offers.greatclips.com/wtXMVaZ",
