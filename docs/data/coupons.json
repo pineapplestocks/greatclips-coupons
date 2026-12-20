@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-20T03:58:56Z",
- "scraped_at": "2026-12-19T20:58:41.678149",
- "total": 56,
+ "generated_at": "2026-12-20T11:45:47Z",
+ "scraped_at": "2026-12-20T04:45:30.683960",
+ "total": 44,
  "scopes": {
-  "unknown": 53,
+  "unknown": 41,
   "national": 1,
   "area": 2
  },
@@ -14,7 +14,7 @@
    "price": "$3.00",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 3.0
   },
@@ -26,7 +26,7 @@
    "state": "AREA",
    "area_name": "participating US",
    "market": "US",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "participating_location_note": "Valid at participating US locations",
    "scope": "national",
    "price_value": 5.0
@@ -37,7 +37,7 @@
    "price": "$5.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 5.99
   },
@@ -47,7 +47,7 @@
    "price": "$6.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 6.99
   },
@@ -57,39 +57,9 @@
    "price": "$6.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 6.99
-  },
-  {
-   "url": "https://offers.greatclips.com/mvoeYl6",
-   "coupon_code": "mvoeYl6",
-   "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 7.99
-  },
-  {
-   "url": "https://offers.greatclips.com/6VusHl4",
-   "coupon_code": "6VusHl4",
-   "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 7.99
-  },
-  {
-   "url": "https://offers.greatclips.com/ZGSPrvl",
-   "coupon_code": "ZGSPrvl",
-   "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 7.99
   },
   {
    "url": "https://offers.greatclips.com/WJiUPQ3",
@@ -97,7 +67,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -107,7 +77,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -117,7 +87,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -127,7 +97,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -137,7 +107,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -147,7 +117,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -157,7 +127,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -167,7 +137,7 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
   },
@@ -177,19 +147,9 @@
    "price": "$7.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 7.99
-  },
-  {
-   "url": "https://offers.greatclips.com/KN98e0E",
-   "coupon_code": "KN98e0E",
-   "price": "$8.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 8.99
   },
   {
    "url": "https://offers.greatclips.com/P3bPhs7",
@@ -197,29 +157,9 @@
    "price": "$8.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 8.99
-  },
-  {
-   "url": "https://offers.greatclips.com/pptLLcL",
-   "coupon_code": "pptLLcL",
-   "price": "$9.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 9.99
-  },
-  {
-   "url": "https://offers.greatclips.com/mAUQBL0",
-   "coupon_code": "mAUQBL0",
-   "price": "$9.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 9.99
   },
   {
    "url": "https://offers.greatclips.com/0lzmnh6",
@@ -229,7 +169,7 @@
    "state": "AREA",
    "area_name": "participating CSRA",
    "market": "CSRA",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "participating_location_note": "Valid at participating locations in CSRA",
    "scope": "unknown",
    "price_value": 9.99
@@ -240,7 +180,7 @@
    "price": "$9.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 9.99
   },
@@ -250,7 +190,7 @@
    "price": "$9.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 9.99
   },
@@ -260,7 +200,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -270,7 +210,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -280,7 +220,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -292,7 +232,7 @@
    "state": "AREA",
    "area_name": "participating Phoenix & Northern/Western AZ",
    "market": "Phoenix & Northern/Western AZ",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "participating_location_note": "Valid at participating locations in Phoenix & Northern/Western AZ",
    "scope": "area",
    "price_value": 10.99,
@@ -331,7 +271,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -341,7 +281,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -351,7 +291,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -361,7 +301,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -371,7 +311,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -381,7 +321,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -391,7 +331,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -401,7 +341,7 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
   },
@@ -413,7 +353,7 @@
    "state": "AREA",
    "area_name": "participating Austin",
    "market": "Austin",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "participating_location_note": "Valid at participating locations in Austin",
    "scope": "area",
    "price_value": 10.99,
@@ -445,39 +385,9 @@
    "price": "$10.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/wtXMVaZ",
-   "coupon_code": "wtXMVaZ",
-   "price": "$11.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 11.99
-  },
-  {
-   "url": "https://offers.greatclips.com/vkxJKK5",
-   "coupon_code": "vkxJKK5",
-   "price": "$12.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 12.99
-  },
-  {
-   "url": "https://offers.greatclips.com/kib7VLH",
-   "coupon_code": "kib7VLH",
-   "price": "$12.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 12.99
   },
   {
    "url": "https://offers.greatclips.com/aq10vKr",
@@ -485,7 +395,7 @@
    "price": "$12.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 12.99
   },
@@ -495,7 +405,7 @@
    "price": "$12.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 12.99
   },
@@ -505,7 +415,7 @@
    "price": "$12.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 12.99
   },
@@ -515,19 +425,9 @@
    "price": "$13.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 13.99
-  },
-  {
-   "url": "https://offers.greatclips.com/vlvGBO2",
-   "coupon_code": "vlvGBO2",
-   "price": "$14.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 14.99
   },
   {
    "url": "https://offers.greatclips.com/W0rGf4Y",
@@ -535,7 +435,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -545,7 +445,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -555,7 +455,7 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 14.99
   },
@@ -565,19 +465,9 @@
    "price": "$14.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 14.99
-  },
-  {
-   "url": "https://offers.greatclips.com/Bheza7v",
-   "coupon_code": "Bheza7v",
-   "price": "$15.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 15.99
   },
   {
    "url": "https://offers.greatclips.com/wtf21Tj",
@@ -585,19 +475,9 @@
    "price": "$16.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 16.99
-  },
-  {
-   "url": "https://offers.greatclips.com/o98ZFt9",
-   "coupon_code": "o98ZFt9",
-   "price": "$17.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
-   "scope": "unknown",
-   "price_value": 17.99
   },
   {
    "url": "https://offers.greatclips.com/r4rTqaV",
@@ -605,7 +485,7 @@
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 17.99
   },
@@ -615,7 +495,7 @@
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 17.99
   },
@@ -625,7 +505,7 @@
    "price": "$17.99",
    "state": "Other",
    "market": "UNKNOWN",
-   "last_verified": "2026-12-19",
+   "last_verified": "2026-12-20",
    "scope": "unknown",
    "price_value": 17.99
   }
