@@ -811,6 +811,143 @@ def refresh_stale_months(cities: dict, check: bool) -> tuple[int, int]:
     return scanned, updated
 
 
+
+
+STATIC_STATE_SLUGS = {
+    "alabama": "AL", "alaska": "AK", "arkansas": "AR", "connecticut": "CT",
+    "delaware": "DE", "hawaii": "HI", "idaho": "ID", "iowa": "IA",
+    "kansas": "KS", "kentucky": "KY", "louisiana": "LA", "maine": "ME",
+    "maryland": "MD", "mississippi": "MS", "missouri": "MO", "montana": "MT",
+    "nebraska": "NE", "nevada": "NV", "new-hampshire": "NH", "new-mexico": "NM",
+    "north-dakota": "ND", "oklahoma": "OK", "oregon": "OR", "rhode-island": "RI",
+    "south-carolina": "SC", "south-dakota": "SD", "utah": "UT", "vermont": "VT",
+    "west-virginia": "WV", "wyoming": "WY",
+}
+STATE_COUPONS_START = "<!-- GC-STATE-COUPONS:START -->"
+STATE_COUPONS_END = "<!-- GC-STATE-COUPONS:END -->"
+STATE_MONTH_LINKS_START = "<!-- GC-MONTH-LINKS:START -->"
+STATE_MONTH_LINKS_END = "<!-- GC-MONTH-LINKS:END -->"
+
+
+def _render_static_state_cards(coupons: list[dict], state_code: str, state_name: str) -> tuple[str, int]:
+    import html as _html
+    matched = [
+        c for c in coupons
+        if (c.get("state") or "").upper() == state_code
+        or state_name.lower() in (c.get("location_name") or "").lower()
+    ]
+    note = ""
+    if not matched:
+        national = [c for c in coupons if c.get("scope") == "national"]
+        if national:
+            matched = national
+            note = (
+                f'<p class="col-span-2 text-sm text-slate-600 mb-1">'
+                f'No {state_name}-only coupon is on the board today. Here is the current nationwide offer:</p>'
+            )
+        else:
+            return (
+                '<div class="col-span-2 bg-white rounded-xl p-8 shadow-md text-center">'
+                f'<p class="text-slate-600 mb-4">No {state_name}-specific coupon is live right now. '
+                'Check the full board for updates.</p>'
+                '<a href="/" class="inline-block bg-purple-700 text-white font-semibold py-2 px-6 rounded-lg hover:bg-purple-800">'
+                'View All Coupons</a></div>',
+                0,
+            )
+    cards = [note] if note else []
+    for c in matched[:12]:
+        label = national_offer.deal_label(c) or c.get("price") or "$5 off"
+        url = (c.get("url") or c.get("link") or "/").strip()
+        exp = (c.get("expiration") or "").strip()
+        img = (c.get("image_url") or "").strip()
+        place = (
+            "Participating US salons"
+            if c.get("scope") == "national"
+            else ", ".join(x for x in (c.get("city"), c.get("state")) if x) or c.get("location_name") or state_code
+        )
+        desc = f"{_html.escape(label)} coupon — {_html.escape(place)}"
+        if exp:
+            desc += f" (Exp: {_html.escape(exp)})"
+        media = (
+            f'<img src="{_html.escape(img)}" alt="Great Clips {_html.escape(label)} coupon" '
+            f'width="400" height="200" loading="lazy" decoding="async" class="w-full h-full object-cover">'
+            if img
+            else f'<span class="text-4xl font-bold text-purple-700">{_html.escape(label)}</span>'
+        )
+        cards.append(
+            f'<div class="coupon-card bg-white rounded-xl overflow-hidden shadow-md">'
+            f'<div class="aspect-video bg-gradient-to-br from-purple-100 to-violet-100 flex items-center justify-center">{media}</div>'
+            f'<div class="p-4">'
+            f'<div class="flex justify-between items-start mb-2">'
+            f'<span class="bg-green-100 text-green-800 text-sm font-bold px-2 py-1 rounded">{_html.escape(label)}</span>'
+            f'<span class="text-xs text-slate-600">{_html.escape(state_code if c.get("scope") != "national" else "US")}</span>'
+            f'</div>'
+            f'<p class="text-slate-600 text-sm mb-3">{desc}</p>'
+            f'<a href="{_html.escape(url)}" target="_blank" rel="noopener" '
+            f'class="block w-full bg-purple-700 text-white text-center py-2 rounded-lg hover:bg-purple-800 font-medium">'
+            f'Get Coupon</a>'
+            f'</div></div>'
+        )
+    return "\n".join(cards), len(matched)
+
+
+def inject_static_state_coupons(check: bool = False) -> tuple[int, int]:
+    """Server-side render live coupons and fix coupon.link on the 30 static state pages."""
+    feed_path = DOCS / "data" / "coupons.json"
+    if not feed_path.is_file():
+        return 0, 0
+    feed = json.loads(feed_path.read_text(encoding="utf-8"))
+    coupons = feed.get("coupons", [])
+    updated = 0
+    month_links = (
+        STATE_MONTH_LINKS_START + "\n"
+        + '        <section class="bg-white rounded-2xl shadow-md p-6 mb-8">\n'
+        + '            <h2 class="text-xl font-bold text-slate-900 mb-3">Coupons by Month</h2>\n'
+        + '            <div class="flex flex-wrap gap-2">\n'
+        + '                <a href="/december-2026" class="rounded-lg bg-purple-50 border border-purple-200 px-4 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-100">December 2026 Coupons</a>\n'
+        + '                <a href="/january-2027" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700">January 2027 Coupons</a>\n'
+        + '                <a href="/coupon-codes" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700">All Coupon Codes</a>\n'
+        + '            </div>\n'
+        + '        </section>\n'
+        + STATE_MONTH_LINKS_END
+    )
+    for slug, code in sorted(STATIC_STATE_SLUGS.items()):
+        path = DOCS / f"{slug}.html"
+        if not path.is_file():
+            continue
+        state_name = slug.replace("-", " ").title()
+        orig = path.read_text(encoding="utf-8")
+        text = orig
+        cards_html, count = _render_static_state_cards(coupons, code, state_name)
+        wrapped = "\n" + STATE_COUPONS_START + "\n" + cards_html + "\n" + STATE_COUPONS_END + "\n            "
+        grid_pat = re.compile(r'(<div id="couponGrid"[^>]*>)(.*?)(</div>\s*</section>)', re.S)
+        text, n_grid = grid_pat.subn(lambda m: m.group(1) + wrapped + m.group(3), text, count=1)
+        if not n_grid:
+            continue
+        text = re.sub(r'(<div[^>]*id="couponCount"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + str(count) + m.group(2), text, count=1)
+        text = text.replace("coupon.link || '/'", "coupon.url || coupon.link || '/'")
+        text = text.replace("coupon.price || '$5 off'", "coupon.deal_label || coupon.price || '$5 off'")
+        text = text.replace(
+            "                if (stateCoupons.length === 0) {\n                    // Show all coupons if none match\n                    displayCoupons(data.coupons.slice(0, 8));",
+            "                if (stateCoupons.length === 0) {\n                    const nat = data.coupons.filter(c => c.scope === 'national');\n                    if (nat.length) displayCoupons(nat); else return;",
+        )
+        text = re.sub(
+            r"\} catch \(e\) \{\s*// Show placeholder message.*?document\.getElementById\('couponGrid'\)\.innerHTML = `.*?`;\s*\}",
+            "} catch (e) {\n                // Keep SSR coupons visible if feed fetch fails\n            }",
+            text,
+            flags=re.S,
+        )
+        if STATE_MONTH_LINKS_START in text:
+            text = re.sub(re.escape(STATE_MONTH_LINKS_START) + r".*?" + re.escape(STATE_MONTH_LINKS_END), month_links, text, count=1, flags=re.S)
+        elif "<!-- Other States -->" in text:
+            text = text.replace("<!-- Other States -->", month_links + "\n        <!-- Other States -->", 1)
+        if text != orig:
+            updated += 1
+            if not check:
+                path.write_text(text, encoding="utf-8")
+    return len(STATIC_STATE_SLUGS), updated
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="report without writing")
@@ -857,6 +994,9 @@ def main() -> int:
     )
     print(f"  updated {updated_c}, skipped {skipped_c}, location counts corrected on {fixed}, "
           f"stale prices corrected on {priced_c}")
+
+    total_s30, upd_s30 = inject_static_state_coupons(args.check)
+    print(f"Static state pages (SSR coupons): updated {upd_s30} of {total_s30}")
 
     if args.check:
         print("\n(--check: no files were written)")

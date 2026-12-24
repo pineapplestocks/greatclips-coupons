@@ -31,8 +31,8 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
@@ -60,7 +60,7 @@
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-14">
                 <a href="/" class="flex items-center gap-2">
-                    <img src="https://raw.githubusercontent.com/pineapplestocks/greatclips-coupons/main/docs/logo.png" alt="GreatClipsDeal" class="h-8 w-8 rounded-full object-cover">
+                    <img src="/logo.webp" alt="GreatClipsDeal" width="32" height="32" decoding="async" class="h-8 w-8 rounded-full object-cover">
                     <span class="font-bold text-lg text-purple-600">GreatClipsDeal</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-sm">
@@ -237,6 +237,12 @@
                     <p class="text-slate-600">Simply click the coupon on our site, save or screenshot it, and show it to your stylist before your haircut. <a href="/how-to-use" class="text-purple-600 hover:underline">See our full guide</a>.</p>
                 </div>
             </div>
+        </section>
+
+        <section class="bg-white rounded-2xl shadow-sm p-8 mb-10">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Browse Other Months</h2>
+            <div class="flex items-center justify-between mb-4 text-sm"><a href="/january-2026" class="text-purple-700 hover:underline font-medium">&larr; January 2026</a><a href="/march-2026" class="text-purple-700 hover:underline font-medium">March 2026 &rarr;</a></div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 text-center"><a href="/january-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Jan 2026</a><a href="/february-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-purple-600 text-white border-purple-600">Feb 2026</a><a href="/march-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Mar 2026</a><a href="/april-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Apr 2026</a><a href="/may-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">May 2026</a><a href="/june-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Jun 2026</a><a href="/july-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Jul 2026</a><a href="/august-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Aug 2026</a><a href="/september-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Sep 2026</a><a href="/october-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Oct 2026</a><a href="/november-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Nov 2026</a><a href="/december-2026" class="rounded-lg px-3 py-1.5 text-sm font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700">Dec 2026</a></div>
         </section>
     </main>
 

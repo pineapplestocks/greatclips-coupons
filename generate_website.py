@@ -293,8 +293,8 @@ def get_price_badge(price):
     if price <= 8:
         return "bg-teal-500 text-white"
     if price <= 10:
-        return "bg-amber-500 text-white"
-    return "bg-orange-500 text-white"
+        return "bg-amber-700 text-white"
+    return "bg-orange-700 text-white"
 
 
 def safe_id_component(value):
@@ -302,15 +302,19 @@ def safe_id_component(value):
     return cleaned or "other"
 
 
-def render_coupon_image(coupon):
+def render_coupon_image(coupon, priority=False):
     image_url = coupon.get("image_url") or ""
     if not image_url:
         return ""
 
-    price = coupon.get("price") or ""
+    attrs = (
+        'fetchpriority="high" decoding="async"'
+        if priority
+        else 'loading="lazy" decoding="async"'
+    )
     return f"""
                                             <div class="w-full h-40 overflow-hidden">
-                                                <img src="{escape_html(image_url)}" alt="Great Clips Coupon {escape_html(deal_label(coupon))}" class="w-full h-full object-cover">
+                                                <img src="{escape_html(image_url)}" alt="Great Clips Coupon {escape_html(deal_label(coupon))}" width="400" height="200" {attrs} class="w-full h-full object-cover">
                                             </div>
     """
 
@@ -319,7 +323,7 @@ def render_universal_card(coupon):
     price = coupon.get("price") or "N/A"
     return f"""
                                         <div class="bg-white/15 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/25 transition-all duration-300 border border-white/20">
-                                            {render_coupon_image(coupon)}
+                                            {render_coupon_image(coupon, priority=True)}
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
@@ -355,11 +359,11 @@ def render_area_card(coupon):
     area_name = re.sub(r"(?i)^(only\s+at\s+)?participating\s+", "", raw_area_name)
     return f"""
                                         <div class="bg-white/15 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/25 transition-all duration-300 border border-white/20">
-                                            {render_coupon_image(coupon)}
+                                            {render_coupon_image(coupon, priority=False)}
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
-                                                        <span class="text-3xl font-extrabold text-orange-600">{escape_html(deal_label(coupon))}</span>
+                                                        <span class="text-3xl font-extrabold text-orange-700">{escape_html(deal_label(coupon))}</span>
                                                     </div>
                                                     <span class="text-white/60 text-sm bg-white/10 px-2 py-1 rounded">
                                                         Exp: {escape_html(get_expiration(coupon))}
@@ -372,7 +376,7 @@ def render_area_card(coupon):
                                                 <p class="text-white/60 text-sm mb-4">Valid at participating salons in this area</p>
                                                 <div class="space-y-2">
                                                     <button onclick='{js_call("getCoupon", coupon.get("url") or "", deal_label(coupon) or "", area_name, "", coupon.get("state") or "")}'
-                                                        class="block w-full bg-white text-orange-600 font-semibold py-3 px-4 rounded-lg text-center hover:bg-orange-50 transition-colors cursor-pointer">
+                                                        class="block w-full bg-white text-orange-700 font-semibold py-3 px-4 rounded-lg text-center hover:bg-orange-50 transition-colors cursor-pointer">
                                                         Get your coupon now →
                                                     </button>
                                                     <button onclick='{js_call("shareCoupon", coupon.get("url") or "", deal_label(coupon) or "")}'
@@ -429,7 +433,7 @@ def render_state_section(state, coupons):
                                     <div class="bg-white rounded-2xl shadow-md shadow-slate-200/50 border border-slate-100 overflow-x-auto">
                                         <table class="w-full text-left min-w-[36rem]">
                                             <thead>
-                                                <tr class="text-xs uppercase tracking-wide text-slate-400 border-b border-slate-100">
+                                                <tr class="text-xs uppercase tracking-wide text-slate-600 border-b border-slate-100">
                                                     <th scope="col" class="py-2.5 pl-4 pr-3 font-semibold">Price</th>
                                                     <th scope="col" class="py-2.5 pr-3 font-semibold">Salon address</th>
                                                     <th scope="col" class="py-2.5 pr-3 font-semibold">City</th>
@@ -939,9 +943,9 @@ def render_deal_report(stats, scraped_dt):
                                 {stats["verified_today"]} offers were re-verified on {escape_html(verified_label)}.
                                 Coupons are collected exclusively from Great Clips' official Facebook advertising and link directly to
                                 offers.greatclips.com. We don't create, modify, or exaggerate offers.
-                                Full process: <a href="/how-we-verify-coupons" class="text-purple-600 hover:underline">how we verify coupons</a> ·
-                                <a href="/prices" class="text-purple-600 hover:underline">Great Clips price guide</a> ·
-                                <a href="/calculator" class="text-purple-600 hover:underline">savings calculator</a>
+                                Full process: <a href="/how-we-verify-coupons" class="text-purple-700 underline hover:text-purple-900">how we verify coupons</a> ·
+                                <a href="/prices" class="text-purple-700 underline hover:text-purple-900">Great Clips price guide</a> ·
+                                <a href="/calculator" class="text-purple-700 underline hover:text-purple-900">savings calculator</a>
                             </p>
                         </div>
                     </article>
@@ -1082,6 +1086,61 @@ def render_national_banner(coupons):
                         </div>"""
 
 
+def render_browse_links(scraped_dt):
+    cur_label = scraped_dt.strftime("%B %Y")
+    cur_slug = scraped_dt.strftime("%B-%Y").lower()
+    if scraped_dt.month == 12:
+        nxt_dt = scraped_dt.replace(year=scraped_dt.year + 1, month=1, day=1)
+    else:
+        nxt_dt = scraped_dt.replace(month=scraped_dt.month + 1, day=1)
+    nxt_label = nxt_dt.strftime("%B %Y")
+    nxt_slug = nxt_dt.strftime("%B-%Y").lower()
+    top_states = [
+        ("Florida", "/florida"), ("Ohio", "/ohio"), ("Arizona", "/arizona"),
+        ("Illinois", "/illinois"), ("New Jersey", "/new-jersey"), ("Texas", "/texas"),
+        ("California", "/california"), ("Georgia", "/georgia"),
+    ]
+    top_cities = [
+        ("Houston", "/salons/tx/houston"), ("Chicago", "/cities/chicago"),
+        ("Dallas", "/cities/dallas"), ("Phoenix", "/cities/phoenix"),
+        ("Atlanta", "/cities/atlanta"), ("Columbus", "/cities/columbus"),
+        ("Philadelphia", "/cities/philadelphia"), ("Denver", "/cities/denver"),
+    ]
+    st_html = "".join(
+        f'<a href="{url}" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(label)}</a>'
+        for label, url in top_states
+    )
+    ct_html = "".join(
+        f'<a href="{url}" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(label)}</a>'
+        for label, url in top_cities
+    )
+    return f"""
+                <!-- Internal links: Monthly, State & City -->
+                <section class="max-w-7xl mx-auto px-4 pb-12">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8 space-y-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Coupons by month</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="/{cur_slug}" class="rounded-lg bg-purple-50 border border-purple-200 px-4 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-100 transition-colors">{escape_html(cur_label)} Coupons</a>
+                                <a href="/{nxt_slug}" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(nxt_label)} Coupons</a>
+                                <a href="/coupon-codes" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">Coupon Codes</a>
+                            </div>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Top states</h2>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">{st_html}</div>
+                            <p class="mt-2 text-sm"><a href="/states" class="text-purple-700 underline hover:text-purple-900 font-medium">Browse all 50 states →</a></p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Popular cities</h2>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">{ct_html}</div>
+                            <p class="mt-2 text-sm"><a href="/salons/" class="text-purple-700 underline hover:text-purple-900 font-medium">Browse full salon directory →</a></p>
+                        </div>
+                    </div>
+                </section>
+    """
+
+
 def build_static_app_html(coupons, scraped_at):
     universal_coupons = [coupon for coupon in coupons if is_universal(coupon)]
     area_coupons = [coupon for coupon in coupons if is_area_based(coupon)]
@@ -1097,6 +1156,7 @@ def build_static_app_html(coupons, scraped_at):
     deal_stats = compute_deal_stats(coupons, scraped_dt)
     stats_strip = render_stats_strip(deal_stats, formatted_date)
     deal_report = render_deal_report(deal_stats, scraped_dt)
+    browse_links = render_browse_links(scraped_dt)
 
     universal_section = render_universal_section(universal_coupons)
     area_section = render_area_section(area_coupons)
@@ -1127,7 +1187,7 @@ def build_static_app_html(coupons, scraped_at):
                     <div class="max-w-7xl mx-auto px-4">
                         <div class="flex justify-between items-center h-14">
                             <a href="/" class="flex items-center gap-2">
-                                <img src="https://raw.githubusercontent.com/pineapplestocks/greatclips-coupons/main/docs/logo.png" alt="GreatClipsDeal" class="h-8 w-8 rounded-full object-cover">
+                                <img src="/logo.webp" alt="GreatClipsDeal" width="32" height="32" decoding="async" class="h-8 w-8 rounded-full object-cover">
                                 <span class="font-bold text-lg text-purple-600 hidden sm:inline">GreatClipsDeal</span>
                             </a>
                             <div class="hidden md:flex items-center gap-6 text-sm">
@@ -1137,7 +1197,7 @@ def build_static_app_html(coupons, scraped_at):
                                 <a href="/blog/" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">Blog</a>
                                 <a href="/faq" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">FAQ</a>
                             </div>
-                            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden text-slate-600 p-2">
+                            <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="md:hidden text-slate-600 p-2">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                                 </svg>
@@ -1158,6 +1218,7 @@ def build_static_app_html(coupons, scraped_at):
                     </div>
                 </nav>
 
+                <main>
                 <!-- Header -->
                 <header class="relative overflow-hidden">
                     <div class="absolute inset-0 gradient-bg opacity-95"></div>
@@ -1200,12 +1261,14 @@ def build_static_app_html(coupons, scraped_at):
                                     oninput="debounceSearch()"
                                     class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none">
                             </div>
-                            <select id="stateFilter" onchange="renderResults(); syncStateNav()"
+                            <label for="stateFilter" class="sr-only">Filter by state</label>
+                            <select id="stateFilter" aria-label="Filter by state" onchange="renderResults(); syncStateNav()"
                                 class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none appearance-none cursor-pointer">
                                 <option value="">All States</option>
 {state_options}
                             </select>
-                            <select id="maxPrice" onchange="renderResults()"
+                            <label for="maxPrice" class="sr-only">Maximum price</label>
+                            <select id="maxPrice" aria-label="Maximum price" onchange="renderResults()"
                                 class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none appearance-none cursor-pointer">
                                 <option value="">Any Price</option>
                                 <option value="5">Under $5</option>
@@ -1213,7 +1276,8 @@ def build_static_app_html(coupons, scraped_at):
                                 <option value="10">Under $10</option>
                                 <option value="12">Under $12</option>
                             </select>
-                            <select id="sortBy" onchange="renderResults()"
+                            <label for="sortBy" class="sr-only">Sort coupons</label>
+                            <select id="sortBy" aria-label="Sort coupons" onchange="renderResults()"
                                 class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none appearance-none cursor-pointer">
                                 <option value="price">Price: Low to High</option>
                                 <option value="expiration">Expiration Date</option>
@@ -1250,6 +1314,8 @@ def build_static_app_html(coupons, scraped_at):
                 </section>
 
 {deal_report}
+{browse_links}
+                </main>
 
                 <!-- Footer -->
                 <footer class="bg-slate-900 text-slate-400 py-12">
@@ -1315,7 +1381,7 @@ def build_static_app_html(coupons, scraped_at):
                             <div class="space-y-4 text-sm">
                                 <div>
                                     <h4 class="font-medium text-white">How do I use a Great Clips coupon?</h4>
-                                    <p class="text-slate-400">Click "Get Coupon" to open the offer page. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-400 hover:underline">See full guide</a>.</p>
+                                    <p class="text-slate-400">Click "Get Coupon" to open the offer page. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Are these Great Clips coupons legitimate?</h4>
