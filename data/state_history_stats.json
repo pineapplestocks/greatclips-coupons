@@ -1,64 +1,91 @@
 {
   "period": "2025-12-30 to 2026-07-06",
+  "methodology_note": "Fixed-price haircut coupons only. Excludes dollar-off discounts and legacy whole-dollar .00 amounts (pre-July 2026 scraper did not preserve an 'off' flag).",
+  "excluded_dollar_off_total": 123,
+  "excluded_by_amount": {
+    "$3.00": 4,
+    "$5.00": 71,
+    "$6.00": 20,
+    "$7.00": 5,
+    "$10.00": 23
+  },
+  "benchmark": {
+    "fixed_only": {
+      "count": 861,
+      "lowest": 3.99,
+      "median": 10.99,
+      "under_6_count": 77,
+      "under_6_pct": 8.9,
+      "top_prices": [
+        {
+          "price": "$10.99",
+          "count": 195
+        },
+        {
+          "price": "$9.99",
+          "count": 172
+        },
+        {
+          "price": "$8.99",
+          "count": 87
+        }
+      ],
+      "monthly_median_min": 9.49,
+      "monthly_median_max": 11.49,
+      "median_life_days": 18.0,
+      "life_sample": 845
+    },
+    "before_excluding_dollar_off": {
+      "count": 984,
+      "lowest": 3.0,
+      "median": 9.99,
+      "under_6_count": 152,
+      "under_6_pct": 15.4,
+      "top_prices": [
+        {
+          "price": "$10.99",
+          "count": 195
+        },
+        {
+          "price": "$9.99",
+          "count": 172
+        },
+        {
+          "price": "$8.99",
+          "count": 87
+        }
+      ],
+      "monthly_median_min": 7.99,
+      "monthly_median_max": 10.99,
+      "median_life_days": 18.0,
+      "life_sample": 964
+    },
+    "tx_median": 9.99,
+    "ca_median": 15.99,
+    "high_vol_min_state": "OK",
+    "high_vol_min_median": 5.99,
+    "high_vol_max_state": "CA",
+    "high_vol_max_median": 15.99
+  },
   "states": {
-    "TX": {
-      "unique_coupons": 221,
-      "median_price": 8.99,
-      "lowest_price": 3.0
+    "AL": {
+      "unique_coupons": 10,
+      "median_price": 9.99,
+      "lowest_price": 7.99
     },
-    "NM": {
+    "AR": {
       "unique_coupons": 6,
-      "median_price": 7.99,
-      "lowest_price": 4.99
-    },
-    "ON": {
-      "unique_coupons": 19,
-      "median_price": 15.99,
-      "lowest_price": 5.0
-    },
-    "OK": {
-      "unique_coupons": 30,
-      "median_price": 5.99,
-      "lowest_price": 3.99
-    },
-    "MO": {
-      "unique_coupons": 11,
-      "median_price": 10.99,
-      "lowest_price": 5.99
-    },
-    "WA": {
-      "unique_coupons": 7,
-      "median_price": 13.99,
-      "lowest_price": 6.0
-    },
-    "NC": {
-      "unique_coupons": 12,
-      "median_price": 10.49,
-      "lowest_price": 5.0
+      "median_price": 9.99,
+      "lowest_price": 7.99
     },
     "AZ": {
       "unique_coupons": 62,
       "median_price": 9.99,
       "lowest_price": 7.99
     },
-    "GA": {
-      "unique_coupons": 95,
-      "median_price": 10.99,
-      "lowest_price": 4.99
-    },
-    "AL": {
-      "unique_coupons": 13,
-      "median_price": 7.99,
-      "lowest_price": 5.0
-    },
-    "SC": {
-      "unique_coupons": 11,
-      "median_price": 9.99,
-      "lowest_price": 5.0
-    },
-    "OR": {
-      "unique_coupons": 8,
-      "median_price": 14.49,
+    "CA": {
+      "unique_coupons": 41,
+      "median_price": 15.99,
       "lowest_price": 9.99
     },
     "CO": {
@@ -66,70 +93,40 @@
       "median_price": 15.99,
       "lowest_price": 9.99
     },
-    "CA": {
-      "unique_coupons": 44,
-      "median_price": 15.99,
-      "lowest_price": 5.0
-    },
-    "HI": {
-      "unique_coupons": 8,
-      "median_price": 10.0,
-      "lowest_price": 10.0
+    "CT": {
+      "unique_coupons": 1,
+      "median_price": 10.99,
+      "lowest_price": 10.99
     },
     "FL": {
-      "unique_coupons": 51,
+      "unique_coupons": 49,
       "median_price": 10.99,
       "lowest_price": 4.99
     },
-    "VA": {
-      "unique_coupons": 9,
-      "median_price": 12.99,
-      "lowest_price": 9.99
+    "GA": {
+      "unique_coupons": 68,
+      "median_price": 10.99,
+      "lowest_price": 4.99
     },
-    "UT": {
-      "unique_coupons": 4,
-      "median_price": 10.49,
-      "lowest_price": 9.99
+    "IA": {
+      "unique_coupons": 5,
+      "median_price": 7.99,
+      "lowest_price": 6.99
+    },
+    "ID": {
+      "unique_coupons": 1,
+      "median_price": 6.99,
+      "lowest_price": 6.99
     },
     "IL": {
       "unique_coupons": 11,
       "median_price": 11.99,
       "lowest_price": 4.99
     },
-    "WI": {
-      "unique_coupons": 2,
-      "median_price": 12.49,
-      "lowest_price": 11.99
-    },
-    "ME": {
-      "unique_coupons": 2,
-      "median_price": 12.99,
-      "lowest_price": 9.99
-    },
-    "BC": {
-      "unique_coupons": 22,
-      "median_price": 17.99,
-      "lowest_price": 15.99
-    },
-    "IA": {
-      "unique_coupons": 22,
-      "median_price": 10.0,
-      "lowest_price": 6.99
-    },
     "IN": {
-      "unique_coupons": 40,
+      "unique_coupons": 37,
       "median_price": 9.99,
       "lowest_price": 4.99
-    },
-    "OH": {
-      "unique_coupons": 27,
-      "median_price": 9.99,
-      "lowest_price": 3.99
-    },
-    "NE": {
-      "unique_coupons": 23,
-      "median_price": 8.99,
-      "lowest_price": 5.99
     },
     "KS": {
       "unique_coupons": 10,
@@ -137,89 +134,139 @@
       "lowest_price": 8.99
     },
     "KY": {
-      "unique_coupons": 17,
-      "median_price": 5.0,
+      "unique_coupons": 9,
+      "median_price": 10.99,
       "lowest_price": 4.99
+    },
+    "MA": {
+      "unique_coupons": 2,
+      "median_price": 6.49,
+      "lowest_price": 5.99
+    },
+    "MD": {
+      "unique_coupons": 4,
+      "median_price": 15.49,
+      "lowest_price": 10.99
+    },
+    "ME": {
+      "unique_coupons": 2,
+      "median_price": 12.99,
+      "lowest_price": 9.99
     },
     "MI": {
       "unique_coupons": 13,
       "median_price": 9.99,
       "lowest_price": 9.99
     },
-    "SD": {
-      "unique_coupons": 1,
-      "median_price": 9.99,
-      "lowest_price": 9.99
-    },
-    "AR": {
-      "unique_coupons": 6,
-      "median_price": 9.99,
-      "lowest_price": 7.99
-    },
-    "CT": {
-      "unique_coupons": 1,
-      "median_price": 10.99,
-      "lowest_price": 10.99
-    },
-    "TN": {
-      "unique_coupons": 11,
-      "median_price": 8.99,
-      "lowest_price": 6.99
-    },
     "MN": {
       "unique_coupons": 11,
       "median_price": 8.99,
       "lowest_price": 8.99
     },
-    "NJ": {
-      "unique_coupons": 4,
-      "median_price": 9.99,
-      "lowest_price": 5.0
-    },
-    "NY": {
-      "unique_coupons": 2,
-      "median_price": 16.99,
-      "lowest_price": 16.99
-    },
-    "AB": {
-      "unique_coupons": 1,
-      "median_price": 18.99,
-      "lowest_price": 18.99
-    },
-    "NV": {
-      "unique_coupons": 18,
-      "median_price": 10.99,
-      "lowest_price": 7.99
-    },
-    "WV": {
-      "unique_coupons": 3,
-      "median_price": 8.99,
-      "lowest_price": 8.99
-    },
-    "ID": {
-      "unique_coupons": 1,
-      "median_price": 6.99,
-      "lowest_price": 6.99
-    },
-    "MA": {
-      "unique_coupons": 1,
-      "median_price": 5.99,
+    "MO": {
+      "unique_coupons": 12,
+      "median_price": 10.49,
       "lowest_price": 5.99
-    },
-    "PA": {
-      "unique_coupons": 6,
-      "median_price": 9.99,
-      "lowest_price": 8.99
     },
     "MT": {
       "unique_coupons": 1,
       "median_price": 9.99,
       "lowest_price": 9.99
     },
-    "MD": {
+    "NC": {
+      "unique_coupons": 15,
+      "median_price": 10.99,
+      "lowest_price": 6.99
+    },
+    "NE": {
+      "unique_coupons": 23,
+      "median_price": 8.99,
+      "lowest_price": 5.99
+    },
+    "NJ": {
+      "unique_coupons": 3,
+      "median_price": 10.99,
+      "lowest_price": 8.99
+    },
+    "NM": {
+      "unique_coupons": 6,
+      "median_price": 7.99,
+      "lowest_price": 4.99
+    },
+    "NV": {
+      "unique_coupons": 18,
+      "median_price": 10.99,
+      "lowest_price": 7.99
+    },
+    "NY": {
+      "unique_coupons": 2,
+      "median_price": 16.99,
+      "lowest_price": 16.99
+    },
+    "OH": {
+      "unique_coupons": 32,
+      "median_price": 9.99,
+      "lowest_price": 3.99
+    },
+    "OK": {
+      "unique_coupons": 23,
+      "median_price": 5.99,
+      "lowest_price": 3.99
+    },
+    "OR": {
+      "unique_coupons": 11,
+      "median_price": 11.99,
+      "lowest_price": 9.99
+    },
+    "PA": {
+      "unique_coupons": 6,
+      "median_price": 9.99,
+      "lowest_price": 8.99
+    },
+    "SC": {
+      "unique_coupons": 18,
+      "median_price": 9.99,
+      "lowest_price": 7.99
+    },
+    "SD": {
+      "unique_coupons": 1,
+      "median_price": 9.99,
+      "lowest_price": 9.99
+    },
+    "TN": {
+      "unique_coupons": 11,
+      "median_price": 8.99,
+      "lowest_price": 6.99
+    },
+    "TX": {
+      "unique_coupons": 192,
+      "median_price": 9.99,
+      "lowest_price": 3.99
+    },
+    "UT": {
       "unique_coupons": 4,
-      "median_price": 15.49,
-      "lowest_price": 10.99
+      "median_price": 10.49,
+      "lowest_price": 9.99
+    },
+    "VA": {
+      "unique_coupons": 9,
+      "median_price": 12.99,
+      "lowest_price": 9.99
+    },
+    "WA": {
+      "unique_coupons": 4,
+      "median_price": 19.99,
+      "lowest_price": 13.99
+    },
+    "WI": {
+      "unique_coupons": 2,
+      "median_price": 12.49,
+      "lowest_price": 11.99
+    },
+    "WV": {
+      "unique_coupons": 3,
+      "median_price": 8.99,
+      "lowest_price": 8.99
     }
   }
 }
