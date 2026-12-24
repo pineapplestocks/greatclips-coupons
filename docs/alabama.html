@@ -410,16 +410,16 @@
                     <div class="aspect-video bg-gradient-to-br from-purple-100 to-violet-100 flex items-center justify-center">
                         ${coupon.image_url ? 
                             `<img src="${coupon.image_url}" alt="Great Clips Coupon" class="w-full h-full object-cover">` :
-                            `<span class="text-4xl font-bold text-purple-600">${coupon.deal_label || coupon.deal_label || coupon.deal_label || coupon.deal_label || coupon.price || '$5 off'}</span>`
+                            `<span class="text-4xl font-bold text-purple-600">${coupon.deal_label || coupon.price || '$5 off'}</span>`
                         }
                     </div>
                     <div class="p-4">
                         <div class="flex justify-between items-start mb-2">
-                            <span class="bg-green-100 text-green-700 text-sm font-bold px-2 py-1 rounded">${coupon.deal_label || coupon.deal_label || coupon.deal_label || coupon.deal_label || coupon.price || '$5 off'}</span>
+                            <span class="bg-green-100 text-green-700 text-sm font-bold px-2 py-1 rounded">${coupon.deal_label || coupon.price || '$5 off'}</span>
                             <span class="text-xs text-slate-500">${coupon.state || 'AL'}</span>
                         </div>
                         <p class="text-slate-600 text-sm mb-3">${coupon.description || 'Haircut coupon for Alabama'}</p>
-                        <a href="${coupon.url || coupon.url || coupon.url || coupon.url || coupon.link || '/'}" target="_blank" 
+                        <a href="${coupon.url || coupon.link || '/'}" target="_blank" 
                            class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 font-medium">
                             Get Coupon
                         </a>
