@@ -117,12 +117,21 @@ def load_site_data():
             if expiries:
                 first = min(expiries)
                 data["earliest_expiry"] = f"{first.strftime('%B')} {first.day}, {first.year}"
-            scraped = str(feed.get("scraped_at") or "")[:10]
-            try:
-                d = datetime.strptime(scraped, "%Y-%m-%d")
+            date_candidates = [
+                str(raw_dt or "")[:10]
+                for raw_dt in (feed.get("scraped_at"), feed.get("generated_at"))
+                if raw_dt
+            ] + [str(c.get("last_verified") or "")[:10] for c in coupons if c.get("last_verified")]
+            parsed_dates = []
+            for s in date_candidates:
+                try:
+                    parsed_dates.append(datetime.strptime(s, "%Y-%m-%d"))
+                except ValueError:
+                    continue
+            if parsed_dates:
+                d = max(parsed_dates)
                 data["updated"] = f"{d.strftime('%B')} {d.day}, {d.year}"
-            except ValueError:
-                pass
+
             data["markets"] = [
                 (c.get("area_name") or "").replace("participating ", "").strip()
                 for c in coupons

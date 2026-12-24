@@ -1207,7 +1207,7 @@ def build_city_page(
 
 def build_directory_page(cities: dict, metros: dict, generated: str) -> str:
     """The /salons hub: every state, its salon count and its biggest markets."""
-    canonical = f"{SITE_URL}/salons"
+    canonical = f"{SITE_URL}/salons/"
     by_state: dict[str, list[dict]] = {}
     for city in cities.values():
         by_state.setdefault(city["state"], []).append(city)

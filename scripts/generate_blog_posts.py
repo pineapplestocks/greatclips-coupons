@@ -114,7 +114,7 @@ def page(
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
             {"@type": "ListItem", "position": 3, "name": heading, "item": canonical},
         ],
     }
@@ -280,8 +280,7 @@ def post_scopes(cities, metros, feed) -> tuple[str, str]:
             "<strong>No, and that is the single most common reason a coupon fails at "
             "the register.</strong> Great Clips issues coupons at four different "
             "scopes, and only one of them works everywhere.",
-            f"Right now <strong>{live_area} of {live_total} live coupons</strong> are "
-            "tied to a specific metro market rather than the whole country.",
+            (f"Right now <strong>{live_area} of {live_total} live coupons</strong> are tied to a specific metro market rather than the whole country." if live_area > 0 else f"Right now our live board tracks <strong>{live_total} active {('coupon' if live_total == 1 else 'coupons')}</strong> (single-salon or nationwide offers rather than metro-wide offers)."),
             f"A market coupon covers far more than the city it names: "
             f"\"participating Chicagoland\" reaches <strong>{chicago['salon_count']} "
             f"salons across {chicago['city_count']} separate towns</strong>.",
@@ -368,9 +367,7 @@ def post_scopes(cities, metros, feed) -> tuple[str, str]:
         (
             "Do Great Clips coupons work at any location?",
             "Only nationwide coupons do, and even then only at participating salons. "
-            "Most Great Clips coupons are tied to a metro market, one or more states, "
-            f"or a single address. Right now {live_area} of {live_total} live coupons "
-            "are market-specific.",
+            + (f"Most Great Clips coupons are tied to a metro market, one or more states, or a single address. Right now {live_area} of {live_total} live coupons are market-specific." if live_area > 0 else "Most Great Clips coupons are tied to a metro market, one or more states, or a single address; check the scope shown on each live offer before visiting."),
         ),
         (
             "My coupon says Chicagoland. Does that mean only Chicago?",
@@ -574,11 +571,8 @@ def post_declined(cities, metros, feed) -> tuple[str, str]:
 
     body = findings_box(
         [
-            "<strong>Wrong market is the most common cause</strong>, not an expired "
-            f"code: {live_area} of {live_total} live coupons only work in one metro "
-            "area.",
-            "Great Clips coupons typically last <strong>14 days from the moment you "
-            "open them</strong>, so opening one early quietly burns the clock.",
+            (f"<strong>Wrong market is the most common cause</strong>, not an expired code: {live_area} of {live_total} live coupons only work in one metro area." if live_area > 0 else "<strong>Location restrictions are the most common cause</strong>, not an expired code: check whether the offer covers your specific salon."),
+            "Every coupon has its own terms and expiration date &mdash; check the <strong>official offer page</strong> before visiting your salon.",
             "Every coupon says <em>participating</em> salons &mdash; a franchise owner "
             "can decline an offer that is otherwise valid.",
             "One coupon per customer per visit, and it cannot be stacked with another "
@@ -602,12 +596,11 @@ def post_declined(cities, metros, feed) -> tuple[str, str]:
         "reach you before you go."
     )
 
-    body += h2("2. The 14-day clock already started")
+    body += h2("2. The offer expired before your visit")
     body += p(
-        "Great Clips offers usually become valid for 14 days from the moment you "
-        "first open the link, not from the day the offer was published. Opening a "
-        "coupon to \"save it for later\" starts that countdown. Open it when you are "
-        "ready to go, or check the expiry date shown on the offer itself. We cover "
+        "Franchise offers have limited runs, and each official Great Clips offer page "
+        "lists its own terms and any expiration date. Check the date shown on the "
+        "offer itself before heading in. We cover "
         'this in more detail in <a href="/blog/how-long-do-great-clips-coupons-last" '
         'class="text-purple-600 hover:underline">how long Great Clips coupons '
         "last</a>."
@@ -649,14 +642,11 @@ def post_declined(cities, metros, feed) -> tuple[str, str]:
     faqs = [
         (
             "Why did my Great Clips coupon not work?",
-            "Most often because it belongs to a different metro market, because the "
-            "14-day window from opening it had passed, or because that franchise does "
-            "not participate in the offer.",
+            "Most often because it belongs to a different salon or market, because the offer has expired, or because that franchise does not participate in the offer.",
         ),
         (
             "How long do Great Clips coupons last?",
-            "Usually 14 days from the moment you first open the offer, not from when "
-            "it was published. Opening one early starts the clock.",
+            "Validity varies by offer. Check the official Great Clips offer page for the exact terms and expiration date when listed.",
         ),
         (
             "Can a Great Clips salon refuse a valid coupon?",
@@ -682,9 +672,8 @@ def post_declined(cities, metros, feed) -> tuple[str, str]:
             slug="why-your-great-clips-coupon-didnt-work",
             title="Why Your Great Clips Coupon Didn't Work (5 Real Reasons)",
             description=(
-                "A declined Great Clips coupon usually is not expired. The wrong metro "
-                f"market is the most common cause: {live_area} of {live_total} live "
-                "coupons only work in one area. Five causes and how to avoid them."
+                "A declined Great Clips coupon usually is not expired. The wrong "
+                + (f"metro market is the most common cause: {live_area} of {live_total} live coupons only work in one metro area." if live_area > 0 else "location scope is the most common cause: check whether the offer covers your salon.")
             ),
             badge="TROUBLESHOOTING",
             heading="Why Your Great Clips Coupon Didn't Work",
@@ -1545,11 +1534,23 @@ def main() -> int:
     args = ap.parse_args()
 
     cities, metros = markets.build_all()
+    from datetime import datetime, timezone
     feed_path = REPO_ROOT / "docs" / "data" / "coupons.json"
-    feed = {}
-    if feed_path.exists():
-        with feed_path.open(encoding="utf-8") as fh:
-            feed = json.load(fh)
+    if not feed_path.exists():
+        print("Skipping blog regeneration: docs/data/coupons.json is missing.")
+        return 0
+    with feed_path.open(encoding="utf-8") as fh:
+        feed = json.load(fh)
+    ts_raw = str(feed.get("generated_at") or feed.get("scraped_at") or "")[:10]
+    try:
+        feed_dt = datetime.strptime(ts_raw, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        age_days = (datetime.now(timezone.utc) - feed_dt).days
+    except ValueError:
+        print(f"Skipping blog regeneration: invalid feed timestamp {ts_raw!r}.")
+        return 0
+    if not feed.get("coupons") or not feed.get("total") or age_days > 14:
+        print(f"Skipping blog regeneration: coupon feed missing, empty, or stale (total={feed.get('total')}, age_days={age_days}).")
+        return 0
 
     posts = [
         post_scopes(cities, metros, feed),

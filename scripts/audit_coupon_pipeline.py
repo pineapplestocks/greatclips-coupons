@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from coupon_validity import is_expired
-from generate_website import normalize_coupons, is_blocked_coupon
+from generate_website import normalize_coupons, is_blocked_coupon, deal_label, is_dollar_off
 
 
 def audit(root=ROOT):
@@ -44,7 +44,8 @@ def audit(root=ROOT):
     key = lambda c: (c.get("url"), c.get("price"), c.get("expiration"))
     if set(map(key, expected)) != set(map(key, feed.get("coupons", []))):
         errors.append("Published feed does not match current source offers")
-    if set(map(key, expected)) != set(map(key, homepage)):
+    expected_hp = [{**c, "price": deal_label(c)} if is_dollar_off(c) else c for c in expected]
+    if set(map(key, expected_hp)) != set(map(key, homepage)):
         errors.append("Homepage does not match current source offers")
     if feed.get("total") != len(feed.get("coupons", [])):
         errors.append("Feed total is incorrect")

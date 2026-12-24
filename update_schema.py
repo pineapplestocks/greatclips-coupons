@@ -39,7 +39,7 @@ HOMEPAGE_SCHEMA = '''
         "name": "Great Clips Coupons",
         "alternateName": "GreatClipsDeal",
         "url": "https://greatclipsdeal.com/",
-        "description": "Daily updated Great Clips coupons and haircut deals. Find $5.99-$8.99 coupons for all US locations.",
+        "description": "Daily updated Great Clips coupons and haircut deals for participating US locations.",
         "inLanguage": "en-US",
         "publisher": {
             "@id": "https://greatclipsdeal.com/#organization"
@@ -110,13 +110,6 @@ HOMEPAGE_SCHEMA = '''
             "validFrom": "''' + CURRENT_DATE + '''",
             "priceValidUntil": "2026-12-31",
             "url": "https://greatclipsdeal.com/"
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "reviewCount": "2847",
-            "bestRating": "5",
-            "worstRating": "1"
         }
     }
     </script>
@@ -175,7 +168,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "How long are Great Clips coupons valid?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Great Clips coupons typically expire 14 days after clicking the coupon link. GreatClipsDeal.com updates daily with fresh coupons so you always have working deals available."
+                    "text": "Each Great Clips coupon has its own terms and expiration date, shown on the official offer page when available. GreatClipsDeal.com updates daily so you can check current offers before you visit."
                 }
             },
             {
@@ -221,7 +214,7 @@ HOMEPAGE_SCHEMA = '''
             {
                 "@type": "HowToStep",
                 "name": "Click to reveal",
-                "text": "Click the Get Coupon button to open the official Great Clips offer page. This starts the 14-day validity period.",
+                "text": "Click the Get Coupon button to open the official Great Clips offer page and review the offer terms and expiration date.",
                 "position": 2
             },
             {
@@ -371,7 +364,7 @@ def get_price_page_schema(price, url_slug):
                 "name": "How long is the ${price} coupon valid?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips coupons typically expire 14 days after clicking the link. Get a fresh ${price} coupon right before your haircut appointment."
+                    "text": "Each Great Clips coupon has its own terms and expiration date, shown on the official offer page when available. Check the live board before your haircut appointment."
                 }}
             }}
         ]
@@ -512,7 +505,7 @@ def get_how_to_page_schema():
             {{
                 "@type": "HowToStep",
                 "name": "Click Get Coupon",
-                "text": "Click the Get Coupon button on any deal you want. This opens the official Great Clips offer page and starts the 14-day validity period.",
+                "text": "Click the Get Coupon button on any deal you want. This opens the official Great Clips offer page where you can check terms and any listed expiration date.",
                 "position": 3
             }},
             {{
@@ -697,7 +690,7 @@ def get_blog_article_schema(title, description, url_path):
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Blog",
-                "item": "https://greatclipsdeal.com/blog"
+                "item": "https://greatclipsdeal.com/blog/"
             }},
             {{
                 "@type": "ListItem",

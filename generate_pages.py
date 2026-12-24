@@ -366,7 +366,7 @@ def generate_state_page(slug, data):
                 </li>
                 <li class="flex gap-4">
                     <span class="bg-purple-100 text-purple-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">2</span>
-                    <div><strong>Click to reveal</strong> - Open the coupon to start the 14-day validity period</div>
+                    <div><strong>Click to reveal</strong> - Open the coupon to check terms and any listed expiration date</div>
                 </li>
                 <li class="flex gap-4">
                     <span class="bg-purple-100 text-purple-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">3</span>

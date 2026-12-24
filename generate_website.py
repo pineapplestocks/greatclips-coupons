@@ -468,7 +468,7 @@ def render_universal_section(coupons):
                                             <span class="text-white text-sm font-semibold">BEST VALUE</span>
                                         </div>
                                         <h2 class="text-2xl md:text-3xl font-bold text-white">Overall Best Coupon For Now</h2>
-                                        <p class="text-white/70 mt-1">If you cannot find your individual location - Valid 14 days after redeeming</p>
+                                        <p class="text-white/70 mt-1">If you cannot find your individual location — check the offer page for terms</p>
                                     </div>
                                 </div>
 
@@ -674,8 +674,15 @@ def compute_deal_stats(coupons, scraped_dt):
             stats["expiring_week_count"] += 1
 
     scan_day = scraped_dt.strftime("%Y-%m-%d")
+    verified_dates = [
+        str(c.get("last_verified") or "")[:10]
+        for c in coupons
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", str(c.get("last_verified") or "")[:10])
+    ]
+    verified_day = max(verified_dates) if verified_dates else scan_day
+    stats["verified_day"] = verified_day
     stats["verified_today"] = sum(
-        1 for c in coupons if (c.get("last_verified") or "") == scan_day
+        1 for c in coupons if str(c.get("last_verified") or "")[:10] == verified_day
     )
     return stats
 
@@ -867,6 +874,40 @@ def render_deal_report(stats, scraped_dt):
             "to plan your visit."
         )
 
+    area_count = stats["area_count"]
+    loc_count = stats["location_count"]
+    loc_noun = "salon" if loc_count == 1 else "salons"
+    if area_count > 0:
+        area_noun = "regional offer" if area_count == 1 else "regional offers"
+        lead_sentence = (
+            f"Our latest scan indexed {area_count} {area_noun}, valid between them at "
+            f'<strong class="text-slate-900">{loc_count} {loc_noun}</strong> across '
+            f"{len(stats['state_codes'])} {coverage_noun(stats)}{escape_html(national_clause)}."
+        )
+        fallback_phrase = "fall back to the best regional offer above"
+    elif loc_count > 0:
+        offer_noun = "single-salon offer" if loc_count == 1 else "single-salon offers"
+        lead_sentence = (
+            f"Our latest scan indexed "
+            f'<strong class="text-slate-900">{loc_count} {offer_noun}</strong> across '
+            f"{len(stats['state_codes'])} {coverage_noun(stats)}{escape_html(national_clause)}."
+        )
+        fallback_phrase = "check the nationwide offer above" if stats["national"] else "check back after our next scan"
+    else:
+        lead_sentence = (
+            f"Our latest scan found {stats['active_count']} active "
+            f"{'offer' if stats['active_count'] == 1 else 'offers'}{escape_html(national_clause)}."
+        )
+        fallback_phrase = "check the nationwide offer above" if stats["national"] else "check back after our next scan"
+
+    verified_label = scraped_dt.strftime("%B %d").replace(" 0", " ")
+    if stats.get("verified_day"):
+        try:
+            vd = datetime.strptime(stats["verified_day"], "%Y-%m-%d")
+            verified_label = vd.strftime("%B %d").replace(" 0", " ")
+        except ValueError:
+            pass
+
     return f"""
                 <!-- Deal Report -->
                 <section class="max-w-4xl mx-auto px-4 pb-12">
@@ -876,9 +917,7 @@ def render_deal_report(stats, scraped_dt):
 
                         <div class="prose-slate space-y-4 text-slate-600 leading-relaxed">
                             <p>
-                                Our latest scan indexed {stats["area_count"]} regional offers, valid between them at
-                                <strong class="text-slate-900">{stats["location_count"]} salons</strong> across
-                                {len(stats["state_codes"])} {coverage_noun(stats)}{escape_html(national_clause)}.
+                                {lead_sentence}
                                 {escape_html(cheapest_sentence)} The typical (median) local coupon today is
                                 <strong class="text-slate-900">{escape_html(format_price(stats["median_price"]))}</strong>, with prices running as high as
                                 {escape_html(format_price(stats["max_price"]))} in higher-cost metro areas —
@@ -889,8 +928,7 @@ def render_deal_report(stats, scraped_dt):
                                 individual franchise owners, not corporate, so deal density follows local franchise advertising budgets and
                                 competition between salons. A state with lots of coupons this week can go quiet next month, and vice versa —
                                 which is why we re-scan every six hours instead of maintaining a static list. If your state isn't on the board
-                                today, check the <a href="/states" class="text-purple-600 hover:underline font-medium">state directory</a> or fall back
-                                to the best regional offer above.
+                                today, check the <a href="/states" class="text-purple-600 hover:underline font-medium">state directory</a> or {fallback_phrase}.
                             </p>
                             <p>
                                 {expiring_sentence} In our experience tracking these promotions, most franchise offers run for roughly two weeks
@@ -898,7 +936,7 @@ def render_deal_report(stats, scraped_dt):
                             </p>
                             <p class="text-sm text-slate-500 border-t border-slate-100 pt-4">
                                 <strong class="text-slate-600">Methodology:</strong> every figure above is computed from our live dataset —
-                                {stats["verified_today"]} offers were re-verified during the {escape_html(scraped_dt.strftime("%B %d").replace(" 0", " "))} scan.
+                                {stats["verified_today"]} offers were re-verified on {escape_html(verified_label)}.
                                 Coupons are collected exclusively from Great Clips' official Facebook advertising and link directly to
                                 offers.greatclips.com. We don't create, modify, or exaggerate offers.
                                 Full process: <a href="/how-we-verify-coupons" class="text-purple-600 hover:underline">how we verify coupons</a> ·
@@ -1365,6 +1403,43 @@ def generate_website():
     html = html.replace('{{SCHEMA_OFFER_COUNT}}', offer_count)
     html = html.replace('{{SCHEMA_VALID_FROM}}', schema_date)
     html = html.replace('{{SCHEMA_DATE_MODIFIED}}', schema_date)
+
+    item_list_elements = []
+    seen_item_urls = set()
+    for c in coupons:
+        url = (c.get("url") or "").strip()
+        if not url or url in seen_item_urls:
+            continue
+        seen_item_urls.add(url)
+        label = deal_label(c)
+        if is_universal(c):
+            item_name = f"Great Clips {label} Haircut Coupon (Nationwide)"
+        else:
+            place = format_city_state(c) or (c.get("location_name") or "").strip()
+            suffix = f" - {place}" if place else ""
+            item_name = f"Great Clips {label} Haircut Coupon{suffix}"
+        item_list_elements.append({
+            "@type": "ListItem",
+            "position": len(item_list_elements) + 1,
+            "name": item_name,
+            "url": url,
+        })
+        if len(item_list_elements) >= 10:
+            break
+    item_list_elements.append({
+        "@type": "ListItem",
+        "position": len(item_list_elements) + 1,
+        "name": "Great Clips Coupons by State",
+        "url": "https://greatclipsdeal.com/states",
+    })
+    item_list_body = (
+        f'"name": "Great Clips Coupons - {homepage_period}",\n'
+        f'        "description": "Current Great Clips haircut coupons updated daily",\n'
+        f'        "numberOfItems": {len(item_list_elements)},\n'
+        f'        "itemListOrder": "https://schema.org/ItemListOrderDescending",\n'
+        f'        "itemListElement": {json.dumps(item_list_elements, indent=12)}'
+    )
+    html = html.replace('{{SCHEMA_ITEM_LIST_BODY}}', item_list_body)
 
     # Add last updated timestamp (pass full ISO date for JS formatting)
     updated_at = scraped_at
