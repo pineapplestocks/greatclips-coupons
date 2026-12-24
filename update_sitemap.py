@@ -93,7 +93,7 @@ def generate_sitemap():
     
     # === BLOG ===
     blog_pages = [
-        "blog",
+        "blog/",
         "blog/great-clips-prices-2026",
         "blog/great-clips-senior-discount",
         "blog/great-clips-vs-supercuts",
@@ -252,7 +252,7 @@ def generate_salons_sitemap():
     entries = []
     index_file = salons_dir / "index.html"
     if index_file.exists():
-        entries.append((f"{SITE_URL}/salons", _file_date(index_file), "weekly", "0.8"))
+        entries.append((f"{SITE_URL}/salons/", _file_date(index_file), "weekly", "0.8"))
 
     for path in sorted(salons_dir.glob("*/*.html")):
         state = path.parent.name
