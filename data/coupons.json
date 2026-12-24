@@ -1,9 +1,9 @@
 {
-  "scraped_at": "2026-12-23T22:13:53.139085",
+  "scraped_at": "2026-12-24T12:58:05.604973",
   "total_coupons": 19,
   "verification": {
-    "attempted": 38,
-    "verified": 38,
+    "attempted": 19,
+    "verified": 19,
     "removed": 0,
     "unavailable": 0
   },
@@ -41,7 +41,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": "Valid at participating US locations",
       "added_date": "2026-12-07",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "discount_type": "off"
     },
     {
@@ -75,7 +75,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-04",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "discount_type": "price",
       "location_name": "Arrowhead Marketplace",
       "address": "7942 W Bell Rd",
@@ -94,7 +94,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-04",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "discount_type": "price",
       "location_name": "Gateway Pavillions",
       "address": "10030 W McDowell Rd",
@@ -341,7 +341,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-04",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "discount_type": "price",
       "location_name": "Whitney Ranch",
       "address": "920 University Ave",
@@ -360,7 +360,7 @@
       "source": "facebook_ad_library",
       "participating_location_note": null,
       "added_date": "2026-12-05",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "discount_type": "price",
       "location_name": "Eden Shores",
       "address": "28525 Hesperian Blvd",
