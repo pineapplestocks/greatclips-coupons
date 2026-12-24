@@ -819,6 +819,19 @@ def national_section_html(offer: dict | None, city: dict) -> str:
 """
 
 
+INDEX_SALON_THRESHOLD = 10
+
+
+def has_direct_city_coupon(feed_coupons: list[dict], city: dict) -> bool:
+    """True when a live non-national, non-state coupon specifically targets this city."""
+    city_key = city["key"]
+    return any(
+        city_key in (c.get("city_keys") or [])
+        and c.get("scope") not in ("national", "state")
+        for c in (feed_coupons or [])
+    )
+
+
 def coupons_for_city(feed_coupons: list[dict], city: dict) -> list[dict]:
     """The coupons valid in this city - Python twin of reaches() in the widget JS.
 
@@ -1078,7 +1091,9 @@ def build_city_page(
     if offer_schema:
         schema_nodes.insert(1, offer_schema)
 
-    extra_head = "".join(
+    is_indexable = (count >= INDEX_SALON_THRESHOLD) or has_direct_city_coupon(feed_coupons or [], city)
+    robots_meta = "" if is_indexable else '    <meta name="robots" content="noindex, follow">\n'
+    extra_head = robots_meta + "".join(
         '    <script type="application/ld+json">\n'
         + json.dumps(node, separators=(",", ":"))
         + "\n    </script>\n"

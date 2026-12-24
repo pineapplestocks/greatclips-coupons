@@ -44,11 +44,13 @@ CORE_PATHS = [
     "/",
     "/sitemap.xml",
     "/sitemap-main.xml",
-    "/sitemap-salons.xml",
     "/llms.txt",
-    "/salons",
+    "/salons/",
     "/states",
-    "/blog",
+    "/blog/",
+    "/blog/great-clips-coupon-prices-data-study",
+    "/blog/great-clips-prices-2026",
+    "/coupon-codes",
     "/faq",
 ]
 
@@ -62,7 +64,7 @@ def read_key() -> str:
 def urls_from_sitemaps() -> list[str]:
     """Every <loc> in the child sitemaps, de-duplicated, order preserved."""
     found: list[str] = []
-    for name in ("sitemap-main.xml", "sitemap-salons.xml"):
+    for name in ("sitemap-main.xml",):
         path = DOCS / name
         if not path.exists():
             continue

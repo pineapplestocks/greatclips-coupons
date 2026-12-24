@@ -1109,27 +1109,41 @@ def render_browse_links(scraped_dt):
         nxt_dt = scraped_dt.replace(month=scraped_dt.month + 1, day=1)
     nxt_label = nxt_dt.strftime("%B %Y")
     nxt_slug = nxt_dt.strftime("%B-%Y").lower()
-    top_states = [
-        ("Florida", "/florida"), ("Ohio", "/ohio"), ("Arizona", "/arizona"),
-        ("Illinois", "/illinois"), ("New Jersey", "/new-jersey"), ("Texas", "/texas"),
-        ("California", "/california"), ("Georgia", "/georgia"),
+    all_states = [
+        ("Alabama", "/alabama"), ("Alaska", "/alaska"), ("Arizona", "/arizona"),
+        ("Arkansas", "/arkansas"), ("California", "/california"), ("Colorado", "/colorado"),
+        ("Connecticut", "/connecticut"), ("Delaware", "/delaware"), ("Florida", "/florida"),
+        ("Georgia", "/georgia"), ("Hawaii", "/hawaii"), ("Idaho", "/idaho"),
+        ("Illinois", "/illinois"), ("Indiana", "/indiana"), ("Iowa", "/iowa"),
+        ("Kansas", "/kansas"), ("Kentucky", "/kentucky"), ("Louisiana", "/louisiana"),
+        ("Maine", "/maine"), ("Maryland", "/maryland"), ("Massachusetts", "/massachusetts"),
+        ("Michigan", "/michigan"), ("Minnesota", "/minnesota"), ("Mississippi", "/mississippi"),
+        ("Missouri", "/missouri"), ("Montana", "/montana"), ("Nebraska", "/nebraska"),
+        ("Nevada", "/nevada"), ("New Hampshire", "/new-hampshire"), ("New Jersey", "/new-jersey"),
+        ("New Mexico", "/new-mexico"), ("New York", "/new-york"), ("North Carolina", "/north-carolina"),
+        ("North Dakota", "/north-dakota"), ("Ohio", "/ohio"), ("Oklahoma", "/oklahoma"),
+        ("Oregon", "/oregon"), ("Pennsylvania", "/pennsylvania"), ("Rhode Island", "/rhode-island"),
+        ("South Carolina", "/south-carolina"), ("South Dakota", "/south-dakota"), ("Tennessee", "/tennessee"),
+        ("Texas", "/texas"), ("Utah", "/utah"), ("Vermont", "/vermont"),
+        ("Virginia", "/virginia"), ("Washington", "/washington"), ("West Virginia", "/west-virginia"),
+        ("Wisconsin", "/wisconsin"), ("Wyoming", "/wyoming"),
     ]
     top_cities = [
-        ("Houston", "/salons/tx/houston"), ("Chicago", "/cities/chicago"),
-        ("Dallas", "/cities/dallas"), ("Phoenix", "/cities/phoenix"),
-        ("Atlanta", "/cities/atlanta"), ("Columbus", "/cities/columbus"),
-        ("Philadelphia", "/cities/philadelphia"), ("Denver", "/cities/denver"),
+        ("San Antonio", "/salons/tx/san-antonio"), ("Las Vegas", "/salons/nv/las-vegas"),
+        ("Phoenix", "/salons/az/phoenix"), ("Houston", "/salons/tx/houston"),
+        ("Dallas", "/salons/tx/dallas"), ("Chicago", "/salons/il/chicago"),
+        ("Atlanta", "/salons/ga/atlanta"), ("Columbus", "/salons/oh/columbus"),
     ]
     st_html = "".join(
-        f'<a href="{url}" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(label)}</a>'
-        for label, url in top_states
+        f'<a href="{url}" class="rounded-md bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(label)}</a>'
+        for label, url in all_states
     )
     ct_html = "".join(
         f'<a href="{url}" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">{escape_html(label)}</a>'
         for label, url in top_cities
     )
     return f"""
-                <!-- Internal links: Monthly, State & City -->
+                <!-- Internal links: Monthly, Research, State & City (server-rendered) -->
                 <section class="max-w-7xl mx-auto px-4 pb-12">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8 space-y-6">
                         <div>
@@ -1141,19 +1155,27 @@ def render_browse_links(scraped_dt):
                             </div>
                         </div>
                         <div>
-                            <h2 class="text-xl font-bold text-slate-900 mb-3">Top states</h2>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">{st_html}</div>
-                            <p class="mt-2 text-sm"><a href="/states" class="text-purple-700 underline hover:text-purple-900 font-medium">Browse all 50 states →</a></p>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Price guides &amp; coupon research</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                                <a href="/blog/great-clips-coupon-prices-data-study" class="rounded-lg bg-purple-50 border border-purple-200 px-3 py-2.5 text-sm font-semibold text-purple-700 hover:bg-purple-100 transition-colors">Live Coupon Prices Data Study</a>
+                                <a href="/blog/great-clips-prices-2026" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">Great Clips Prices Guide (2026)</a>
+                                <a href="/prices" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">Haircut Prices Overview</a>
+                                <a href="/blog/" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition-colors">All Guides &amp; Blog →</a>
+                            </div>
                         </div>
                         <div>
-                            <h2 class="text-xl font-bold text-slate-900 mb-3">Popular cities</h2>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Browse all 50 states</h2>
+                            <div class="flex flex-wrap gap-1.5">{st_html}</div>
+                            <p class="mt-2 text-sm"><a href="/states" class="text-purple-700 underline hover:text-purple-900 font-medium">View state directory with live offer counts →</a></p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-3">Major salon hubs</h2>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">{ct_html}</div>
                             <p class="mt-2 text-sm"><a href="/salons/" class="text-purple-700 underline hover:text-purple-900 font-medium">Browse full salon directory →</a></p>
                         </div>
                     </div>
                 </section>
     """
-
 
 def build_static_app_html(coupons, scraped_at):
     universal_coupons = [coupon for coupon in coupons if is_universal(coupon)]

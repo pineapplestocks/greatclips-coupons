@@ -224,9 +224,9 @@ def generate_monthly_page(month, year, data=None, now=None):
     now = now or datetime.now()
 
     months_ahead = (year - now.year) * 12 + (month - now.month)
-    far_future = months_ahead > INDEX_HORIZON_MONTHS
+    out_of_window = (months_ahead < 0) or (months_ahead > INDEX_HORIZON_MONTHS)
     robots_tag = (
-        '    <meta name="robots" content="noindex, follow">\n' if far_future else ""
+        '    <meta name="robots" content="noindex, follow">\n' if out_of_window else ""
     )
 
     context_heading, context_body = MONTH_CONTEXT[month]
