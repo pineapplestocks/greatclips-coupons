@@ -258,6 +258,33 @@ def generate_monthly_page(month, year, data=None, now=None):
     )
     updated_label = data.get("updated") or now.strftime("%B %-d, %Y")
     updated_suffix = f" (updated {updated_label})" if updated_label else ""
+    _mnames = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+    _pm, _py = (12, year - 1) if month == 1 else (month - 1, year)
+    _nm, _ny = (1, year + 1) if month == 12 else (month + 1, year)
+    _prev_slug = f"{_mnames[_pm - 1].lower()}-{_py}"
+    _next_slug = f"{_mnames[_nm - 1].lower()}-{_ny}"
+    _prev_link = (
+        f'<a href="/{_prev_slug}" class="text-purple-700 hover:underline font-medium">&larr; {_mnames[_pm - 1]} {_py}</a>'
+        if _py in (2026, 2027) else '<span></span>'
+    )
+    _next_link = (
+        f'<a href="/{_next_slug}" class="text-purple-700 hover:underline font-medium">{_mnames[_nm - 1]} {_ny} &rarr;</a>'
+        if _ny in (2026, 2027) else '<span></span>'
+    )
+    _year_links = "".join(
+        f'<a href="/{mn.lower()}-{year}" class="rounded-lg px-3 py-1.5 text-sm font-medium border '
+        + ("bg-purple-600 text-white border-purple-600" if idx == month else "bg-slate-50 text-slate-700 border-slate-200 hover:bg-purple-50 hover:text-purple-700")
+        + f'">{mn[:3]} {year}</a>'
+        for idx, mn in enumerate(_mnames, 1)
+    )
+    other_months_html = f"""
+        <section class="bg-white rounded-2xl shadow-sm p-8 mb-10">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Browse Other Months</h2>
+            <div class="flex items-center justify-between mb-4 text-sm">{_prev_link}{_next_link}</div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 text-center">{_year_links}</div>
+        </section>
+"""
+
     earliest_expiry = data.get("earliest_expiry") or "See official offer"
     national_summary = ""
     if data.get("national"):
@@ -356,8 +383,8 @@ def generate_monthly_page(month, year, data=None, now=None):
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         body {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
     </style>
@@ -385,7 +412,7 @@ def generate_monthly_page(month, year, data=None, now=None):
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-14">
                 <a href="/" class="flex items-center gap-2">
-                    <img src="https://raw.githubusercontent.com/pineapplestocks/greatclips-coupons/main/docs/logo.png" alt="GreatClipsDeal" class="h-8 w-8 rounded-full object-cover">
+                    <img src="/logo.webp" alt="GreatClipsDeal" width="32" height="32" decoding="async" class="h-8 w-8 rounded-full object-cover">
                     <span class="font-bold text-lg text-purple-600">GreatClipsDeal</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-sm">
@@ -563,7 +590,7 @@ def generate_monthly_page(month, year, data=None, now=None):
                 </div>
             </div>
         </section>
-    </main>
+{other_months_html}    </main>
 
     <!-- Footer -->
     <footer class="bg-slate-900 text-slate-400 py-10 mt-10">

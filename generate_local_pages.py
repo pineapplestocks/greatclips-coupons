@@ -60,10 +60,7 @@ GA_ID = "G-90ZQ7M4EFR"
 # cost of a third-party ad script on 2,550 URLs. Set the publisher id here to
 # switch it on for every generated page.
 ADSENSE_CLIENT = ""
-LOGO = (
-    "https://raw.githubusercontent.com/pineapplestocks/greatclips-coupons/"
-    "main/docs/logo.png"
-)
+LOGO = "/logo.webp"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 DAY_SHORT = {
     "Monday": "Mon",
@@ -420,7 +417,7 @@ def nav_html() -> str:
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-14">
                 <a href="/" class="flex items-center gap-2">
-                    <img src="{LOGO}" alt="GreatClipsDeal" class="h-8 w-8 rounded-full object-cover">
+                    <img src="{LOGO}" alt="GreatClipsDeal" width="32" height="32" decoding="async" class="h-8 w-8 rounded-full object-cover">
                     <span class="font-bold text-lg text-purple-600">GreatClipsDeal</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-sm">
@@ -441,7 +438,13 @@ def footer_html() -> str:
                salon locator. Coupon availability is set by Great Clips and can change without notice.</p>
             <p class="mb-4 text-sm">GreatClipsDeal is an independent coupon directory and is not
                affiliated with, endorsed by, or sponsored by Great Clips, Inc.</p>
-            <a href="/" class="text-purple-400 hover:text-purple-300 font-medium">GreatClipsDeal.com</a>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <a href="/" class="text-purple-300 hover:text-white font-medium">All Coupons</a>
+                <a href="/december-2026" class="text-slate-300 hover:text-white">December 2026</a>
+                <a href="/january-2027" class="text-slate-300 hover:text-white">January 2027</a>
+                <a href="/states" class="text-slate-300 hover:text-white">States</a>
+                <a href="/salons/" class="text-slate-300 hover:text-white">Salon Directory</a>
+            </div>
         </div>
     </footer>
 """
@@ -481,8 +484,8 @@ def head_html(title: str, description: str, canonical: str, extra: str = "") -> 
     <meta property="og:url" content="{canonical}">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>body {{ font-family: 'Plus Jakarta Sans', sans-serif; }}</style>
 {extra}</head>
 """

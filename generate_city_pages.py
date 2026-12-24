@@ -199,8 +199,8 @@ def generate_city_page(city):
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         body {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
     </style>
@@ -233,7 +233,7 @@ def generate_city_page(city):
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-14">
                 <a href="/" class="flex items-center gap-2">
-                    <img src="https://raw.githubusercontent.com/pineapplestocks/greatclips-coupons/main/docs/logo.png" alt="GreatClipsDeal" class="h-8 w-8 rounded-full object-cover">
+                    <img src="/logo.webp" alt="GreatClipsDeal" width="32" height="32" decoding="async" class="h-8 w-8 rounded-full object-cover">
                     <span class="font-bold text-lg text-purple-600">GreatClipsDeal</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-sm">
@@ -343,6 +343,15 @@ def generate_city_page(city):
             </div>
         </section>
 
+        <!-- Monthly Coupons -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 mb-10">
+            <h2 class="text-xl font-bold text-slate-900 mb-3">Coupons by Month</h2>
+            <div class="flex flex-wrap gap-2">
+                <a href="/december-2026" class="rounded-lg bg-purple-50 border border-purple-200 px-4 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-100">December 2026 Coupons</a>
+                <a href="/january-2027" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700">January 2027 Coupons</a>
+            </div>
+        </section>
+
         <!-- About Section -->
         <section class="bg-white rounded-2xl shadow-sm p-8 mb-10">
             <h2 class="text-2xl font-bold text-slate-900 mb-4">
@@ -356,7 +365,7 @@ def generate_city_page(city):
                 </p>
                 <p>
                     With our daily-updated coupons, {name} residents can save <strong>$5 to $10 on every haircut</strong>. 
-                    Most coupons offer prices between $5.99 and $8.99—well below the regular price of $15-$19.
+                    Live coupon prices and dollar-off discounts vary by week and salon—check the current board for active offers.
                 </p>
                 <p>
                     Great Clips {name} locations offer walk-in service with no appointment needed. 

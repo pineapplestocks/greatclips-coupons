@@ -157,7 +157,7 @@ def page(
     <meta property="og:title" content="{esc(title)}">
     <meta property="og:description" content="{esc(description)}">
     <meta property="og:image" content="{SITE}/logo.png">
-{schema_blocks}    <script src="https://cdn.tailwindcss.com"></script>
+{schema_blocks}    <link rel="stylesheet" href="/assets/tailwind.css">
     <style>
         .gradient-bg {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }}
     </style>

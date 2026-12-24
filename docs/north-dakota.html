@@ -51,7 +51,7 @@
     }
     </script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
     <style>
         .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
         .coupon-card { transition: transform 0.2s, box-shadow 0.2s; }
@@ -157,7 +157,7 @@
                 <div class="text-sm text-slate-600">Best Price</div>
             </div>
             <div class="bg-white rounded-xl p-4 text-center shadow-md">
-                <div class="text-2xl font-bold text-purple-600" id="couponCount">10+</div>
+                <div class="text-2xl font-bold text-purple-600" id="couponCount">1</div>
                 <div class="text-sm text-slate-600">Active Coupons</div>
             </div>
             <div class="bg-white rounded-xl p-4 text-center shadow-md">
@@ -170,14 +170,10 @@
         <section class="mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6">North Dakota Great Clips Coupons</h2>
             <div id="couponGrid" class="grid md:grid-cols-2 gap-6">
-                <!-- Coupons loaded dynamically -->
-                <div class="bg-white rounded-xl p-6 shadow-md text-center">
-                    <div class="animate-pulse">
-                        <div class="h-32 bg-slate-200 rounded-lg mb-4"></div>
-                        <div class="h-4 bg-slate-200 rounded w-3/4 mx-auto"></div>
-                    </div>
-                    <p class="text-slate-500 mt-4">Loading North Dakota coupons...</p>
-                </div>
+<!-- GC-STATE-COUPONS:START -->
+<p class="col-span-2 text-sm text-slate-600 mb-1">No North Dakota-only coupon is on the board today. Here is the current nationwide offer:</p>
+<div class="coupon-card bg-white rounded-xl overflow-hidden shadow-md"><div class="aspect-video bg-gradient-to-br from-purple-100 to-violet-100 flex items-center justify-center"><span class="text-4xl font-bold text-purple-700">$5 off</span></div><div class="p-4"><div class="flex justify-between items-start mb-2"><span class="bg-green-100 text-green-800 text-sm font-bold px-2 py-1 rounded">$5 off</span><span class="text-xs text-slate-600">US</span></div><p class="text-slate-600 text-sm mb-3">$5 off coupon — Participating US salons</p><a href="https://offers.greatclips.com/wc38aOZ" target="_blank" rel="noopener" class="block w-full bg-purple-700 text-white text-center py-2 rounded-lg hover:bg-purple-800 font-medium">Get Coupon</a></div></div>
+<!-- GC-STATE-COUPONS:END -->
             </div>
         </section>
 
@@ -238,6 +234,16 @@
             </div>
         </section>
 
+        <!-- GC-MONTH-LINKS:START -->
+        <section class="bg-white rounded-2xl shadow-md p-6 mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-3">Coupons by Month</h2>
+            <div class="flex flex-wrap gap-2">
+                <a href="/december-2026" class="rounded-lg bg-purple-50 border border-purple-200 px-4 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-100">December 2026 Coupons</a>
+                <a href="/january-2027" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700">January 2027 Coupons</a>
+                <a href="/coupon-codes" class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700">All Coupon Codes</a>
+            </div>
+        </section>
+<!-- GC-MONTH-LINKS:END -->
         <!-- Other States -->
         <section class="mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6">Coupons in Other States</h2>
@@ -337,23 +343,15 @@
                 ).slice(0, 12);
                 
                 if (stateCoupons.length === 0) {
-                    // Show all coupons if none match
-                    displayCoupons(data.coupons.slice(0, 8));
+                    const nat = data.coupons.filter(c => c.scope === 'national');
+                    if (nat.length) displayCoupons(nat); else return;
                     document.getElementById('couponCount').textContent = data.coupons.length + '+';
                 } else {
                     displayCoupons(stateCoupons);
                     document.getElementById('couponCount').textContent = stateCoupons.length + '+';
                 }
             } catch (e) {
-                // Show placeholder message
-                document.getElementById('couponGrid').innerHTML = `
-                    <div class="col-span-2 bg-white rounded-xl p-8 shadow-md text-center">
-                        <p class="text-slate-600 mb-4">Check our homepage for the latest North Dakota coupons!</p>
-                        <a href="/" class="inline-block bg-purple-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-purple-700">
-                            View All Coupons
-                        </a>
-                    </div>
-                `;
+                // Keep SSR coupons visible if feed fetch fails
             }
         }
         
@@ -364,16 +362,16 @@
                     <div class="aspect-video bg-gradient-to-br from-purple-100 to-violet-100 flex items-center justify-center">
                         ${coupon.image_url ? 
                             `<img src="${coupon.image_url}" alt="Great Clips Coupon" class="w-full h-full object-cover">` :
-                            `<span class="text-4xl font-bold text-purple-600">${coupon.price || '$5 off'}</span>`
+                            `<span class="text-4xl font-bold text-purple-600">${coupon.deal_label || coupon.price || '$5 off'}</span>`
                         }
                     </div>
                     <div class="p-4">
                         <div class="flex justify-between items-start mb-2">
-                            <span class="bg-green-100 text-green-700 text-sm font-bold px-2 py-1 rounded">${coupon.price || '$5 off'}</span>
+                            <span class="bg-green-100 text-green-700 text-sm font-bold px-2 py-1 rounded">${coupon.deal_label || coupon.price || '$5 off'}</span>
                             <span class="text-xs text-slate-500">${coupon.state || 'ND'}</span>
                         </div>
                         <p class="text-slate-600 text-sm mb-3">${coupon.description || 'Haircut coupon for North Dakota'}</p>
-                        <a href="${coupon.link || '/'}" target="_blank" 
+                        <a href="${coupon.url || coupon.link || '/'}" target="_blank" 
                            class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 font-medium">
                             Get Coupon
                         </a>
