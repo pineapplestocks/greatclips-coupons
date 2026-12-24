@@ -749,6 +749,17 @@ def inject_city_pages(
             text, offer, city_name, metro["salon_count"], f"the {metro['name']} market"
         )
 
+        # Legacy /cities/* pages are superseded by /salons/<st>/<city>; keep them
+        # reachable for existing inbound links, but ask crawlers not to index them.
+        if not re.search(r'<meta\s+name=["\']robots["\'][^>]*noindex', text, re.I):
+            text = re.sub(
+                r'(<link\s+rel=["\']canonical["\'][^>]*>)',
+                '    <meta name="robots" content="noindex, follow">\n    \\1',
+                text,
+                count=1,
+                flags=re.I,
+            )
+
         text, ok = splice(text, city_block(city_name, city, metro, cities))
         if not ok:
             print(f"  ! no </main> in {path.name}, links not added")

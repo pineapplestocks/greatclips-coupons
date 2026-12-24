@@ -1,331 +1,354 @@
 #!/usr/bin/env python3
 """
-Generate complete sitemap.xml with ALL pages every time.
-This replaces the old append-only approach to ensure nothing gets lost.
+Generate a trimmed sitemap-main.xml and sitemap.xml index containing only
+strong, indexable pages with real <lastmod> dates.
 
-Includes:
-- Homepage & core pages
-- Coupon landing pages  
-- Blog posts
-- Monthly pages (current year + next year)
-- All 50 state pages
-- All 60 city pages
-
-Run this after any content updates to keep sitemap current.
+Rules enforced here:
+- Excludes thin /cities/* legacy pages and any file containing a noindex meta tag.
+- Removes sitemap-salons.xml from the sitemap index (and deletes stale file on disk).
+- Includes only current and next month pages (past & far-future months excluded).
+- Keeps ALL 50 state pages (including /arizona, /florida, etc.).
+- Keeps /blog/, /blog/great-clips-coupon-prices-data-study, /blog/great-clips-prices-2026
+  (our feeguides.com backlink target), and all real indexable blog posts.
+- Includes /salons/ hub plus indexable /salons/<st>/<city> pages only (generated
+  without noindex by generate_local_pages.py: live local coupon OR salon_count >= 10).
+- Computes real <lastmod> values from JSON-LD dateModified, scraped_at (for live
+  board/price pages only), git log commit date, or file mtime — never stamps
+  today's date across static pages.
 """
 
-import os
+from __future__ import annotations
+
+import json
+import re
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from xml.sax.saxutils import escape
 
-# The status lines below use emoji, which crash on a Windows console defaulting to
-# cp1252. CI runs UTF-8, but this script is also run by hand on Windows.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-SITEMAP_PATH = "docs/sitemap.xml"
-DOCS_DIR = "docs"
+REPO_ROOT = Path(__file__).resolve().parent
+DOCS_DIR = REPO_ROOT / "docs"
+FEED_FILE = DOCS_DIR / "data" / "coupons.json"
 SITE_URL = "https://greatclipsdeal.com"
 
-def get_today():
-    return datetime.now().strftime("%Y-%m-%d")
+MONTH_NAMES = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+]
 
-def generate_sitemap():
-    today = get_today()
-    current_year = datetime.now().year
-    next_year = current_year + 1
-    
-    # Start sitemap
-    sitemap = '''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-'''
-    
-    # === HOMEPAGE ===
-    sitemap += f'''  <url>
-    <loc>{SITE_URL}/</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-'''
-    
-    # === CORE PAGES ===
-    core_pages = [
-        ("states", "weekly", "0.9"),
-        ("faq", "monthly", "0.8"),
-        ("how-to-use", "monthly", "0.8"),
-        ("how-we-verify-coupons", "weekly", "0.8"),
-        ("prices", "monthly", "0.8"),
-        ("calculator", "monthly", "0.7"),
-        ("about", "monthly", "0.5"),
-        ("contact", "monthly", "0.5"),
-        ("privacy", "yearly", "0.3"),
-        ("terms", "yearly", "0.3"),
-    ]
-    
-    for page, freq, priority in core_pages:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{page}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>{freq}</changefreq>
-    <priority>{priority}</priority>
-  </url>
-'''
-    
-    # === COUPON LANDING PAGES ===
-    coupon_pages = [
-        ("5-99-coupon", "daily", "0.9"),
-        ("6-99-coupon", "daily", "0.9"),
-        ("printable-coupons", "daily", "0.8"),
-        ("coupon-codes", "daily", "0.8"),
-        ("senior-discount", "weekly", "0.8"),
-    ]
-    
-    for page, freq, priority in coupon_pages:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{page}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>{freq}</changefreq>
-    <priority>{priority}</priority>
-  </url>
-'''
-    
-    # === BLOG ===
-    blog_pages = [
-        "blog/",
-        "blog/great-clips-prices-2026",
-        "blog/great-clips-senior-discount",
-        "blog/great-clips-vs-supercuts",
-        "blog/coupon-hacks",
-        "blog/great-clips-kids-haircut",
-        "blog/great-clips-hours",
-        "blog/great-clips-online-checkin",
-        "blog/great-clips-vs-sport-clips",
-        "blog/great-clips-student-discount",
-        "blog/great-clips-coupon-prices-data-study",
-        "blog/how-long-do-great-clips-coupons-last",
-        "blog/which-states-get-the-most-great-clips-coupons",
-        "blog/do-great-clips-coupons-work-at-any-location",
-        "blog/how-many-great-clips-locations",
-        "blog/why-your-great-clips-coupon-didnt-work",
-        "blog/what-to-ask-for-at-great-clips",
-        "blog/great-clips-kids-haircut-styles",
-        "blog/clipper-guard-numbers",
-        "blog/great-clips-back-to-school-haircuts",
-        "blog/great-clips-holiday-haircuts",
-        "author/kumar-chaudhari",
-    ]
-    
-    for page in blog_pages:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{page}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-'''
-    
-    # === MONTHLY PAGES ===
-    months = [
-        "january", "february", "march", "april", "may", "june",
-        "july", "august", "september", "october", "november", "december"
-    ]
-    
-    # Current year
-    for month in months:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{month}-{current_year}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-'''
-    
-    # Next year
-    for month in months:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{month}-{next_year}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-'''
-    
-    # === ALL 50 STATES ===
-    states = [
-        ("alabama", "0.8"),
-        ("alaska", "0.8"),
-        ("arizona", "0.8"),
-        ("arkansas", "0.8"),
-        ("california", "0.9"),
-        ("colorado", "0.8"),
-        ("connecticut", "0.8"),
-        ("delaware", "0.8"),
-        ("florida", "0.9"),
-        ("georgia", "0.8"),
-        ("hawaii", "0.8"),
-        ("idaho", "0.8"),
-        ("illinois", "0.8"),
-        ("indiana", "0.8"),
-        ("iowa", "0.8"),
-        ("kansas", "0.8"),
-        ("kentucky", "0.8"),
-        ("louisiana", "0.8"),
-        ("maine", "0.8"),
-        ("maryland", "0.8"),
-        ("massachusetts", "0.8"),
-        ("michigan", "0.8"),
-        ("minnesota", "0.8"),
-        ("mississippi", "0.8"),
-        ("missouri", "0.8"),
-        ("montana", "0.8"),
-        ("nebraska", "0.8"),
-        ("nevada", "0.8"),
-        ("new-hampshire", "0.8"),
-        ("new-jersey", "0.8"),
-        ("new-mexico", "0.8"),
-        ("new-york", "0.9"),
-        ("north-carolina", "0.8"),
-        ("north-dakota", "0.8"),
-        ("ohio", "0.8"),
-        ("oklahoma", "0.8"),
-        ("oregon", "0.8"),
-        ("pennsylvania", "0.8"),
-        ("rhode-island", "0.8"),
-        ("south-carolina", "0.8"),
-        ("south-dakota", "0.8"),
-        ("tennessee", "0.8"),
-        ("texas", "0.9"),
-        ("utah", "0.8"),
-        ("vermont", "0.8"),
-        ("virginia", "0.8"),
-        ("washington", "0.8"),
-        ("west-virginia", "0.8"),
-        ("wisconsin", "0.8"),
-        ("wyoming", "0.8"),
-    ]
-    
-    for state, priority in states:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/{state}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>{priority}</priority>
-  </url>
-'''
-    
-    # === CITY PAGES ===
-    # Scanned rather than hardcoded: the hand-maintained list had drifted to 60 of
-    # the 68 pages that exist, leaving Akron, Boston, Dayton, El Paso, Jersey City,
-    # Newark, Philadelphia and Toledo out of the sitemap entirely.
-    cities_dir = Path(DOCS_DIR) / "cities"
-    cities = sorted(p.stem for p in cities_dir.glob("*.html") if p.stem != "index")
+STATE_PRIORITY = {
+    "california": "0.9",
+    "florida": "0.9",
+    "new-york": "0.9",
+    "texas": "0.9",
+}
 
-    for city in cities:
-        sitemap += f'''  <url>
-    <loc>{SITE_URL}/cities/{city}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-'''
-    
-    # Close sitemap
-    sitemap += '</urlset>\n'
-    
-    return sitemap
+ALL_STATES = [
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
+    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
+    "missouri", "montana", "nebraska", "nevada", "new-hampshire", "new-jersey",
+    "new-mexico", "new-york", "north-carolina", "north-dakota", "ohio",
+    "oklahoma", "oregon", "pennsylvania", "rhode-island", "south-carolina",
+    "south-dakota", "tennessee", "texas", "utah", "vermont", "virginia",
+    "washington", "west-virginia", "wisconsin", "wyoming",
+]
+
+STATE_CODE_TO_SLUG = {
+    "AL": "alabama", "AK": "alaska", "AZ": "arizona", "AR": "arkansas",
+    "CA": "california", "CO": "colorado", "CT": "connecticut", "DE": "delaware",
+    "FL": "florida", "GA": "georgia", "HI": "hawaii", "ID": "idaho",
+    "IL": "illinois", "IN": "indiana", "IA": "iowa", "KS": "kansas",
+    "KY": "kentucky", "LA": "louisiana", "ME": "maine", "MD": "maryland",
+    "MA": "massachusetts", "MI": "michigan", "MN": "minnesota", "MS": "mississippi",
+    "MO": "missouri", "MT": "montana", "NE": "nebraska", "NV": "nevada",
+    "NH": "new-hampshire", "NJ": "new-jersey", "NM": "new-mexico", "NY": "new-york",
+    "NC": "north-carolina", "ND": "north-dakota", "OH": "ohio", "OK": "oklahoma",
+    "OR": "oregon", "PA": "pennsylvania", "RI": "rhode-island", "SC": "south-carolina",
+    "SD": "south-dakota", "TN": "tennessee", "TX": "texas", "UT": "utah",
+    "VT": "vermont", "VA": "virginia", "WA": "washington", "WV": "west-virginia",
+    "WI": "wisconsin", "WY": "wyoming",
+}
+
+NOINDEX_RE = re.compile(
+    r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex',
+    re.I,
+)
+DATE_MOD_RE = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 
 
-def generate_salons_sitemap():
-    """Sitemap for the per-city salon pages under docs/salons/.
+def _load_feed_meta() -> tuple[str | None, set[str], set[str]]:
+    """Return (scraped_date, live_state_slugs, live_city_keys)."""
+    if not FEED_FILE.exists():
+        return None, set(), set()
+    try:
+        data = json.loads(FEED_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None, set(), set()
 
-    Built by scanning the generated files rather than from a hardcoded list, so it
-    can never drift from what was actually published. These pages change only when
-    the salon data changes, so they live in their own sitemap and keep the daily
-    coupon refresh from rewriting thousands of <lastmod> values.
-    """
-    salons_dir = Path(DOCS_DIR) / "salons"
-    if not salons_dir.exists():
-        return None, 0
+    scraped_at = data.get("scraped_at") or ""
+    scraped_date = scraped_at[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", scraped_at) else None
+    live_states: set[str] = set()
+    live_city_keys: set[str] = set()
+    for c in data.get("coupons") or []:
+        scope = c.get("scope")
+        if scope in ("national", "universal"):
+            continue
+        st = (c.get("state") or "").upper()
+        if st in STATE_CODE_TO_SLUG:
+            live_states.add(STATE_CODE_TO_SLUG[st])
+        for st_extra in (c.get("coupon_states") or []):
+            if str(st_extra).upper() in STATE_CODE_TO_SLUG:
+                live_states.add(STATE_CODE_TO_SLUG[str(st_extra).upper()])
+        for ck in (c.get("city_keys") or []):
+            live_city_keys.add(ck)
+    return scraped_date, live_states, live_city_keys
 
-    entries = []
-    index_file = salons_dir / "index.html"
-    if index_file.exists():
-        entries.append((f"{SITE_URL}/salons/", _file_date(index_file), "weekly", "0.8"))
 
-    for path in sorted(salons_dir.glob("*/*.html")):
-        state = path.parent.name
-        slug = path.stem
-        entries.append(
-            (f"{SITE_URL}/salons/{state}/{slug}", _file_date(path), "weekly", "0.7")
+def _is_noindex(path: Path) -> bool:
+    try:
+        head = path.read_text(encoding="utf-8", errors="replace")[:4000]
+    except OSError:
+        return True
+    return bool(NOINDEX_RE.search(head))
+
+
+def _jsonld_date_modified(path: Path) -> str | None:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    m = DATE_MOD_RE.search(text)
+    return m.group(1) if m else None
+
+
+def _git_lastmod_map() -> dict[str, str]:
+    """Build a single map of docs/... path -> YYYY-MM-DD from git history."""
+    mapping: dict[str, str] = {}
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "--format=__DATE__%cs", "--name-only", "--", "docs"],
+            cwd=REPO_ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
         )
-
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, lastmod, freq, priority in entries:
-        xml.append(
-            f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n"
-            f"    <changefreq>{freq}</changefreq>\n"
-            f"    <priority>{priority}</priority>\n  </url>"
-        )
-    xml.append("</urlset>\n")
-    return "\n".join(xml), len(entries)
+    except (OSError, subprocess.CalledProcessError):
+        return mapping
+    cur_date: str | None = None
+    for line in out.splitlines():
+        if line.startswith("__DATE__"):
+            cur_date = line[8:].strip()
+        elif line.strip() and cur_date and line.strip() not in mapping:
+            mapping[line.strip()] = cur_date
+    return mapping
 
 
-def _file_date(path):
-    """Last-modified date of a generated file, as YYYY-MM-DD."""
+def _file_date(path: Path) -> str:
     return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
 
 
-def generate_sitemap_index(children):
-    today = get_today()
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for name in children:
-        xml.append(
-            f"  <sitemap>\n    <loc>{SITE_URL}/{name}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n  </sitemap>"
+def _lastmod(
+    path: Path,
+    git_dates: dict[str, str],
+    scraped_date: str | None,
+    prefer_live: bool = False,
+) -> str:
+    dm = _jsonld_date_modified(path)
+    if prefer_live and scraped_date:
+        return scraped_date
+    if dm:
+        return dm
+    rel = path.relative_to(REPO_ROOT).as_posix()
+    if rel in git_dates:
+        return git_dates[rel]
+    return _file_date(path)
+
+
+def _render_urlset(entries: list[tuple[str, str, str, str]]) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod, freq, priority in entries:
+        lines.append(
+            f"  <url>\n"
+            f"    <loc>{escape(loc)}</loc>\n"
+            f"    <lastmod>{escape(lastmod)}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{priority}</priority>\n"
+            f"  </url>"
         )
-    xml.append("</sitemapindex>\n")
-    return "\n".join(xml)
+    lines.append("</urlset>\n")
+    return "\n".join(lines)
 
 
-def _write(relative_path, text):
-    path = Path(DOCS_DIR) / relative_path
+def generate_sitemap() -> tuple[str, int, int, str]:
+    """Build trimmed sitemap-main.xml.
+
+    Returns (xml, included_count, skipped_noindex_count, max_lastmod).
+    """
+    now = datetime.now()
+    scraped_date, live_states, live_city_keys = _load_feed_meta()
+    git_dates = _git_lastmod_map()
+
+    entries: list[tuple[str, str, str, str]] = []
+    seen: set[str] = set()
+    skipped_noindex = 0
+
+    def add(loc: str, html_path: Path, freq: str, priority: str, prefer_live: bool = False) -> None:
+        nonlocal skipped_noindex
+        if loc in seen:
+            return
+        if not html_path.exists():
+            return
+        if _is_noindex(html_path):
+            skipped_noindex += 1
+            return
+        seen.add(loc)
+        lastmod = _lastmod(html_path, git_dates, scraped_date, prefer_live=prefer_live)
+        entries.append((loc, lastmod, freq, priority))
+
+    # 1. Homepage
+    add(f"{SITE_URL}/", DOCS_DIR / "index.html", "daily", "1.0", prefer_live=True)
+
+    # 2. Strong core & landing pages
+    core_pages = [
+        ("coupon-codes", "daily", "0.9", True),
+        ("states", "weekly", "0.9", True),
+        ("5-99-coupon", "daily", "0.8", True),
+        ("6-99-coupon", "daily", "0.8", True),
+        ("printable-coupons", "daily", "0.8", True),
+        ("senior-discount", "weekly", "0.8", False),
+        ("prices", "weekly", "0.8", True),
+        ("how-we-verify-coupons", "weekly", "0.8", False),
+        ("how-to-use", "monthly", "0.8", False),
+        ("faq", "monthly", "0.8", False),
+        ("calculator", "monthly", "0.7", False),
+        ("about", "monthly", "0.6", False),
+        ("contact", "monthly", "0.5", False),
+        ("privacy", "yearly", "0.3", False),
+        ("terms", "yearly", "0.3", False),
+    ]
+    for slug, freq, priority, live in core_pages:
+        add(f"{SITE_URL}/{slug}", DOCS_DIR / f"{slug}.html", freq, priority, prefer_live=live)
+
+    # 3. Current & next month ONLY (past & far-future excluded)
+    cur_dt = now
+    if now.month == 12:
+        nxt_year, nxt_month = now.year + 1, 1
+    else:
+        nxt_year, nxt_month = now.year, now.month + 1
+    for yr, mo, prio in ((cur_dt.year, cur_dt.month, "0.8"), (nxt_year, nxt_month, "0.8")):
+        slug = f"{MONTH_NAMES[mo - 1]}-{yr}"
+        add(f"{SITE_URL}/{slug}", DOCS_DIR / f"{slug}.html", "weekly", prio, prefer_live=True)
+
+    # 4. ALL 50 state pages
+    for state in ALL_STATES:
+        prio = STATE_PRIORITY.get(state, "0.8")
+        add(
+            f"{SITE_URL}/{state}",
+            DOCS_DIR / f"{state}.html",
+            "daily",
+            prio,
+            prefer_live=(state in live_states),
+        )
+
+    # 5. Blog hub + real blog posts (explicitly guarantees data study & prices-2026) + author
+    add(f"{SITE_URL}/blog/", DOCS_DIR / "blog" / "index.html", "weekly", "0.8", prefer_live=True)
+    live_blog_slugs = {
+        "great-clips-coupon-prices-data-study",
+        "great-clips-prices-2026",
+    }
+    blog_dir = DOCS_DIR / "blog"
+    if blog_dir.exists():
+        for p in sorted(blog_dir.glob("*.html")):
+            if p.stem == "index":
+                continue
+            prio = "0.9" if p.stem in live_blog_slugs else "0.7"
+            add(
+                f"{SITE_URL}/blog/{p.stem}",
+                p,
+                "weekly",
+                prio,
+                prefer_live=(p.stem in live_blog_slugs),
+            )
+    add(
+        f"{SITE_URL}/author/kumar-chaudhari",
+        DOCS_DIR / "author" / "kumar-chaudhari.html",
+        "monthly",
+        "0.5",
+        prefer_live=False,
+    )
+
+    # 6. Salon directory hub + ONLY indexable /salons/<st>/<city> pages
+    salons_dir = DOCS_DIR / "salons"
+    if salons_dir.exists():
+        add(f"{SITE_URL}/salons/", salons_dir / "index.html", "weekly", "0.8", prefer_live=False)
+        for p in sorted(salons_dir.glob("*/*.html")):
+            st_lower = p.parent.name
+            slug = p.stem
+            city_key = f"{st_lower.upper()}/{slug}"
+            add(
+                f"{SITE_URL}/salons/{st_lower}/{slug}",
+                p,
+                "weekly",
+                "0.7",
+                prefer_live=(city_key in live_city_keys),
+            )
+
+    max_lastmod = max((e[1] for e in entries), default=(scraped_date or now.strftime("%Y-%m-%d")))
+    xml = _render_urlset(entries)
+    return xml, len(entries), skipped_noindex, max_lastmod
+
+
+def generate_sitemap_index(children: list[tuple[str, str]]) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for name, lastmod in children:
+        lines.append(
+            f"  <sitemap>\n"
+            f"    <loc>{SITE_URL}/{name}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            f"  </sitemap>"
+        )
+    lines.append("</sitemapindex>\n")
+    return "\n".join(lines)
+
+
+def _write(relative_path: str, text: str) -> Path:
+    path = DOCS_DIR / relative_path
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+    path.write_text(text, encoding="utf-8")
     return path
 
 
-def update_sitemap():
-    """Write sitemap-main.xml, sitemap-salons.xml and the sitemap.xml index.
-
-    sitemap.xml stays the single URL registered in Search Console and robots.txt;
-    it is now an index pointing at the two child sitemaps.
-    """
-    main_xml = generate_sitemap()
+def update_sitemap() -> None:
+    """Write trimmed sitemap-main.xml and sitemap.xml index (no sitemap-salons.xml)."""
+    main_xml, main_count, skipped_noindex, max_lastmod = generate_sitemap()
     _write("sitemap-main.xml", main_xml)
-    main_count = main_xml.count("<url>")
-    print(f"✅ sitemap-main.xml: {main_count} URLs")
 
-    children = ["sitemap-main.xml"]
-    salons_xml, salons_count = generate_salons_sitemap()
-    if salons_xml:
-        _write("sitemap-salons.xml", salons_xml)
-        children.append("sitemap-salons.xml")
-        print(f"✅ sitemap-salons.xml: {salons_count} URLs")
-    else:
-        print("ℹ️  docs/salons/ not built yet - skipping salon sitemap")
+    # Remove stale sitemap-salons.xml so it is no longer served or referenced.
+    old_salons = DOCS_DIR / "sitemap-salons.xml"
+    if old_salons.exists():
+        old_salons.unlink()
+        print("🗑️  Removed stale docs/sitemap-salons.xml")
 
-    _write("sitemap.xml", generate_sitemap_index(children))
-    total = main_count + salons_count
-    print(f"✅ sitemap.xml index -> {', '.join(children)}  ({total} URLs total)")
+    _write("sitemap.xml", generate_sitemap_index([("sitemap-main.xml", max_lastmod)]))
+    print(
+        f"✅ sitemap-main.xml: {main_count} URLs "
+        f"(skipped {skipped_noindex} noindex pages, max lastmod {max_lastmod})"
+    )
+    print(f"✅ sitemap.xml index -> sitemap-main.xml ({main_count} URLs total)")
 
 
-# Keep backward compatibility - both function names work
-def main():
+def main() -> None:
     update_sitemap()
 
 

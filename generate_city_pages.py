@@ -188,6 +188,7 @@ def generate_city_page(city):
     <title>Great Clips Coupons {name} {state_abbr} - Local Haircut Deals (2026)</title>
     <meta name="description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons at {locations} {name} area locations. Daily updated {name} coupon codes.">
     <meta name="keywords" content="Great Clips {name}, Great Clips coupons {name}, Great Clips {name} {state_abbr}, haircut coupons {name}, cheap haircuts {name}">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="{SITE_URL}/cities/{slug}">
     
     <!-- Open Graph -->
