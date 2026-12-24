@@ -76,6 +76,7 @@ jobs:
       - name: Refresh local links, months and duplicate pages
         run: |
           python scripts/inject_local_links.py
+          python scripts/generate_blog_posts.py --study-only
           python generate_monthly_pages.py
           python scripts/ensure_static_root_files.py
           python scripts/audit_coupon_pipeline.py --report "$RUNNER_TEMP/coupon-audit.json"
@@ -113,6 +114,7 @@ jobs:
             python scripts/export_coupon_feed.py
             python generate_local_pages.py
             python scripts/inject_local_links.py
+            python scripts/generate_blog_posts.py --study-only
             python generate_monthly_pages.py
             python scripts/ensure_static_root_files.py
             python scripts/audit_coupon_pipeline.py --report "$RUNNER_TEMP/coupon-audit.json"

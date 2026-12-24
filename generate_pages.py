@@ -82,7 +82,7 @@ except (OSError, json.JSONDecodeError):
 _NATIONAL = national_offer.national_offer()
 NAT_LABEL = national_offer.deal_label(_NATIONAL) if _NATIONAL else ""
 NAT_CLAUSE = f", including {NAT_LABEL} nationwide" if NAT_LABEL else ""
-FLOOR = national_offer.price_text(_NATIONAL) or national_offer.floor_price() or "$5.99"
+FLOOR = national_offer.price_text(_NATIONAL) or national_offer.floor_price() or ""
 FLOOR_PLUS = f"{NAT_LABEL} & Local" if NAT_LABEL else "Local"
 
 

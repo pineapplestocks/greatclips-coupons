@@ -185,13 +185,13 @@ def generate_city_page(city):
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
-    <title>Great Clips Coupons {name} {state_abbr} - $5.99 Haircut Deals (2026)</title>
+    <title>Great Clips Coupons {name} {state_abbr} - Local Haircut Deals (2026)</title>
     <meta name="description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons at {locations} {name} area locations. Daily updated {name} coupon codes.">
     <meta name="keywords" content="Great Clips {name}, Great Clips coupons {name}, Great Clips {name} {state_abbr}, haircut coupons {name}, cheap haircuts {name}">
     <link rel="canonical" href="{SITE_URL}/cities/{slug}">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Great Clips Coupons {name} - $5.99 Haircut Deals">
+    <meta property="og:title" content="Great Clips Coupons {name} - Local Haircut Deals">
     <meta property="og:description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons.">
     <meta property="og:url" content="{SITE_URL}/cities/{slug}">
     <meta property="og:type" content="website">
@@ -279,7 +279,7 @@ def generate_city_page(city):
         <!-- Stats Grid -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             <div class="bg-white rounded-xl p-6 text-center shadow-sm">
-                <div class="text-4xl font-bold text-purple-600 mb-2">$5.99</div>
+                <div class="text-4xl font-bold text-purple-600 mb-2">Live</div>
                 <div class="text-slate-600">Lowest Price</div>
             </div>
             <div class="bg-white rounded-xl p-6 text-center shadow-sm">
@@ -397,7 +397,7 @@ def generate_city_page(city):
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">What's the cheapest Great Clips haircut in {name}?</h3>
-                    <p class="text-slate-600">With our coupons, you can get a haircut for as low as $5.99 at participating {name} locations. Check our homepage for the current best deals.</p>
+                    <p class="text-slate-600">Check today's live coupons for participating {name} locations. Check our homepage for the current best deals.</p>
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">Do {name} Great Clips accept all coupons?</h3>
