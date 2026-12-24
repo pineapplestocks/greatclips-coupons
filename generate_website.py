@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from html import escape as html_escape
 from coupon_validity import is_expired
+import offer_details
 
 # Paths
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -93,6 +94,32 @@ AREA_NAME_FIXES = {
 }
 
 
+# Values that mean "we do not know where this coupon is valid".
+UNKNOWN_STATES = {"UNKNOWN", "OTHER", "N/A", "NA", "NONE", "NULL", "TBD"}
+UNKNOWN_LOCATION_LABEL = "Location not listed"
+
+
+def is_unknown_state(value):
+    return (value or "").strip().upper() in UNKNOWN_STATES or not (value or "").strip()
+
+
+def is_dollar_off(coupon):
+    return offer_details.is_dollar_off(coupon)
+
+
+def deal_label(coupon):
+    """'$5 off' for a dollar-off offer, otherwise the price ('$7.99')."""
+    return offer_details.deal_label(coupon)
+
+
+def is_haircut_price(coupon):
+    """Dollar-off amounts and offers outside the US are not US haircut prices."""
+    if is_dollar_off(coupon):
+        return False
+    state = (coupon.get("state") or "").strip().upper()
+    return state not in CANADIAN_PROVINCES and (coupon.get("country") or "US") != "CA"
+
+
 def state_display_name(code):
     return STATE_NAMES.get((code or "").upper(), code or "")
 
@@ -108,8 +135,11 @@ def normalize_coupons(coupons):
         if not has_price and not has_location:
             continue
 
-        if (coupon.get("state") or "").upper() == "UNKNOWN":
-            coupon = {**coupon, "state": "Other"}
+        # An offer whose location we could not read keeps no state at all. It used
+        # to be filed under a fake state "Other", which then showed up as a state
+        # chip, a section heading and "lowest price ... in Other" in the analysis.
+        if (coupon.get("state") or "").strip().upper() in UNKNOWN_STATES:
+            coupon = {**coupon, "state": ""}
 
         for field in ("area_name", "location_name"):
             value = coupon.get(field) or ""
@@ -179,6 +209,8 @@ def get_expiration(coupon):
 def format_city_state(coupon):
     city = re.sub(r",+$", "", coupon.get("city", "") or "").strip()
     state = (coupon.get("state") or "").strip()
+    if is_unknown_state(state) and state.upper() not in {"AREA", "US"}:
+        state = ""
     if city and state:
         return f"{city}, {state}"
     if city:
@@ -278,7 +310,7 @@ def render_coupon_image(coupon):
     price = coupon.get("price") or ""
     return f"""
                                             <div class="w-full h-40 overflow-hidden">
-                                                <img src="{escape_html(image_url)}" alt="Great Clips Coupon {escape_html(price)}" class="w-full h-full object-cover">
+                                                <img src="{escape_html(image_url)}" alt="Great Clips Coupon {escape_html(deal_label(coupon))}" class="w-full h-full object-cover">
                                             </div>
     """
 
@@ -291,7 +323,7 @@ def render_universal_card(coupon):
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
-                                                        <span class="text-3xl font-extrabold gradient-text">{escape_html(price)}</span>
+                                                        <span class="text-3xl font-extrabold gradient-text">{escape_html(deal_label(coupon))}</span>
                                                     </div>
                                                     <span class="text-white/60 text-sm bg-white/10 px-2 py-1 rounded">
                                                         Exp: {escape_html(get_expiration(coupon))}
@@ -327,7 +359,7 @@ def render_area_card(coupon):
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
-                                                        <span class="text-3xl font-extrabold text-orange-600">{escape_html(price)}</span>
+                                                        <span class="text-3xl font-extrabold text-orange-600">{escape_html(deal_label(coupon))}</span>
                                                     </div>
                                                     <span class="text-white/60 text-sm bg-white/10 px-2 py-1 rounded">
                                                         Exp: {escape_html(get_expiration(coupon))}
@@ -369,7 +401,7 @@ def render_regular_row(coupon):
     return f"""
                                             <tr class="border-b border-slate-100 hover:bg-purple-50/40">
                                                 <td class="py-2.5 pl-4 pr-3 whitespace-nowrap">
-                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold {get_price_badge(price)}">{escape_html(coupon.get("price") or "N/A")}</span>
+                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold {get_price_badge(price)}">{escape_html(deal_label(coupon) or "N/A")}</span>
                                                 </td>
                                                 <td class="py-2.5 pr-3 text-slate-900">{escape_html(coupon.get("address") or coupon.get("location_name") or "Great Clips")}</td>
                                                 <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">{escape_html(format_city_state(coupon))}</td>
@@ -526,10 +558,14 @@ def render_results_grid(regular_coupons):
     sorted_regular = sorted(regular_coupons, key=get_price)[:STATIC_GRID_LIMIT]
     by_state = {}
     for coupon in sorted_regular:
-        state = coupon.get("state") or "Other"
+        state = coupon.get("state") or ""
+        if is_unknown_state(state):
+            state = UNKNOWN_LOCATION_LABEL
         by_state.setdefault(state, []).append(coupon)
 
-    sorted_states = sorted(by_state.keys(), key=lambda state: (state == "Other", state))
+    sorted_states = sorted(
+        by_state.keys(), key=lambda state: (state == UNKNOWN_LOCATION_LABEL, state)
+    )
     return "".join(render_state_section(state, by_state[state]) for state in sorted_states)
 
 
@@ -557,14 +593,18 @@ def compute_deal_stats(coupons, scraped_dt):
     coupon good in all 50 was live and shown directly underneath.
     """
     regular = [c for c in coupons if not is_universal(c) and not is_area_based(c)]
+    # Only fixed US haircut prices count toward "lowest price", median and range.
+    # A "$3.00 off" offer is a discount, not a $3.00 haircut, and a Canadian
+    # offer is not a US price.
     priced = sorted(
-        [(get_price(c), c) for c in regular if get_price(c) < 999],
+        [(get_price(c), c) for c in regular if get_price(c) < 999 and is_haircut_price(c)],
         key=lambda pair: pair[0],
     )
 
     national_offers = [c for c in coupons if is_universal(c)]
     national = min(national_offers, key=get_price) if national_offers else None
-    national_price = get_price(national) if national else None
+    national_is_off = is_dollar_off(national) if national else False
+    national_price = get_price(national) if national and not national_is_off else None
     if national_price is not None and national_price >= 999:
         national_price = None
 
@@ -585,6 +625,8 @@ def compute_deal_stats(coupons, scraped_dt):
         "verified_today": 0,
         "national": national,
         "national_price": national_price,
+        "national_is_off": national_is_off,
+        "national_label": deal_label(national) if national else "",
         "national_count": len(national_offers),
         # Every live offer, nationwide included - what "active coupons" means.
         "active_count": len(regular)
@@ -644,12 +686,30 @@ def format_price(value):
     return f"${value:.2f}"
 
 
+def place_phrase(coupon):
+    """' in Chandler, AZ' / ' at South Edmonton Commons' / '' - never a fake state."""
+    if not coupon:
+        return ""
+    place = format_city_state(coupon)
+    if place:
+        return f" in {place}"
+    name = (coupon.get("location_name") or "").strip()
+    if name:
+        return f" at {name}"
+    return ""
+
+
+def national_offer_phrase(stats):
+    """'$5 off' or '$5.00' for the nationwide offer, as displayed."""
+    return stats.get("national_label") or format_price(stats.get("national_price"))
+
+
 def coverage_noun(stats):
     return "states and provinces" if stats["has_canada"] else "states"
 
 
 def render_stats_strip(stats, formatted_date):
-    if not stats["priced_count"] and not stats["national_price"]:
+    if not stats["priced_count"] and not stats["national"]:
         return ""
 
     # Where the cheapest price comes from. The nationwide offer has no city, so it
@@ -658,8 +718,7 @@ def render_stats_strip(stats, formatted_date):
         cheapest_where = ", valid at participating salons nationwide"
     else:
         cheapest = stats["cheapest"]
-        cheapest_place = format_city_state(cheapest) if cheapest else ""
-        cheapest_where = f" in {cheapest_place}" if cheapest_place else ""
+        cheapest_where = place_phrase(cheapest)
 
     # A nationwide coupon reaches every state, so the coverage tile counts states
     # with a *local* deal only when there is no nationwide offer to speak of.
@@ -719,21 +778,27 @@ def render_stats_strip(stats, formatted_date):
 
 
 def render_deal_report(stats, scraped_dt):
-    if not stats["priced_count"] and not stats["national_price"]:
+    if not stats["priced_count"] and not stats["national"]:
         return ""
 
     report_date = scraped_dt.strftime("%B %d, %Y").replace(" 0", " ")
     cheapest = stats["cheapest"]
     cheapest_place = format_city_state(cheapest) if cheapest else ""
     cheapest_location = (cheapest.get("location_name") or "").strip() if cheapest else ""
+    cheapest_where = place_phrase(cheapest)
 
     # The regional count covers only the local half of the board; say so, rather
     # than let a reader take it for the site's whole coverage.
-    national_clause = (
-        f", plus a {format_price(stats['national_price'])} nationwide offer good in all 50"
-        if stats["national_price"] is not None
-        else ""
-    )
+    national_clause = ""
+    if stats["national"]:
+        if stats["national_is_off"]:
+            national_clause = (
+                f", plus a {national_offer_phrase(stats)} nationwide offer good in all 50"
+            )
+        elif stats["national_price"] is not None:
+            national_clause = (
+                f", plus a {format_price(stats['national_price'])} nationwide offer good in all 50"
+            )
 
     if stats["best_is_national"]:
         # The nationwide offer undercuts every local one, so it is the answer to
@@ -746,28 +811,34 @@ def render_deal_report(stats, scraped_dt):
         if stats["cheapest_price"] is not None:
             cheapest_sentence += (
                 f" The cheapest market-specific coupon is "
-                f"{format_price(stats['cheapest_price'])}"
+                f"{format_price(stats['cheapest_price'])}{cheapest_where}."
             )
-            if cheapest_location and cheapest_place:
-                cheapest_sentence += f" at {cheapest_location} in {cheapest_place}"
-            elif cheapest_place:
-                cheapest_sentence += f" in {cheapest_place}"
-            cheapest_sentence += "."
+    elif stats["cheapest_price"] is None:
+        cheapest_sentence = ""
     elif stats["cheapest_count"] > 1:
         cheapest_sentence = (
             f"The lowest price on the board is {format_price(stats['cheapest_price'])}, currently offered at "
             f"{stats['cheapest_count']} locations"
         )
-        if cheapest_place:
-            cheapest_sentence += f", including {cheapest_location} in {cheapest_place}" if cheapest_location else f", including {cheapest_place}"
+        if cheapest_where:
+            cheapest_sentence += (
+                f", including {cheapest_location}{cheapest_where}"
+                if cheapest_location and cheapest_place
+                else f", including {cheapest_where.split(' ', 2)[2]}"
+            )
         cheapest_sentence += "."
     else:
-        cheapest_sentence = f"The lowest price on the board is {format_price(stats['cheapest_price'])}"
-        if cheapest_location and cheapest_place:
-            cheapest_sentence += f" at {cheapest_location} in {cheapest_place}"
-        elif cheapest_place:
-            cheapest_sentence += f" in {cheapest_place}"
-        cheapest_sentence += "."
+        cheapest_sentence = (
+            f"The lowest price on the board is {format_price(stats['cheapest_price'])}{cheapest_where}."
+        )
+
+    if stats["national"] and stats["national_is_off"]:
+        off_sentence = (
+            f"A {national_offer_phrase(stats)} coupon is also running nationwide, valid at "
+            f"participating salons anywhere in the US; that is a discount off the regular "
+            f"price, not a {national_offer_phrase(stats).replace(' off', '')} haircut."
+        )
+        cheapest_sentence = f"{cheapest_sentence} {off_sentence}".strip()
 
     top_states = stats["top_states"]
     if top_states:
@@ -919,6 +990,7 @@ def expand_area_coupons(coupons):
                         "expiration": coupon.get("expiration"),
                         "last_verified": coupon.get("last_verified"),
                         "market_name": market_label,
+                        "discount_type": coupon.get("discount_type"),
                         "from_market": True,
                         "city_page": city_page,
                     }
@@ -954,13 +1026,14 @@ def render_national_banner(coupons):
     if not national:
         return ""
     offer = national[0]
-    price = escape_html(offer.get("price") or "")
+    price = escape_html(deal_label(offer))
+    suffix = " a haircut" if is_dollar_off(offer) else ""
     return f"""
                         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌎</span>
                                 <div>
-                                    <p class="font-semibold text-slate-900">Valid at every location: {price} nationwide coupon</p>
+                                    <p class="font-semibold text-slate-900">Valid at every location: {price}{suffix} nationwide coupon</p>
                                     <p class="text-sm text-slate-600">Works at participating Great Clips salons anywhere in the US, whatever you filter by.</p>
                                 </div>
                             </div>
@@ -976,7 +1049,10 @@ def build_static_app_html(coupons, scraped_at):
     area_coupons = [coupon for coupon in coupons if is_area_based(coupon)]
     regular_coupons = [coupon for coupon in coupons if not is_universal(coupon) and not is_area_based(coupon)]
     regular_coupons = sorted(regular_coupons, key=get_price)
-    states = sorted({coupon.get("state") for coupon in regular_coupons if coupon.get("state")})
+    states = sorted({
+        coupon.get("state") for coupon in regular_coupons
+        if coupon.get("state") and not is_unknown_state(coupon.get("state"))
+    })
     formatted_date = format_date(scraped_at)
 
     scraped_dt = parse_scraped_datetime(scraped_at)

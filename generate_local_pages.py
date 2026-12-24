@@ -154,6 +154,18 @@ COUPON_WIDGET_JS = """(function () {
     return false;
   }
 
+  // "$5 off" for a dollar-off offer, otherwise the price.
+  window.dealLabel = function (c) {
+    if (!c) return '';
+    if (c.deal_label) return c.deal_label;
+    var price = c.price || '';
+    if (c.discount_type === 'off') {
+      var n = parseFloat(String(price).replace('$', ''));
+      return isNaN(n) ? price : '$' + (n % 1 === 0 ? String(n) : n.toFixed(2)) + ' off';
+    }
+    return price;
+  };
+
   function scopeLabel(c) {
     if (c.scope === 'national') return 'Valid at participating US salons';
     if (c.scope === 'state') {
@@ -178,7 +190,7 @@ COUPON_WIDGET_JS = """(function () {
     el.innerHTML =
       '<div class="flex items-start justify-between gap-4">' +
         '<div>' +
-          '<div class="text-2xl font-extrabold text-purple-600">' + (c.price || '') + '</div>' +
+          '<div class="text-2xl font-extrabold text-purple-600">' + dealLabel(c) + '</div>' +
           '<p class="text-sm text-slate-600 mt-1">' + scopeLabel(c) + '</p>' + expiry +
         '</div>' +
         '<span class="shrink-0 bg-purple-600 text-white text-sm font-semibold ' +
@@ -196,7 +208,7 @@ COUPON_WIDGET_JS = """(function () {
     for (var i = 0; i < buttons.length; i++) {
       (function (btn) {
         if (!best) return;
-        btn.textContent = 'Get Coupon' + (best.price ? ' \\u2013 ' + best.price : '');
+        btn.textContent = 'Get Coupon' + (dealLabel(best) ? ' \\u2013 ' + dealLabel(best) : '');
         btn.hidden = false;
         btn.classList.remove('hidden');
         btn.addEventListener('click', function () {
@@ -319,8 +331,8 @@ function gcOpenModal(coupon, salon) {
   var label = document.getElementById('gcModalSalon');
   if (label) {
     label.textContent = salon && salon.street
-      ? coupon.price + ' at Great Clips, ' + salon.street + ', ' + page.cityLabel
-      : (coupon.price || '') + ' – ' + (page.cityLabel || '');
+      ? window.dealLabel(coupon) + ' at Great Clips, ' + salon.street + ', ' + page.cityLabel
+      : window.dealLabel(coupon) + ' – ' + (page.cityLabel || '');
   }
 
   var modal = document.getElementById('gcEmailModal');
@@ -754,7 +766,7 @@ def faq_entries(
             0,
             (
                 f"Is there a nationwide Great Clips coupon that works in {name}?",
-                f"Yes. A {national['price']} Great Clips haircut coupon is currently "
+                f"Yes. A {national_offer.coupon_phrase(national)} coupon from Great Clips is currently "
                 f"running nationwide and is valid at participating Great Clips salons "
                 f"anywhere in the United States, including all {count} {plural} in "
                 f"{name}, {state}. It is not tied to a city or market, so it applies "
@@ -771,7 +783,8 @@ def national_section_html(offer: dict | None, city: dict) -> str:
     if not offer:
         return ""
     count = city["salon_count"]
-    price = offer.get("price") or ""
+    price = national_offer.deal_label(offer)
+    phrase = national_offer.coupon_phrase(offer)
     plural = "salon" if count == 1 else "salons"
     return f"""        <section class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 mb-10">
             <div class="flex items-start gap-4">
@@ -781,7 +794,7 @@ def national_section_html(offer: dict | None, city: dict) -> str:
                         Nationwide Great Clips coupon &ndash; valid in {esc(city['city'])}
                     </h2>
                     <p class="text-slate-700 mb-4">
-                        A <strong>{esc(price)} Great Clips haircut coupon</strong> is currently running
+                        A <strong>{esc(phrase)} coupon</strong> from Great Clips is currently running
                         nationwide, valid at participating Great Clips salons anywhere in the United
                         States &ndash; including all {count} {plural} in
                         {esc(city['city'])}, {esc(city['state'])} listed below. Unlike the
@@ -874,7 +887,7 @@ def live_coupons_html(hits: list[dict], city: dict, label: str, scraped_at: str)
     state = city["state"]
     cards = []
     for coupon in hits[:8]:
-        price = esc(coupon.get("price") or "")
+        price = esc(national_offer.deal_label(coupon))
         scope_text = esc(coupon_scope_label(coupon, state))
         expires = coupon.get("expiration")
         expires_html = (
@@ -916,17 +929,17 @@ def national_offer_schema(offer: dict | None, city: dict, canonical: str) -> dic
         price = f"{float(raw):.2f}"
     except ValueError:
         return None
+    phrase = national_offer.coupon_phrase(offer)
 
     node = {
         "@context": "https://schema.org",
         "@type": "Offer",
-        "name": f"Great Clips ${price} haircut coupon (nationwide)",
+        "name": f"Great Clips {phrase} coupon (nationwide)",
         "description": (
-            f"Nationwide Great Clips coupon for a ${price} haircut, valid at "
+            f"Nationwide Great Clips coupon for {phrase}, valid at "
             f"participating Great Clips salons across the United States, including "
             f"{city['salon_count']} in {city['city']}, {city['state']}."
         ),
-        "price": price,
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "url": canonical,
@@ -937,6 +950,9 @@ def national_offer_schema(offer: dict | None, city: dict, canonical: str) -> dic
             "provider": {"@type": "Organization", "name": "Great Clips"},
         },
     }
+    # A dollar-off amount is a discount, not the price of a haircut.
+    if not national_offer.is_dollar_off(offer):
+        node["price"] = price
     if offer.get("expiration"):
         node["validThrough"] = offer["expiration"]
     return node
@@ -1331,7 +1347,7 @@ def build_llms_txt(cities: dict, metros: dict, national: dict | None) -> str:
     )[:8]
 
     national_line = (
-        f"- A **{national['price']}** coupon is currently running nationwide, valid "
+        f"- A **{national_offer.coupon_phrase(national)}** coupon is currently running nationwide, valid "
         f"at participating Great Clips salons anywhere in the US.\n"
         if national and national.get("price")
         else "- No nationwide coupon is running at the moment.\n"

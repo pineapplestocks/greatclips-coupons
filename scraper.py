@@ -12,6 +12,7 @@ import os
 import sys
 from datetime import datetime, timedelta
 from coupon_validity import is_expired as has_expired_date
+import offer_details
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 try:
@@ -135,6 +136,44 @@ def normalize_coupon_record(coupon, verified_at=None):
     return coupon
 
 
+def apply_offer_page_facts(coupon, page_html):
+    """Fill price type, location and expiry from the official offer page.
+
+    Only overwrites a field when the page actually states it, so a page we
+    cannot read never erases data we already hold. Manual coupons keep their
+    hand-edited location but still get the printed expiry and discount type.
+    """
+    facts = offer_details.facts_from_html(page_html)
+    if not facts.get("readable"):
+        return coupon
+    manual = bool(coupon.get("manual_add"))
+    if facts.get("discount_type"):
+        coupon["discount_type"] = facts["discount_type"]
+    if facts.get("expiration") and (not manual or not coupon.get("expiration")):
+        coupon["expiration"] = facts["expiration"]
+    if manual:
+        return coupon
+    scope = facts.get("scope")
+    if scope == "salon" and facts.get("state"):
+        for field in ("location_name", "address", "city", "state"):
+            if facts.get(field):
+                coupon[field] = facts[field]
+        coupon.pop("area_name", None)
+        if facts.get("country"):
+            coupon["country"] = facts["country"]
+    elif scope == "national":
+        if (coupon.get("state") or "").upper() in {"", "UNKNOWN", "OTHER"}:
+            coupon["state"] = "AREA"
+            coupon["area_name"] = coupon.get("area_name") or "participating US"
+            coupon["location_name"] = coupon.get("location_name") or "participating US Area"
+    elif scope == "area" and (coupon.get("state") or "").upper() in {"", "UNKNOWN", "OTHER"}:
+        coupon["state"] = "AREA"
+        if facts.get("area_name"):
+            coupon["area_name"] = facts["area_name"]
+            coupon["location_name"] = facts["area_name"] + " Area"
+    return coupon
+
+
 def fetch_html(url, timeout=20):
     """Fetch a coupon page with plain HTTP first; fall back to browser only if needed."""
     if not requests:
@@ -200,10 +239,10 @@ def assess_offer_page(soup, text):
 
 def offer_facts(text):
     facts = {}
-    expiry = re.search(r"expir(?:es?|ation)(?:\s+date)?\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})", text, re.I)
+    expiry = offer_details.parse_expiry(text)
     price = re.search(r"\$(\d+(?:\.\d{1,2})?)", text)
     if expiry:
-        facts["expiration"] = expiry.group(1)
+        facts["expiration"] = expiry
     if price:
         facts["price"] = "$" + price.group(1)
     return facts
@@ -334,7 +373,7 @@ def merge_coupons(existing_coupons, new_coupons):
             
             # Refresh parsed terms as well as price when the source reissues a URL.
             if not existing.get('manual_add'):
-                for field in ('price', 'location_name', 'address', 'city', 'state', 'area_name', 'valid_text', 'image_url'):
+                for field in ('price', 'location_name', 'address', 'city', 'state', 'area_name', 'valid_text', 'image_url', 'discount_type', 'country'):
                     if field in coupon and (field != 'state' or coupon[field] != 'UNKNOWN'):
                         existing[field] = coupon[field]
             # Only update expiration if new one is valid and existing isn't manual
@@ -481,6 +520,7 @@ def purge_ended_offers(coupons, verification_report=None):
     ended_urls = set()
     verified_urls = set()
     reclassify_updates = {}  # url -> updated fields
+    page_html_by_url = {}  # url -> official offer page HTML
     unavailable_count = 0
 
     for i, coupon in enumerate(to_purge_check, 1):
@@ -507,6 +547,7 @@ def purge_ended_offers(coupons, verification_report=None):
 
             verified_urls.add(url)
             reclassify_updates[url] = facts
+            page_html_by_url[url] = page_html
             # Re-classify US coupons that were tagged by the old fallback
             if needs_reclassify:
                 llm = classify_coupon_with_llm(page_text)
@@ -566,6 +607,8 @@ def purge_ended_offers(coupons, verification_report=None):
             if c.get('manual_add'):
                 updates = {k: v for k, v in updates.items() if k == 'expiration'}
             c.update(updates)
+        if url in page_html_by_url:
+            apply_offer_page_facts(c, page_html_by_url[url])
         if is_expired(c):
             continue
         if url in verified_urls:
@@ -837,6 +880,10 @@ def fetch_offer_details(offer_urls, rejected_urls=None):
             price_match = re.search(r'\$(\d+\.?\d{0,2})', page_text)
             if price_match:
                 coupon["price"] = "$" + price_match.group(1)
+
+            # The official page names the salon/city/state, prints the expiry as
+            # "Expires Dec 25, 2026" and says whether the offer is "$X off".
+            apply_offer_page_facts(coupon, page_html)
 
         except Exception as e:
             print(f"  ❌ [{i}/{len(offer_urls)}] {code} - Error: {str(e)[:40]}")

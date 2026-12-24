@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(REPO_ROOT))
 
 import markets  # noqa: E402
+import offer_details  # noqa: E402
 
 # Reuse the homepage's own cleaning so the city pages and the homepage never
 # disagree: the blocklist drops dead offers, and normalize_coupons repairs the
@@ -57,6 +58,10 @@ KEEP_FIELDS = (
     "expiration",
     "last_verified",
     "participating_location_note",
+    # "off" when the official page says "$X off"; such an amount is a
+    # discount, not a haircut price.
+    "discount_type",
+    "country",
 )
 
 
@@ -92,6 +97,7 @@ def build_feed(cities: dict, metros: dict) -> dict:
         record = {k: coupon.get(k) for k in KEEP_FIELDS if coupon.get(k) is not None}
         record["scope"] = scope
         record["price_value"] = price_value(coupon)
+        record["deal_label"] = offer_details.deal_label(coupon)
 
         if scope == "state":
             record["coupon_state"] = resolved.get("state")

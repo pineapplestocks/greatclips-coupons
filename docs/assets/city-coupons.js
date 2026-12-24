@@ -17,6 +17,18 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
     return false;
   }
 
+  // "$5 off" for a dollar-off offer, otherwise the price.
+  window.dealLabel = function (c) {
+    if (!c) return '';
+    if (c.deal_label) return c.deal_label;
+    var price = c.price || '';
+    if (c.discount_type === 'off') {
+      var n = parseFloat(String(price).replace('$', ''));
+      return isNaN(n) ? price : '$' + (n % 1 === 0 ? String(n) : n.toFixed(2)) + ' off';
+    }
+    return price;
+  };
+
   function scopeLabel(c) {
     if (c.scope === 'national') return 'Valid at participating US salons';
     if (c.scope === 'state') {
@@ -41,7 +53,7 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
     el.innerHTML =
       '<div class="flex items-start justify-between gap-4">' +
         '<div>' +
-          '<div class="text-2xl font-extrabold text-purple-600">' + (c.price || '') + '</div>' +
+          '<div class="text-2xl font-extrabold text-purple-600">' + dealLabel(c) + '</div>' +
           '<p class="text-sm text-slate-600 mt-1">' + scopeLabel(c) + '</p>' + expiry +
         '</div>' +
         '<span class="shrink-0 bg-purple-600 text-white text-sm font-semibold ' +
@@ -59,7 +71,7 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
     for (var i = 0; i < buttons.length; i++) {
       (function (btn) {
         if (!best) return;
-        btn.textContent = 'Get Coupon' + (best.price ? ' \u2013 ' + best.price : '');
+        btn.textContent = 'Get Coupon' + (dealLabel(best) ? ' \u2013 ' + dealLabel(best) : '');
         btn.hidden = false;
         btn.classList.remove('hidden');
         btn.addEventListener('click', function () {
@@ -182,8 +194,8 @@ function gcOpenModal(coupon, salon) {
   var label = document.getElementById('gcModalSalon');
   if (label) {
     label.textContent = salon && salon.street
-      ? coupon.price + ' at Great Clips, ' + salon.street + ', ' + page.cityLabel
-      : (coupon.price || '') + ' – ' + (page.cityLabel || '');
+      ? window.dealLabel(coupon) + ' at Great Clips, ' + salon.street + ', ' + page.cityLabel
+      : window.dealLabel(coupon) + ' – ' + (page.cityLabel || '');
   }
 
   var modal = document.getElementById('gcEmailModal');
