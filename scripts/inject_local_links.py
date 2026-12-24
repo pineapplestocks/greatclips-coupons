@@ -212,8 +212,17 @@ STALE_PRICE_PATTERNS: list[tuple[re.Pattern, str]] = [
     # They still need matching here: the templates only run in the state-pages
     # workflow, while this script runs on every scrape, so between page rebuilds
     # this is the only thing keeping the quoted price current.
-    (re.compile(r"deals from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) at\b"), "deals from {price} at"),
-    (re.compile(r"Updated daily, from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\."), "Updated daily, from {price}."),
+    # Keep "including <offer> nationwide" in state/city metas & schemas conditional on a live nationwide offer.
+    (re.compile(r"(Live haircut coupons and deals at participating salons)(?:, including (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) nationwide)?\. Updated daily(?:, from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off))?\."),
+     r"\g<1>{nat_clause}. Updated daily."),
+    (re.compile(r"Daily updated deals from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) at participating salons(?: / confirm locally)?\."),
+     "Daily updated deals at participating salons{nat_clause}."),
+    (re.compile(r"(Daily updated deals at participating salons)(?:, including (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) nationwide)?\."),
+     r"\g<1>{nat_clause}."),
+    (re.compile(r'(Daily updated deals)(?:, including (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) nationwide| from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off))? (at [A-Z][^."]+? Great Clips locations\.)'),
+     r"\g<1>{nat_clause} \g<2>"),
+    (re.compile(r"deals from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) at\b"), "deals{nat_clause} at"),
+    (re.compile(r"Updated daily, from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\."), "Updated daily{nat_clause}."),
     (re.compile(r"start at <strong>(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)</strong>"),
      "start at <strong>{price}</strong>"),
     # og:title: "Great Clips Coupons Alabama - $5.99 Haircuts September 2026"
@@ -261,7 +270,7 @@ SCHEMA_PRICE_RE = re.compile(
 
 
 def fix_stale_prices(
-    text: str, price: str, schema_price: str | None = None
+    text: str, price: str, schema_price: str | None = None, nat_label: str | None = None
 ) -> tuple[str, int]:
     """Point every quoted coupon price at the cheapest one actually in the feed.
 
@@ -275,7 +284,12 @@ def fix_stale_prices(
     for pattern, replacement in STALE_PRICE_PATTERNS:
         if schema_price and pattern is STALE_PRICE_PATTERNS[-1][0]:
             continue
-        repl = replacement.replace("{price}", price).replace("{schema}", schema)
+        nat_clause = f", including {nat_label} nationwide" if nat_label else ""
+        repl = (
+            replacement.replace("{price}", price)
+            .replace("{schema}", schema)
+            .replace("{nat_clause}", nat_clause)
+        )
         text, n = pattern.subn(repl, text)
         fixed += n
     if schema_price:
@@ -503,7 +517,8 @@ def inject_state_pages(
             counts_fixed += 1
 
         if price:
-            text, n = fix_stale_prices(text, price, schema_quote or None)
+            nat_label = national_offer.deal_label(offer) if offer else ""
+            text, n = fix_stale_prices(text, price, schema_quote or None, nat_label)
             if n:
                 priced += 1
 
@@ -708,7 +723,8 @@ def inject_city_pages(
             fixed_counts += 1
 
         if price:
-            text, n = fix_stale_prices(text, price, schema_quote or None)
+            nat_label = national_offer.deal_label(offer) if offer else ""
+            text, n = fix_stale_prices(text, price, schema_quote or None, nat_label)
             if n:
                 priced += 1
 

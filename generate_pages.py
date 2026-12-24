@@ -80,8 +80,10 @@ except (OSError, json.JSONDecodeError):
 # every run; sourcing the figure here keeps the templates from lying in the first
 # place. FLOOR_PLUS keeps the old "from this price up" shape where that reads better.
 _NATIONAL = national_offer.national_offer()
+NAT_LABEL = national_offer.deal_label(_NATIONAL) if _NATIONAL else ""
+NAT_CLAUSE = f", including {NAT_LABEL} nationwide" if NAT_LABEL else ""
 FLOOR = national_offer.price_text(_NATIONAL) or national_offer.floor_price() or "$5.99"
-FLOOR_PLUS = f"{FLOOR}+"
+FLOOR_PLUS = f"{NAT_LABEL} & Local" if NAT_LABEL else "Local"
 
 
 def slugify(value):
@@ -255,7 +257,7 @@ def generate_state_page(slug, data):
     <meta name="google-adsense-account" content="ca-pub-3200720519944493">
     
     <title>Great Clips Coupons {name} ({CURRENT_MONTH} {CURRENT_YEAR}) - Local Haircut Deals</title>
-    <meta name="description" content="Find Great Clips coupons for {name}. Live haircut coupons and deals at participating salons. Updated daily, from {FLOOR}.">
+    <meta name="description" content="Find Great Clips coupons for {name}. Live haircut coupons and deals at participating salons{NAT_CLAUSE}. Updated daily.">
     <meta name="keywords" content="Great Clips coupons {name}, Great Clips {code}, Great Clips coupon {cities[0]}, {name} haircut coupons, cheap haircuts {name}">
     <link rel="canonical" href="https://greatclipsdeal.com/{slug}">
     
@@ -272,7 +274,7 @@ def generate_state_page(slug, data):
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Great Clips Coupons in {name} - {CURRENT_MONTH} {CURRENT_YEAR}",
-        "description": "Find Great Clips haircut coupons for {name}. Daily updated deals from {FLOOR} at participating salons / confirm locally.",
+        "description": "Find Great Clips haircut coupons for {name}. Daily updated deals at participating salons{NAT_CLAUSE}.",
         "url": "https://greatclipsdeal.com/{slug}",
         "dateModified": "{CURRENT_DATE}",
         "about": {{
@@ -527,7 +529,7 @@ def generate_city_page(slug, data):
     <meta name="google-adsense-account" content="ca-pub-3200720519944493">
     
     <title>Great Clips Coupons {name}, {state_code} ({CURRENT_MONTH} {CURRENT_YEAR}) - Local Deals</title>
-    <meta name="description" content="Find Great Clips coupons for {name}, {state}. Live haircut coupons and deals at participating salons. Updated daily, from {FLOOR}.">
+    <meta name="description" content="Find Great Clips coupons for {name}, {state}. Live haircut coupons and deals at participating salons{NAT_CLAUSE}. Updated daily.">
     <meta name="keywords" content="Great Clips coupons {name}, Great Clips {name} {state_code}, {name} haircut coupons, cheap haircuts {name}">
     <link rel="canonical" href="https://greatclipsdeal.com/cities/{slug}">
     
@@ -544,7 +546,7 @@ def generate_city_page(slug, data):
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Great Clips Coupons in {name}, {state_code}",
-        "description": "Find Great Clips haircut coupons for {name}, {state}. Daily updated deals from {FLOOR} at participating salons / confirm locally.",
+        "description": "Find Great Clips haircut coupons for {name}, {state}. Daily updated deals at participating salons{NAT_CLAUSE}.",
         "url": "https://greatclipsdeal.com/cities/{slug}",
         "dateModified": "{CURRENT_DATE}",
         "about": {{

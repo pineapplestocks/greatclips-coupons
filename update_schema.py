@@ -21,7 +21,10 @@ SITE_URL = "https://greatclipsdeal.com"
 SITE_ROOT = f"{SITE_URL}/"
 # The live coupon floor, so the state-page schema below quotes a price that is
 # actually running instead of the hardcoded "$5.99-$8.99" it used to emit.
-FLOOR = (national_offer.price_text(national_offer.national_offer())
+_NATIONAL = national_offer.national_offer()
+NAT_LABEL = national_offer.deal_label(_NATIONAL) if _NATIONAL else ""
+NAT_CLAUSE = f", including {NAT_LABEL} nationwide" if NAT_LABEL else ""
+FLOOR = (national_offer.price_text(_NATIONAL)
          or national_offer.floor_price() or "$5.99")
 GREAT_CLIPS_URL = "https://www.greatclips.com/"
 
@@ -379,7 +382,7 @@ def get_state_page_schema(state_name, state_code):
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Great Clips Coupons in {state_name} - {CURRENT_MONTH} {CURRENT_YEAR}",
-        "description": "Find Great Clips haircut coupons for {state_name}. Daily updated deals from {FLOOR} at {state_name} Great Clips locations.",
+        "description": "Find Great Clips haircut coupons for {state_name}. Daily updated deals{NAT_CLAUSE} at {state_name} Great Clips locations.",
         "url": "https://greatclipsdeal.com/{state_code.lower()}",
         "inLanguage": "en-US",
         "dateModified": "{CURRENT_DATE}",
