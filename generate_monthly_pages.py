@@ -249,7 +249,7 @@ def generate_monthly_page(month, year, data=None, now=None):
         f"US salons in {data['cities']:,} cities" if data.get("cities")
         else "Participating salons"
     )
-    price_stat = data.get("lowest") or "$5.99"
+    price_stat = data.get("lowest") or "Varies"
     best_deal_text = (
         f"Right now the lowest tracked haircut coupon is {data['lowest']}. "
         "Check our homepage for the current lowest prices available in your area."

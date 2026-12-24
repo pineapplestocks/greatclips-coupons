@@ -235,8 +235,8 @@ def update_city_page(filepath):
                     <span class="font-bold text-slate-900">Senior Discount</span>
                     <span class="block text-sm text-slate-500">65+ savings</span>
                 </a>
-                <a href="/5-99-coupon" class="block p-4 border rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
-                    <span class="font-bold text-slate-900">$5.99 Coupon</span>
+                <a href="/coupon-codes" class="block p-4 border rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                    <span class="font-bold text-slate-900">Coupon Codes</span>
                     <span class="block text-sm text-slate-500">Best deal</span>
                 </a>
             </div>

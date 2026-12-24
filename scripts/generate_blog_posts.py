@@ -1537,7 +1537,17 @@ def update_blog_index(dry_run: bool) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--study-only", action="store_true", help="Refresh only live-data study, prices guide, and blog index")
     args = ap.parse_args()
+
+    if args.study_only:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import generate_price_data_study, generate_prices_blog_post
+        if not args.dry_run:
+            generate_price_data_study.generate()
+            generate_prices_blog_post.generate()
+        update_blog_index(args.dry_run)
+        return 0
 
     cities, metros = markets.build_all()
     from datetime import datetime, timezone
@@ -1579,6 +1589,10 @@ def main() -> int:
         path.write_text(markup, encoding="utf-8")
         print(f"  wrote {path.relative_to(REPO_ROOT)}  ({size:.1f} KB)")
 
+    if not args.dry_run:
+        import generate_price_data_study, generate_prices_blog_post
+        generate_price_data_study.generate()
+        generate_prices_blog_post.generate()
     update_blog_index(args.dry_run)
 
     print(f"\n{len(posts)} post(s) {'checked' if args.dry_run else 'generated'}.")
