@@ -198,12 +198,26 @@ def parse_scraped_datetime(date_str):
         return datetime.now()
 
 
+def get_board_updated_dt(data, coupons):
+    """Latest data-update datetime across scraped_at, generated_at, and last_verified."""
+    base_dt = parse_scraped_datetime(data.get("scraped_at", ""))
+    best_date = base_dt.strftime("%Y-%m-%d")
+    candidates = [str(data.get("generated_at") or "")[:10]]
+    candidates += [str(c.get("last_verified") or "")[:10] for c in coupons if c.get("last_verified")]
+    for cand in candidates:
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", cand) and cand > best_date:
+            best_date = cand
+    if best_date != base_dt.strftime("%Y-%m-%d"):
+        return datetime.strptime(best_date, "%Y-%m-%d")
+    return base_dt
+
+
 def get_expiration(coupon):
     expiration = coupon.get("expiration")
     if expiration and expiration != "N/A":
         return expiration
 
-    return "See official offer"
+    return "No expiry listed"
 
 
 def format_city_state(coupon):
@@ -734,7 +748,7 @@ def render_stats_strip(stats, formatted_date):
     # A nationwide coupon reaches every state, so the coverage tile counts states
     # with a *local* deal only when there is no nationwide offer to speak of.
     if stats["national"]:
-        coverage_value, coverage_label = "All 50", "states covered"
+        coverage_value, coverage_label = national_offer_phrase(stats), "valid nationwide"
     else:
         coverage_value = str(len(stats["state_codes"]))
         coverage_label = coverage_noun(stats)
@@ -1233,7 +1247,7 @@ def build_static_app_html(coupons, scraped_at):
                                 <span class="inline-block scissors-animation">✂️</span> Great Clips Coupons
                             </h1>
                             <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto">
-                                Find your Great Clips coupon below, <span class="relative inline-block font-bold text-white underline decoration-yellow-400 decoration-4 underline-offset-4 not-junk-glow">Not Junk<span class="absolute -top-1 -right-6 text-xs bg-yellow-400 text-yellow-900 px-1.5 py-0.5 rounded-full font-bold transform rotate-12">✓</span></span>
+                                Today's working Great Clips coupons, checked every six hours
                             </p>
                         </div>
                     </div>
@@ -1325,8 +1339,8 @@ def build_static_app_html(coupons, scraped_at):
                             <div>
                                 <h3 class="text-white font-bold mb-4">Popular Coupons</h3>
                                 <ul class="space-y-2 text-sm">
-                                    <li><a href="/5-99-coupon" class="hover:text-purple-400 transition-colors">$5.99 Coupons</a></li>
-                                    <li><a href="/6-99-coupon" class="hover:text-purple-400 transition-colors">$6.99 Coupons</a></li>
+                                    <li><a href="/coupon-codes" class="hover:text-purple-400 transition-colors">Coupon Codes</a></li>
+                                    <li><a href="/prices" class="hover:text-purple-400 transition-colors">Great Clips Prices</a></li>
                                     <li><a href="/printable-coupons" class="hover:text-purple-400 transition-colors">Printable Coupons</a></li>
                                     <li><a href="/senior-discount" class="hover:text-purple-400 transition-colors">Senior Discounts</a></li>
                                 </ul>
@@ -1439,8 +1453,9 @@ def generate_website():
     with open(TEMPLATE_FILE, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    scraped_at = data.get('scraped_at', 'Unknown')
-    scraped_dt = parse_scraped_datetime(scraped_at)
+    board_dt = get_board_updated_dt(data, coupons)
+    scraped_at = board_dt.isoformat()
+    scraped_dt = board_dt
     homepage_year = str(scraped_dt.year)
     homepage_period = scraped_dt.strftime("%B %Y")
     schema_date = scraped_dt.strftime("%Y-%m-%d")
@@ -1462,7 +1477,7 @@ def generate_website():
         html
     )
 
-    static_app_html = build_static_app_html(coupons, data.get('scraped_at', 'Unknown'))
+    static_app_html = build_static_app_html(coupons, scraped_at)
     html = html.replace('{{STATIC_APP_HTML}}', static_app_html)
     html = html.replace('{{HOMEPAGE_YEAR}}', homepage_year)
     html = html.replace('{{HOMEPAGE_PERIOD}}', homepage_period)

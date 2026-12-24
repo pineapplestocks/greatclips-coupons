@@ -948,6 +948,82 @@ def inject_static_state_coupons(check: bool = False) -> tuple[int, int]:
     return len(STATIC_STATE_SLUGS), updated
 
 
+
+PRICE_STATUS_START = "<!-- GC-PRICE-STATUS:START -->"
+PRICE_STATUS_END = "<!-- GC-PRICE-STATUS:END -->"
+
+
+def update_price_pages_status(check: bool = False) -> int:
+    """Add an accurate live-availability note on /5-99-coupon and /6-99-coupon."""
+    feed_path = DOCS / "data" / "coupons.json"
+    if not feed_path.is_file():
+        return 0
+    feed = json.loads(feed_path.read_text(encoding="utf-8"))
+    coupons = feed.get("coupons", [])
+    nat = [c for c in coupons if c.get("scope") == "national"]
+    nat_label = national_offer.deal_label(nat[0]) if nat else ""
+    updated_raw = str(feed.get("generated_at") or feed.get("scraped_at") or "")[:10]
+    try:
+        from datetime import datetime as _dt
+        _d = _dt.strptime(updated_raw, "%Y-%m-%d")
+        updated_label = f"{_d.strftime('%B')} {_d.day}, {_d.year}"
+    except ValueError:
+        updated_label = "today"
+    changed = 0
+    for slug, target in [("5-99-coupon.html", 5.99), ("6-99-coupon.html", 6.99)]:
+        path = DOCS / slug
+        if not path.is_file():
+            continue
+        orig = path.read_text(encoding="utf-8")
+        text = orig
+        matches = [
+            c for c in coupons
+            if not national_offer.is_dollar_off(c)
+            and abs(float(c.get("price_value") or 0) - target) < 0.005
+        ]
+        price_str = f"${target:.2f}"
+        if matches:
+            notice = (
+                f"{PRICE_STATUS_START}\n"
+                f'<div class="max-w-2xl mx-auto mt-6 mb-6 rounded-xl bg-emerald-50 border border-emerald-200 px-5 py-4 text-left text-slate-800 text-sm">'
+                f'<strong>Live status ({updated_label}):</strong> {len(matches)} active {price_str} coupon{"s" if len(matches) != 1 else ""} found on the board. '
+                f'<a href="/" class="text-emerald-800 underline font-semibold">View live offers &rarr;</a></div>\n'
+                f"{PRICE_STATUS_END}"
+            )
+        else:
+            nat_note = (
+                f" A <strong>{nat_label} nationwide coupon</strong> is currently live instead."
+                if nat_label else ""
+            )
+            notice = (
+                f"{PRICE_STATUS_START}\n"
+                f'<div class="max-w-2xl mx-auto mt-6 mb-6 rounded-xl bg-amber-50 border border-amber-300 px-5 py-4 text-left text-slate-900 text-sm">'
+                f'<strong>No live {price_str} coupon right now ({updated_label}):</strong> We checked the current board and found no active {price_str} Great Clips offer today.{nat_note} '
+                f'<a href="/" class="text-amber-900 underline font-semibold">Browse live coupons &rarr;</a></div>\n'
+                f"{PRICE_STATUS_END}"
+            )
+            # Replace misleading WORKING/VERIFIED badges when no live coupon exists
+            text = re.sub(r"WORKING - [A-Z]+ \d{4}", f"STATUS: NO LIVE {price_str} OFFER", text)
+            text = re.sub(r">VERIFIED</span>", f">CHECKED {updated_label.upper()}</span>", text)
+            text = re.sub(r"Verified [A-Z][a-z]+ \d{4}", f"Checked {updated_label}", text)
+            text = text.replace(">Verified Working<", ">Live Board Checked<")
+        if PRICE_STATUS_START in text:
+            text = re.sub(
+                re.escape(PRICE_STATUS_START) + r".*?" + re.escape(PRICE_STATUS_END),
+                notice,
+                text,
+                count=1,
+                flags=re.S,
+            )
+        elif "</h1>" in text:
+            text = text.replace("</h1>", "</h1>\n            " + notice, 1)
+        if text != orig:
+            changed += 1
+            if not check:
+                path.write_text(text, encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="report without writing")
@@ -997,6 +1073,9 @@ def main() -> int:
 
     total_s30, upd_s30 = inject_static_state_coupons(args.check)
     print(f"Static state pages (SSR coupons): updated {upd_s30} of {total_s30}")
+
+    p_upd = update_price_pages_status(args.check)
+    print(f"Price pages live-status note: updated {p_upd} of 2")
 
     if args.check:
         print("\n(--check: no files were written)")

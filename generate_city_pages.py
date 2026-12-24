@@ -186,13 +186,13 @@ def generate_city_page(city):
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
     <title>Great Clips Coupons {name} {state_abbr} - $5.99 Haircut Deals (2026)</title>
-    <meta name="description" content="Find Great Clips coupons in {name}, {state}. Save $5-$10 on haircuts at {locations} {name} area locations. Daily updated {name} coupon codes.">
+    <meta name="description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons at {locations} {name} area locations. Daily updated {name} coupon codes.">
     <meta name="keywords" content="Great Clips {name}, Great Clips coupons {name}, Great Clips {name} {state_abbr}, haircut coupons {name}, cheap haircuts {name}">
     <link rel="canonical" href="{SITE_URL}/cities/{slug}">
     
     <!-- Open Graph -->
     <meta property="og:title" content="Great Clips Coupons {name} - $5.99 Haircut Deals">
-    <meta property="og:description" content="Find Great Clips coupons in {name}, {state}. Save $5-$10 on haircuts.">
+    <meta property="og:description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons.">
     <meta property="og:url" content="{SITE_URL}/cities/{slug}">
     <meta property="og:type" content="website">
     
@@ -269,7 +269,7 @@ def generate_city_page(city):
                 Great Clips Coupons {name}
             </h1>
             <p class="text-xl text-white/80 max-w-2xl mx-auto">
-                {locations} locations in {name}, {state} • Save $5-$10 on haircuts
+                {locations} locations in {name}, {state} • Current haircut coupons
             </p>
         </div>
     </header>
@@ -418,8 +418,8 @@ def generate_city_page(city):
                 <div>
                     <h3 class="text-white font-bold mb-3">Popular Coupons</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="/5-99-coupon" class="hover:text-purple-400">$5.99 Coupons</a></li>
-                        <li><a href="/6-99-coupon" class="hover:text-purple-400">$6.99 Coupons</a></li>
+                        <li><a href="/coupon-codes" class="hover:text-purple-400">Coupon Codes</a></li>
+                        <li><a href="/prices" class="hover:text-purple-400">Great Clips Prices</a></li>
                         <li><a href="/senior-discount" class="hover:text-purple-400">Senior Discounts</a></li>
                     </ul>
                 </div>

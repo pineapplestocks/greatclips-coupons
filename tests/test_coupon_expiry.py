@@ -38,7 +38,7 @@ class CouponExpiryTests(unittest.TestCase):
             self.assertIn("\\u00e9", html)
             self.assertNotIn("ExpiredRegressionOffer", html)
             self.assertIn("isCurrentCoupon", html)
-        self.assertEqual(website.get_expiration({}), "See official offer")
+        self.assertEqual(website.get_expiration({}), "No expiry listed")
 
 if __name__ == "__main__":
     unittest.main()
