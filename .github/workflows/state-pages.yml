@@ -42,8 +42,8 @@ jobs:
       - name: Generate state and city pages
         run: |
           python generate_pages.py
-          mkdir -p docs
-          cp -a pages/. docs/
+          mkdir -p docs/cities
+          python -c "import shutil, generate_pages; [shutil.copy2(f'pages/{s}.html', f'docs/{s}.html') for s in generate_pages.STATES]; [shutil.copy2(f'pages/cities/{c}.html', f'docs/cities/{c}.html') for c in generate_pages.CITIES]" 
 
       # generate_pages.py rewrites docs/<state>.html and docs/cities/*.html from
       # templates that carry no salon data, so the real location counts and the

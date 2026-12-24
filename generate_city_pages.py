@@ -323,7 +323,7 @@ def generate_city_page(city):
                     <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-purple-600">2</div>
                     <div>
                         <h3 class="font-semibold text-slate-900 mb-1">Click to Reveal</h3>
-                        <p class="text-slate-600 text-sm">Click "Get Coupon" to open the official offer. This starts the 14-day validity.</p>
+                        <p class="text-slate-600 text-sm">Click "Get Coupon" to open the official offer and check terms and any listed expiration date.</p>
                     </div>
                 </div>
                 <div class="flex gap-4">
