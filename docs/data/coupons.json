@@ -1,22 +1,29 @@
 {
- "generated_at": "2026-12-24T05:14:10Z",
+ "generated_at": "2026-12-24T10:41:46Z",
  "scraped_at": "2026-12-23T22:13:53.139085",
- "total": 38,
+ "total": 19,
  "scopes": {
-  "unknown": 35,
+  "unknown": 1,
   "national": 1,
-  "area": 2
+  "salon": 17
  },
  "coupons": [
   {
    "url": "https://offers.greatclips.com/T2zXZSS",
    "coupon_code": "T2zXZSS",
    "price": "$3.00",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
+   "location_name": "South Edmonton Commons",
+   "city": "Edmonton",
+   "state": "AB",
+   "address": "9820 22 Ave NW",
+   "market": "AB",
+   "expiration": "12/25/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "off",
+   "country": "CA",
    "scope": "unknown",
-   "price_value": 3.0
+   "price_value": 3.0,
+   "deal_label": "$3 off"
   },
   {
    "url": "https://offers.greatclips.com/wc38aOZ",
@@ -26,425 +33,352 @@
    "state": "AREA",
    "area_name": "participating US",
    "market": "US",
-   "last_verified": "2026-12-23",
+   "last_verified": "2026-12-24",
    "participating_location_note": "Valid at participating US locations",
+   "discount_type": "off",
    "scope": "national",
-   "price_value": 5.0
-  },
-  {
-   "url": "https://offers.greatclips.com/EuaKrxx",
-   "coupon_code": "EuaKrxx",
-   "price": "$5.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 5.99
-  },
-  {
-   "url": "https://offers.greatclips.com/HfutroH",
-   "coupon_code": "HfutroH",
-   "price": "$6.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 6.99
-  },
-  {
-   "url": "https://offers.greatclips.com/8CuYmPi",
-   "coupon_code": "8CuYmPi",
-   "price": "$6.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 6.99
+   "price_value": 5.0,
+   "deal_label": "$5 off"
   },
   {
    "url": "https://offers.greatclips.com/lQRe8Yg",
    "coupon_code": "lQRe8Yg",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Park Place",
+   "city": "South Charleston",
+   "state": "WV",
+   "address": "46 MacCorkle Ave SW",
+   "market": "WV",
+   "expiration": "12/25/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "WV/south-charleston"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/sVxQOFV",
    "coupon_code": "sVxQOFV",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Arrowhead Marketplace",
+   "city": "Glendale",
+   "state": "AZ",
+   "address": "7942 W Bell Rd",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/glendale"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/9rnpzFR",
    "coupon_code": "9rnpzFR",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Gateway Pavillions",
+   "city": "Avondale",
+   "state": "AZ",
+   "address": "10030 W McDowell Rd",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/avondale"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/59CBSru",
    "coupon_code": "59CBSru",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Village Grove at Verrado",
+   "city": "Buckeye",
+   "state": "AZ",
+   "address": "19580 W Indian School Road",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/buckeye"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/7H6SDWl",
    "coupon_code": "7H6SDWl",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "The Park",
+   "city": "Chandler",
+   "state": "AZ",
+   "address": "1245 W Chandler Blvd",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/chandler"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/gtxjbGj",
    "coupon_code": "gtxjbGj",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Fry's Anderson Springs",
+   "city": "Chandler",
+   "state": "AZ",
+   "address": "1960 W Ray Rd",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/chandler"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/mJ8Q92q",
    "coupon_code": "mJ8Q92q",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
+   "location_name": "Chandler Village Center",
+   "city": "Chandler",
+   "state": "AZ",
+   "address": "3415 W Frye Rd",
+   "market": "AZ",
+   "expiration": "12/31/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "AZ/chandler"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/OmhgQpY",
    "coupon_code": "OmhgQpY",
    "price": "$7.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 7.99
-  },
-  {
-   "url": "https://offers.greatclips.com/P3bPhs7",
-   "coupon_code": "P3bPhs7",
-   "price": "$8.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 8.99
+   "location_name": "Sandstone Pointe",
+   "city": "El Paso",
+   "state": "TX",
+   "address": "11100 Sean Haggerty Dr",
+   "market": "TX",
+   "expiration": "12/27/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 7.99,
+   "deal_label": "$7.99",
+   "city_keys": [
+    "TX/el-paso"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/mQFpQ69",
    "coupon_code": "mQFpQ69",
    "price": "$9.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 9.99
+   "location_name": "Harrison Food City",
+   "city": "Harrison",
+   "state": "TN",
+   "address": "8618 Tennessee Hwy 58",
+   "market": "TN",
+   "expiration": "12/27/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 9.99,
+   "deal_label": "$9.99",
+   "city_keys": [
+    "TN/harrison"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/6CbHTJT",
    "coupon_code": "6CbHTJT",
    "price": "$9.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 9.99
-  },
-  {
-   "url": "https://offers.greatclips.com/tM4Zi4q",
-   "coupon_code": "tM4Zi4q",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/tIF9wfx",
-   "coupon_code": "tIF9wfx",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/hSpthvg",
-   "coupon_code": "hSpthvg",
-   "price": "$10.99",
-   "location_name": "participating Phoenix & Northern/Western AZ Area",
-   "state": "AREA",
-   "area_name": "participating Phoenix & Northern/Western AZ",
-   "market": "Phoenix & Northern/Western AZ",
-   "last_verified": "2026-12-23",
-   "participating_location_note": "Valid at participating locations in Phoenix & Northern/Western AZ",
-   "scope": "area",
-   "price_value": 10.99,
-   "metro_keys": [
-    "AZ/phoenix"
-   ],
-   "market_names": [
-    "Phoenix, AZ"
-   ],
+   "location_name": "Clanton Walmart",
+   "city": "Clanton",
+   "state": "AL",
+   "address": "1308 Woodfin Ln",
+   "market": "AL",
+   "expiration": "12/27/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 9.99,
+   "deal_label": "$9.99",
    "city_keys": [
-    "AZ/phoenix",
-    "AZ/mesa",
-    "AZ/gilbert",
-    "AZ/glendale",
-    "AZ/chandler",
-    "AZ/peoria",
-    "AZ/scottsdale",
-    "AZ/surprise",
-    "AZ/buckeye",
-    "AZ/goodyear",
-    "AZ/tempe",
-    "AZ/avondale",
-    "AZ/cave-creek",
-    "AZ/sun-city",
-    "AZ/anthem",
-    "AZ/apache-junction",
-    "AZ/fountain-hills",
-    "AZ/laveen",
-    "AZ/litchfield-park",
-    "AZ/sun-city-west"
-   ]
-  },
-  {
-   "url": "https://offers.greatclips.com/Xn0cKhr",
-   "coupon_code": "Xn0cKhr",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/5C7AC9c",
-   "coupon_code": "5C7AC9c",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/Kt59Ln2",
-   "coupon_code": "Kt59Ln2",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/3rpBl3W",
-   "coupon_code": "3rpBl3W",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/m0Q3ITQ",
-   "coupon_code": "m0Q3ITQ",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/nF8NfaJ",
-   "coupon_code": "nF8NfaJ",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/YNGpEgE",
-   "coupon_code": "YNGpEgE",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/EviATX1",
-   "coupon_code": "EviATX1",
-   "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/ZnAxjae",
-   "coupon_code": "ZnAxjae",
-   "price": "$10.99",
-   "location_name": "participating Austin Area",
-   "state": "AREA",
-   "area_name": "participating Austin",
-   "market": "Austin",
-   "last_verified": "2026-12-23",
-   "participating_location_note": "Valid at participating locations in Austin",
-   "scope": "area",
-   "price_value": 10.99,
-   "metro_keys": [
-    "TX/georgetown"
-   ],
-   "market_names": [
-    "Austin, TX"
-   ],
-   "city_keys": [
-    "TX/austin",
-    "TX/georgetown",
-    "TX/round-rock",
-    "TX/cedar-park",
-    "TX/hutto",
-    "TX/leander",
-    "TX/bee-cave",
-    "TX/lakeway",
-    "TX/liberty-hill",
-    "TX/manor",
-    "TX/marble-falls",
-    "TX/pflugerville",
-    "TX/taylor"
+    "AL/clanton"
    ]
   },
   {
    "url": "https://offers.greatclips.com/Uc4JXAU",
    "coupon_code": "Uc4JXAU",
    "price": "$10.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 10.99
-  },
-  {
-   "url": "https://offers.greatclips.com/aq10vKr",
-   "coupon_code": "aq10vKr",
-   "price": "$12.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 12.99
+   "location_name": "Presidential Square",
+   "city": "Boardman",
+   "state": "OH",
+   "address": "813 Boardman Poland Rd",
+   "market": "OH",
+   "expiration": "12/30/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 10.99,
+   "deal_label": "$10.99",
+   "city_keys": [
+    "OH/boardman"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/BPxNfhv",
    "coupon_code": "BPxNfhv",
    "price": "$12.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 12.99
+   "location_name": "Lowe's Livermore",
+   "city": "Livermore",
+   "state": "CA",
+   "address": "4227 1st St",
+   "market": "CA",
+   "expiration": "01/08/2027",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 12.99,
+   "deal_label": "$12.99",
+   "city_keys": [
+    "CA/livermore"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/ZC24btB",
    "coupon_code": "ZC24btB",
    "price": "$12.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 12.99
+   "location_name": "Shops at Waterford",
+   "city": "Dublin",
+   "state": "CA",
+   "address": "4550 Tassajara Rd",
+   "market": "CA",
+   "expiration": "01/08/2027",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 12.99,
+   "deal_label": "$12.99",
+   "city_keys": [
+    "CA/dublin"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/6vdPfgJ",
    "coupon_code": "6vdPfgJ",
    "price": "$13.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 13.99
-  },
-  {
-   "url": "https://offers.greatclips.com/cL69afO",
-   "coupon_code": "cL69afO",
-   "price": "$14.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 14.99
+   "location_name": "Shop Rite Plaza",
+   "city": "Derby",
+   "state": "CT",
+   "address": "49 Pershing Drive",
+   "market": "CT",
+   "expiration": "12/28/2026",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 13.99,
+   "deal_label": "$13.99",
+   "city_keys": [
+    "CT/derby"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/wtf21Tj",
    "coupon_code": "wtf21Tj",
    "price": "$16.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 16.99
-  },
-  {
-   "url": "https://offers.greatclips.com/r4rTqaV",
-   "coupon_code": "r4rTqaV",
-   "price": "$17.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 17.99
+   "location_name": "Shops at County Center",
+   "city": "Manassas",
+   "state": "VA",
+   "address": "12797 Galveston CT",
+   "market": "VA",
+   "expiration": "01/03/2027",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 16.99,
+   "deal_label": "$16.99",
+   "city_keys": [
+    "VA/manassas"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/PywFnTc",
    "coupon_code": "PywFnTc",
    "price": "$17.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 17.99
+   "location_name": "Whitney Ranch",
+   "city": "Rocklin",
+   "state": "CA",
+   "address": "920 University Ave",
+   "market": "CA",
+   "expiration": "01/23/2027",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 17.99,
+   "deal_label": "$17.99",
+   "city_keys": [
+    "CA/rocklin"
+   ]
   },
   {
    "url": "https://offers.greatclips.com/Og4y0Bf",
    "coupon_code": "Og4y0Bf",
    "price": "$17.99",
-   "state": "Other",
-   "market": "UNKNOWN",
-   "last_verified": "2026-12-23",
-   "scope": "unknown",
-   "price_value": 17.99
+   "location_name": "Eden Shores",
+   "city": "Hayward",
+   "state": "CA",
+   "address": "28525 Hesperian Blvd",
+   "market": "CA",
+   "expiration": "01/08/2027",
+   "last_verified": "2026-12-24",
+   "discount_type": "price",
+   "country": "US",
+   "scope": "salon",
+   "price_value": 17.99,
+   "deal_label": "$17.99",
+   "city_keys": [
+    "CA/hayward"
+   ]
   }
  ]
 }

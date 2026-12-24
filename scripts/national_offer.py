@@ -26,6 +26,9 @@ import sys
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 from coupon_validity import is_expired
+
+sys.path.insert(0, str(REPO_ROOT))
+import offer_details  # noqa: E402
 FEED_FILE = REPO_ROOT / "docs" / "data" / "coupons.json"
 
 
@@ -72,15 +75,39 @@ def national_offer(feed: dict | None = None) -> dict | None:
     return min(national, key=_price_value)
 
 
+def is_dollar_off(offer: dict | None) -> bool:
+    """True for a "$X off" discount, which is not a haircut price."""
+    return bool(offer) and offer_details.is_dollar_off(offer)
+
+
+def deal_label(offer: dict | None) -> str:
+    """'$5 off' for a dollar-off offer, otherwise its price ('$7.99')."""
+    return offer_details.deal_label(offer) if offer else ""
+
+
+def coupon_phrase(offer: dict | None) -> str:
+    """'$5 off' -> '$5 off a haircut'; '$7.99' -> '$7.99 haircut'."""
+    label = deal_label(offer)
+    if not label:
+        return ""
+    return f"{label} a haircut" if is_dollar_off(offer) else f"{label} haircut"
+
+
 def floor_price(feed: dict | None = None) -> str | None:
-    """Cheapest price anywhere in the feed, nationwide or local, as "$5.00".
+    """Cheapest haircut price anywhere in the feed, nationwide or local, as "$7.99".
+
+    Dollar-off offers are skipped: "$3.00 off" is a discount, not a $3.00
+    haircut, so it cannot be quoted as the lowest price.
 
     This is the only figure a page may honestly quote as "as little as X". The
     old templates hardcoded "$5.99-$8.99", a range that no coupon in the feed has
     matched for months.
     """
     data = load_feed() if feed is None else feed
-    coupons = [c for c in (data.get("coupons") or []) if not is_expired(c)]
+    coupons = [
+        c for c in (data.get("coupons") or [])
+        if not is_expired(c) and not is_dollar_off(c)
+    ]
     if not coupons:
         return None
     cheapest = min(coupons, key=_price_value)
@@ -89,14 +116,18 @@ def floor_price(feed: dict | None = None) -> str | None:
 
 
 def price_text(offer: dict | None) -> str:
-    """Display price of an offer, e.g. "$5.00"."""
-    if not offer:
-        return ""
-    return (offer.get("price") or "").strip()
+    """Display label of an offer: "$7.99", or "$5 off" for a dollar-off offer."""
+    return deal_label(offer)
 
 
 def schema_price(offer: dict | None) -> str | None:
-    """Offer price formatted for schema.org, e.g. "5.00"."""
+    """Offer price formatted for schema.org, e.g. "5.00".
+
+    None for a dollar-off offer: its amount is a discount, not the price of a
+    haircut, so it must not be published as schema.org price.
+    """
+    if is_dollar_off(offer):
+        return None
     raw = price_text(offer).replace("$", "").strip()
     if not raw:
         return None

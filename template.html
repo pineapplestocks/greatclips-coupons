@@ -567,6 +567,21 @@
             return state === 'AREA' || coupon.area_name || loc.includes(' area');
         }
 
+        // "$5 off" for a dollar-off offer, otherwise the price.
+        function dealLabel(c) {
+            const price = (c && c.price) || '';
+            if (c && c.discount_type === 'off') {
+                const n = parseFloat(String(price).replace('$', ''));
+                if (isNaN(n)) return price;
+                return '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2)) + ' off';
+            }
+            return price;
+        }
+
+        function isPlaceholderState(state) {
+            return ['', 'OTHER', 'UNKNOWN', 'N/A'].includes(String(state || '').trim().toUpperCase());
+        }
+
         // Get price as number
         function getPrice(coupon) {
             try {
@@ -612,10 +627,10 @@
             return `
                 <tr data-row="1">
                     <td class="py-2.5 pl-4 pr-3 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold ${getPriceBadge(price)}">${c.price || 'N/A'}</span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold ${getPriceBadge(price)}">${dealLabel(c) || 'N/A'}</span>
                     </td>
                     <td class="py-2.5 pr-3 text-slate-900">${c.address || c.location_name || 'Great Clips'}</td>
-                    <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">${formatCityState(c)}</td>
+                    <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">${isPlaceholderState(c.state) && !(c.city || '').trim() ? 'See official offer' : formatCityState(c)}</td>
                     <td class="py-2.5 pr-3 text-slate-400 text-sm whitespace-nowrap hidden sm:table-cell">${getExpiration(c)}</td>
                     <td class="py-2.5 pr-4 text-right whitespace-nowrap">
                         <button onclick="getCoupon('${c.url}', '${c.price || ''}', '${name}', '${city}', '${c.state || ''}')"
@@ -733,7 +748,7 @@
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌎</span>
                                 <div>
-                                    <p class="font-semibold text-slate-900">Valid at every location: ${national.price} nationwide coupon</p>
+                                    <p class="font-semibold text-slate-900">Valid at every location: ${dealLabel(national)}${national.discount_type === 'off' ? ' a haircut' : ''} nationwide coupon</p>
                                     <p class="text-sm text-slate-600">Works at participating Great Clips salons anywhere in the US, whatever you filter by.</p>
                                 </div>
                             </div>
@@ -754,15 +769,15 @@
                     // Group coupons by state
                     const byState = {};
                     filtered.forEach(c => {
-                        const state = c.state || 'Other';
+                        const state = isPlaceholderState(c.state) ? 'Location not listed' : c.state;
                         if (!byState[state]) byState[state] = [];
                         byState[state].push(c);
                     });
                     
                     // Sort states alphabetically
                     const sortedStates = Object.keys(byState).sort((a, b) => {
-                        if (a === 'Other') return 1;
-                        if (b === 'Other') return -1;
+                        if (a === 'Location not listed') return 1;
+                        if (b === 'Location not listed') return -1;
                         return a.localeCompare(b);
                     });
                     
@@ -846,7 +861,7 @@
             regularCoupons.sort((a, b) => getPrice(a) - getPrice(b));
 
             // Get unique states
-            const states = [...new Set(regularCoupons.map(c => c.state).filter(Boolean))].sort();
+            const states = [...new Set(regularCoupons.map(c => c.state).filter(s => s && !isPlaceholderState(s)))].sort();
             
             // Initial filtered list
             const filtered = regularCoupons;
@@ -940,13 +955,13 @@
                                         <div class="bg-white/15 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/25 transition-all duration-300 border border-white/20">
                                             ${hasImage ? `
                                             <div class="w-full h-40 overflow-hidden">
-                                                <img src="${c.image_url}" alt="Great Clips Coupon ${c.price || ''}" class="w-full h-full object-cover">
+                                                <img src="${c.image_url}" alt="Great Clips Coupon ${dealLabel(c)}" class="w-full h-full object-cover">
                                             </div>
                                             ` : ''}
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
-                                                        <span class="text-3xl font-extrabold gradient-text">${c.price || 'N/A'}</span>
+                                                        <span class="text-3xl font-extrabold gradient-text">${dealLabel(c) || 'N/A'}</span>
                                                     </div>
                                                     <span class="text-white/60 text-sm bg-white/10 px-2 py-1 rounded">
                                                         Exp: ${getExpiration(c)}
@@ -1009,13 +1024,13 @@
                                         <div class="bg-white/15 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/25 transition-all duration-300 border border-white/20">
                                             ${hasImage ? `
                                             <div class="w-full h-40 overflow-hidden">
-                                                <img src="${c.image_url}" alt="Great Clips Coupon ${c.price || ''}" class="w-full h-full object-cover">
+                                                <img src="${c.image_url}" alt="Great Clips Coupon ${dealLabel(c)}" class="w-full h-full object-cover">
                                             </div>
                                             ` : ''}
                                             <div class="p-5">
                                                 <div class="flex items-start justify-between mb-4">
                                                     <div class="bg-white rounded-lg px-4 py-2 shadow-lg">
-                                                        <span class="text-3xl font-extrabold text-orange-600">${c.price || 'N/A'}</span>
+                                                        <span class="text-3xl font-extrabold text-orange-600">${dealLabel(c) || 'N/A'}</span>
                                                     </div>
                                                     <span class="text-white/60 text-sm bg-white/10 px-2 py-1 rounded">
                                                         Exp: ${getExpiration(c)}
@@ -1097,7 +1112,7 @@
                         <p class="text-sm text-slate-500 mb-3 font-medium">Jump to state:</p>
                         <div class="flex flex-wrap gap-2" id="stateNav">
                             ${(() => {
-                                const statesInData = [...new Set(regularCoupons.map(c => c.state).filter(Boolean))].sort();
+                                const statesInData = [...new Set(regularCoupons.map(c => c.state).filter(s => s && !isPlaceholderState(s)))].sort();
                                 return statesInData.map(state => `
                                     <button type="button" data-state="${state}" aria-pressed="false"
                                             onclick="jumpToState('${state}')"
@@ -1124,15 +1139,15 @@
                             // Group coupons by state
                             const byState = {};
                             filtered.forEach(c => {
-                                const state = c.state || 'Other';
+                                const state = isPlaceholderState(c.state) ? 'Location not listed' : c.state;
                                 if (!byState[state]) byState[state] = [];
                                 byState[state].push(c);
                             });
                             
                             // Sort states alphabetically
                             const sortedStates = Object.keys(byState).sort((a, b) => {
-                                if (a === 'Other') return 1;
-                                if (b === 'Other') return -1;
+                                if (a === 'Location not listed') return 1;
+                                if (b === 'Location not listed') return -1;
                                 return a.localeCompare(b);
                             });
                             

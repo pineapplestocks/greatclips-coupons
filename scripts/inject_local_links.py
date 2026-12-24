@@ -104,19 +104,19 @@ def national_block(
     thing the count actually covers - a state, or a metro market.
     """
     price = national_offer.price_text(offer)
+    phrase = national_offer.coupon_phrase(offer)
     plural = "salon" if salon_count == 1 else "salons"
     schema_price = national_offer.schema_price(offer)
 
     offer_node = {
         "@context": "https://schema.org",
         "@type": "Offer",
-        "name": f"Great Clips {price} haircut coupon (nationwide)",
+        "name": f"Great Clips {phrase} coupon (nationwide)",
         "description": (
-            f"Nationwide Great Clips coupon for a {price} haircut, valid at "
+            f"Nationwide Great Clips coupon for {phrase}, valid at "
             f"participating Great Clips salons across the United States, "
             f"including {salon_count} in {reach}."
         ),
-        "price": schema_price,
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "url": canonical,
@@ -127,6 +127,10 @@ def national_block(
             "provider": {"@type": "Organization", "name": "Great Clips"},
         },
     }
+    # A dollar-off amount is a discount, not a haircut price, so it is not
+    # published as schema.org price.
+    if schema_price:
+        offer_node["price"] = schema_price
     if offer.get("expiration"):
         offer_node["validThrough"] = offer["expiration"]
 
@@ -138,7 +142,7 @@ def national_block(
                         Nationwide Great Clips coupon &ndash; valid in {esc(place)}
                     </h2>
                     <p class="text-slate-700 mb-4">
-                        A <strong>{esc(price)} Great Clips haircut coupon</strong> is currently running
+                        A <strong>{esc(phrase)} coupon</strong> from Great Clips is currently running
                         nationwide, valid at participating Great Clips salons anywhere in the United
                         States &ndash; including all {salon_count} {plural} in {esc(reach)}. Unlike the
                         market-specific offers below, this one does not depend on where you are.
@@ -193,71 +197,89 @@ def splice_national(html_text: str, block: str | None) -> tuple[str, bool]:
 STALE_PRICE_PATTERNS: list[tuple[re.Pattern, str]] = [
     # meta description: "Get $5.99, $6.99, $7.99 haircut deals at ..." - the whole
     # invented list collapses to the one price that is really running.
-    (re.compile(r"Get \$\d+\.\d\d(?:,? (?:and )?\$\d+\.\d\d)* haircut deals"),
+    (re.compile(r"Get (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)(?:,? (?:and )?(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off))* haircut deals"),
      "Get {price} haircut deals"),
     # "as little as $5.99-$8.99" / "as little as $5.99"
-    (re.compile(r"as little as \$\d+\.\d\d(?:\s*-\s*\$\d+\.\d\d)?"),
+    (re.compile(r"as little as (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)(?:\s*-\s*(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off))?"),
      "as little as {price}"),
     # "deals from $5.99-$8.99" / "Updated daily with $5.99-$8.99 deals"
-    (re.compile(r"from \$\d+\.\d\d\s*-\s*\$\d+\.\d\d"), "from {price}"),
-    (re.compile(r"with \$\d+\.\d\d\s*-\s*\$\d+\.\d\d deals"), "with {price} deals"),
+    (re.compile(r"from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\s*-\s*(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)"), "from {price}"),
+    (re.compile(r"with (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\s*-\s*(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) deals"), "with {price} deals"),
     # "Prices typically range from $5.99 to $8.99 with a coupon"
-    (re.compile(r"range from <strong>\$\d+\.\d\d to \$\d+\.\d\d</strong>"),
+    (re.compile(r"range from <strong>(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) to (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)</strong>"),
      "start at <strong>{price}</strong>"),
     # The single-price shapes generate_pages.py emits now that it reads the feed.
     # They still need matching here: the templates only run in the state-pages
     # workflow, while this script runs on every scrape, so between page rebuilds
     # this is the only thing keeping the quoted price current.
-    (re.compile(r"deals from \$\d+\.\d\d at\b"), "deals from {price} at"),
-    (re.compile(r"Updated daily, from \$\d+\.\d\d\."), "Updated daily, from {price}."),
-    (re.compile(r"start at <strong>\$\d+\.\d\d</strong>"),
+    (re.compile(r"deals from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) at\b"), "deals from {price} at"),
+    (re.compile(r"Updated daily, from (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\."), "Updated daily, from {price}."),
+    (re.compile(r"start at <strong>(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)</strong>"),
      "start at <strong>{price}</strong>"),
     # og:title: "Great Clips Coupons Alabama - $5.99 Haircuts September 2026"
-    (re.compile(r"- \$\d+\.\d\d\+? Haircuts"), "- {price} Haircuts"),
+    (re.compile(r"- (?:(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\+?|\$\d+(?:\.\d\d)? off) Haircuts"), "- {price} Haircuts"),
     # <title> and og:title on the metro pages: "... - $5.99 Haircut Deals (2026)"
-    (re.compile(r"- \$\d+\.\d\d\+? Haircut Deals"), "- {price} Haircut Deals"),
+    (re.compile(r"- (?:(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)\+?|\$\d+(?:\.\d\d)? off) Haircut Deals"), "- {price} Haircut Deals"),
     # "Most coupons offer prices between $5.99 and $8.99 - well below the regular
     # price of $15-$19." The range was invented; only the live floor is defensible.
-    (re.compile(r"Most coupons offer prices between \$\d+\.\d\d and \$\d+\.\d\d"),
+    (re.compile(r"Most coupons offer prices between (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) and (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)"),
      "The cheapest coupon running right now is {price}"),
     # ...and the rewritten form, so later runs keep the figure current.
-    (re.compile(r"The cheapest coupon running right now is \$\d+\.\d\d"),
+    (re.compile(r"The cheapest coupon running right now is (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)"),
      "The cheapest coupon running right now is {price}"),
     # the green stat tile on state pages
-    (re.compile(r'(<div class="text-2xl font-bold text-green-600">)\$\d+\.\d\d(</div>)'),
+    (re.compile(r'(<div class="text-2xl font-bold text-green-600">)(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)(</div>)'),
      r"\g<1>{price}\g<2>"),
     # The metro pages' "Lowest Price" tile. Anchored on its label so it cannot hit
     # the state pages' "Lowest AZ price we've tracked" tile, which shows a real
     # figure from data/state_history_stats.json rather than an invented one.
-    (re.compile(r'(<div class="text-4xl font-bold text-purple-600 mb-2">)\$\d+\.\d\d'
+    (re.compile(r'(<div class="text-4xl font-bold text-purple-600 mb-2">)(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)'
                 r'(</div>\s*<div class="text-slate-600">Lowest Price</div>)'),
      r"\g<1>{price}\g<2>"),
     # "Get $5.99 haircuts at Alabama Great Clips" / "... haircuts in Houston, Dallas"
-    (re.compile(r"Get \$\d+\.\d\d haircuts (at|in)\b"), r"Get {price} haircuts \g<1>"),
+    (re.compile(r"Get (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) haircuts (at|in)\b"), r"Get {price} haircuts \g<1>"),
     # A tile labelled as the current lowest coupon price, so it has to be the feed's.
     # "Lowest <ST> price we've tracked" and "median coupon price in <ST>" tiles are
     # left alone: those are real figures from data/state_history_stats.json.
-    (re.compile(r'(<div class="text-3xl font-bold text-green-600">)\$\d+\.\d\d'
+    (re.compile(r'(<div class="text-3xl font-bold text-green-600">)(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)'
                 r'(</div>\s*<p class="text-slate-600">Lowest Coupon Price</p>)'),
      r"\g<1>{price}\g<2>"),
     # "you can get haircuts for as low as $5.99 at ..."
-    (re.compile(r"as low as \$\d+\.\d\d"), "as low as {price}"),
+    (re.compile(r"as low as (?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)"), "as low as {price}"),
     # client-side render fallback: ${coupon.price || '$6.99'}
-    (re.compile(r"(\|\|\s*)'\$\d+\.\d\d'"), r"\g<1>'{price}'"),
+    (re.compile(r"(\|\|\s*)'(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off)'"), r"\g<1>'{price}'"),
     # the stale ItemList > Offer that 30 state pages ship
-    (re.compile(r'"name": "\$\d+\.\d\d Haircut Coupon - '), '"name": "{price} Haircut Coupon - '),
+    (re.compile(r'"name": "(?:\$\d+\.\d\d|\$\d+(?:\.\d\d)? off) Haircut Coupon - '), '"name": "{price} Haircut Coupon - '),
     (re.compile(r'("@type": "Offer",\s*\n\s*"position": 1,(?:.|\n)*?"price": ")\d+\.\d\d(")'),
      r"\g<1>{schema}\g<2>"),
 ]
 
 
-def fix_stale_prices(text: str, price: str) -> tuple[str, int]:
-    """Point every quoted coupon price at the cheapest one actually in the feed."""
-    schema = price.replace("$", "")
+SCHEMA_PRICE_RE = re.compile(
+    r'("@type": "Offer",\s*\n\s*"position": 1,(?:.|\n)*?"price": ")\d+\.\d\d(")'
+)
+
+
+def fix_stale_prices(
+    text: str, price: str, schema_price: str | None = None
+) -> tuple[str, int]:
+    """Point every quoted coupon price at the cheapest one actually in the feed.
+
+    `price` is a display label ("$7.99", or "$5 off" when the nationwide offer
+    is a dollar-off coupon). `schema_price` is the haircut price for schema.org;
+    when it differs from the label (dollar-off nationwide offer) the schema
+    figure is set to the cheapest real haircut price instead of the discount.
+    """
+    schema = schema_price.replace("$", "") if schema_price else price.replace("$", "")
     fixed = 0
     for pattern, replacement in STALE_PRICE_PATTERNS:
+        if schema_price and pattern is STALE_PRICE_PATTERNS[-1][0]:
+            continue
         repl = replacement.replace("{price}", price).replace("{schema}", schema)
         text, n = pattern.subn(repl, text)
+        fixed += n
+    if schema_price:
+        text, n = SCHEMA_PRICE_RE.subn(lambda m: m.group(1) + schema + m.group(2), text)
         fixed += n
     return text, fixed
 
@@ -281,10 +303,10 @@ def faq_answer(offer: dict, salon_count: int, reach: str) -> str:
     Keeping one source for both is what makes the schema legitimate: structured
     data has to match what a reader actually sees on the page.
     """
-    price = national_offer.price_text(offer)
+    phrase = national_offer.coupon_phrase(offer)
     plural = "salon" if salon_count == 1 else "salons"
     return (
-        f"Yes. A {price} Great Clips haircut coupon is currently running nationwide "
+        f"Yes. A {phrase} coupon from Great Clips is currently running nationwide "
         f"and is valid at participating Great Clips salons anywhere in the United "
         f"States, including the {salon_count} {plural} in {reach}. It is not tied to "
         f"a city or market, so it applies here regardless of which local offers are "
@@ -455,7 +477,8 @@ def fix_state_page_counts(
 
 
 def inject_state_pages(
-    cities: dict, metros: dict, check: bool, offer: dict | None, quote: str
+    cities: dict, metros: dict, check: bool, offer: dict | None, quote: str,
+    schema_quote: str | None = None,
 ) -> tuple[int, int, int, int]:
     by_state: dict[str, list[dict]] = {}
     for city in cities.values():
@@ -480,7 +503,7 @@ def inject_state_pages(
             counts_fixed += 1
 
         if price:
-            text, n = fix_stale_prices(text, price)
+            text, n = fix_stale_prices(text, price, schema_quote or None)
             if n:
                 priced += 1
 
@@ -629,7 +652,8 @@ def city_block(
 
 
 def inject_city_pages(
-    cities: dict, metros: dict, check: bool, offer: dict | None, quote: str
+    cities: dict, metros: dict, check: bool, offer: dict | None, quote: str,
+    schema_quote: str | None = None,
 ) -> tuple[int, int, int, int]:
     lookup = markets.build_city_lookup(cities)
     city_dir = DOCS / "cities"
@@ -684,7 +708,7 @@ def inject_city_pages(
             fixed_counts += 1
 
         if price:
-            text, n = fix_stale_prices(text, price)
+            text, n = fix_stale_prices(text, price, schema_quote or None)
             if n:
                 priced += 1
 
@@ -808,20 +832,28 @@ def main() -> int:
     quote = national_offer.price_text(offer) or floor or ""
     if not offer and quote:
         print(f"  quoting {quote} as the floor price (cheapest coupon in the feed)")
+    # schema.org price must be a haircut price, never a dollar-off amount.
+    schema_quote = None
+    if offer and national_offer.is_dollar_off(offer):
+        schema_quote = floor or ""
 
     print("State pages:")
     updated, skipped, counts, priced = inject_state_pages(
-        cities, metros, args.check, offer, quote
+        cities, metros, args.check, offer, quote, schema_quote
     )
     print(f"  updated {updated}, skipped {skipped}, location counts corrected on {counts}, "
           f"stale prices corrected on {priced}")
 
     scanned, refreshed = refresh_stale_months(cities, args.check)
+
+    # /coupon-codes: month in the title and cards from the live board.
+    import update_coupon_codes_page  # noqa: PLC0415
+    update_coupon_codes_page.run(args.check)
     print(f"Stale months: {refreshed} of {scanned} pages rolled to the current month")
 
     print("Legacy city pages:")
     updated_c, skipped_c, fixed, priced_c = inject_city_pages(
-        cities, metros, args.check, offer, quote
+        cities, metros, args.check, offer, quote, schema_quote
     )
     print(f"  updated {updated_c}, skipped {skipped_c}, location counts corrected on {fixed}, "
           f"stale prices corrected on {priced_c}")

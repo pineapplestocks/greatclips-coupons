@@ -6,9 +6,15 @@ Runs on the 1st of each month via GitHub Actions.
 
 import json
 import os
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from coupon_validity import is_expired
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+import national_offer  # noqa: E402
+
+CANADIAN_PROVINCES = {"AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"}
 
 # Configuration
 OUTPUT_DIR = "docs"  # Where pages are served from
@@ -68,7 +74,8 @@ def load_site_data():
     Everything returned here comes from data we actually hold.
     """
     data = {"salons": None, "cities": None, "coupon_count": None,
-            "lowest": None, "markets": [], "national": None}
+            "lowest": None, "highest": None, "markets": [], "national": None,
+            "national_offer": None, "earliest_expiry": None, "updated": None}
 
     salons_path = Path(__file__).resolve().parent / "data" / "salons.json"
     if salons_path.exists():
@@ -87,9 +94,35 @@ def load_site_data():
                 feed = json.load(fh)
             coupons = [c for c in feed.get("coupons", []) if not is_expired(c)]
             data["coupon_count"] = len(coupons)
-            prices = [c["price_value"] for c in coupons if c.get("price_value")]
+            # Dollar-off offers ("$3.00 off") and Canadian offers are not US
+            # haircut prices, so they never set the lowest price or the range.
+            prices = [
+                c["price_value"] for c in coupons
+                if c.get("price_value") and not national_offer.is_dollar_off(c)
+                and (c.get("country") or "US") != "CA"
+                and (c.get("state") or "").upper() not in CANADIAN_PROVINCES
+            ]
             if prices:
                 data["lowest"] = f"${min(prices):.2f}"
+                data["highest"] = f"${max(prices):.2f}"
+            expiries = []
+            for c in coupons:
+                raw = str(c.get("expiration") or "").strip()
+                for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+                    try:
+                        expiries.append(datetime.strptime(raw, fmt).date())
+                        break
+                    except ValueError:
+                        continue
+            if expiries:
+                first = min(expiries)
+                data["earliest_expiry"] = f"{first.strftime('%B')} {first.day}, {first.year}"
+            scraped = str(feed.get("scraped_at") or "")[:10]
+            try:
+                d = datetime.strptime(scraped, "%Y-%m-%d")
+                data["updated"] = f"{d.strftime('%B')} {d.day}, {d.year}"
+            except ValueError:
+                pass
             data["markets"] = [
                 (c.get("area_name") or "").replace("participating ", "").strip()
                 for c in coupons
@@ -97,9 +130,10 @@ def load_site_data():
             ][:6]
             national = [c for c in coupons if c.get("scope") == "national"]
             if national:
-                data["national"] = min(
+                data["national_offer"] = min(
                     national, key=lambda c: c.get("price_value", 999)
-                ).get("price")
+                )
+                data["national"] = national_offer.deal_label(data["national_offer"])
         except (json.JSONDecodeError, OSError):
             pass
 
@@ -207,6 +241,32 @@ def generate_monthly_page(month, year, data=None, now=None):
         else "Participating salons"
     )
     price_stat = data.get("lowest") or "$5.99"
+    updated_label = data.get("updated") or now.strftime("%B %-d, %Y")
+    updated_suffix = f" (updated {updated_label})" if updated_label else ""
+    earliest_expiry = data.get("earliest_expiry") or "See official offer"
+    national_summary = ""
+    if data.get("national"):
+        national_summary = (
+            '<p class="text-sm text-slate-600 mt-3">Nationwide offer: '
+            f'<strong>{data["national"]}</strong>'
+            + (" a haircut" if national_offer.is_dollar_off(data.get("national_offer")) else "")
+            + ", valid at participating salons anywhere in the US.</p>"
+        )
+    title_price = f"{price_stat} Haircut Deals" if data.get("lowest") else "Haircut Deals"
+    high_stat = data.get("highest")
+    if high_stat and high_stat != price_stat:
+        range_heading = f"{price_stat} - {high_stat} Deals"
+        range_body = (
+            f"Tracked haircut coupons currently run from {price_stat} to {high_stat} "
+            "depending on your market, against a regular adult cut of roughly $17-$23."
+        )
+    else:
+        range_heading = f"Deals from {price_stat}" if data.get("lowest") else "Current Deals"
+        range_body = (
+            f"The lowest tracked haircut coupon right now is {price_stat}, against a "
+            "regular adult cut of roughly $17-$23." if data.get("lowest") else
+            "Check the homepage for the coupons running right now."
+        )
     coupon_stat = (
         str(data["coupon_count"]) if data.get("coupon_count") is not None else "Daily"
     )
@@ -220,10 +280,17 @@ def generate_monthly_page(month, year, data=None, now=None):
         )
     national_line = ""
     if data.get("national"):
-        national_line = (
-            f"A {data['national']} coupon is currently running nationwide, valid at "
-            "participating salons anywhere in the US."
-        )
+        if national_offer.is_dollar_off(data.get("national_offer")):
+            national_line = (
+                f"A {data['national']} coupon is currently running nationwide, valid at "
+                "participating salons anywhere in the US. That is a discount off the "
+                "regular price, not a haircut price."
+            )
+        else:
+            national_line = (
+                f"A {data['national']} coupon is currently running nationwide, valid at "
+                "participating salons anywhere in the US."
+            )
 
     # Seasonal messaging
     seasonal_tips = {
@@ -260,13 +327,13 @@ def generate_monthly_page(month, year, data=None, now=None):
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
-    <title>Great Clips Coupons {month_name} {year} - $5.99 Haircut Deals</title>
+    <title>Great Clips Coupons {month_name} {year} - {title_price}</title>
     <meta name="description" content="Find working Great Clips coupons for {month_name} {year}. Save $5-$10 on haircuts with daily updated {month_name} coupon codes. Valid at participating salons / confirm locally.">
     <meta name="keywords" content="Great Clips coupons {month_name} {year}, Great Clips {month_name} {year}, haircut coupons {month_name}, Great Clips deals {month_name} {year}">
     <link rel="canonical" href="{SITE_URL}/{slug}">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Great Clips Coupons {month_name} {year} - $5.99 Haircut Deals">
+    <meta property="og:title" content="Great Clips Coupons {month_name} {year} - {title_price}">
     <meta property="og:description" content="Find working Great Clips coupons for {month_name} {year}. Save $5-$10 on haircuts.">
     <meta property="og:url" content="{SITE_URL}/{slug}">
     <meta property="og:type" content="website">
@@ -314,6 +381,19 @@ def generate_monthly_page(month, year, data=None, now=None):
             </div>
         </div>
     </nav>
+
+    <!-- Coupon summary -->
+    <section class="bg-white border-b border-slate-200" id="coupon-summary">
+        <div class="max-w-6xl mx-auto px-4 py-5">
+            <h2 class="text-lg font-bold text-slate-900 mb-2">Great Clips coupon summary{updated_suffix}</h2>
+            <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-slate-700">
+                <li><span class="block text-slate-500">Lowest haircut price</span><strong class="text-purple-700 text-lg">{price_stat}</strong></li>
+                <li><span class="block text-slate-500">Live coupons</span><strong class="text-purple-700 text-lg">{coupon_stat}</strong></li>
+                <li><span class="block text-slate-500">Earliest expiry</span><strong class="text-purple-700 text-lg">{earliest_expiry}</strong></li>
+                <li><span class="block text-slate-500">Updated</span><strong class="text-purple-700 text-lg">{updated_label}</strong></li>
+            </ul>{national_summary}
+        </div>
+    </section>
 
     <!-- Breadcrumb -->
     <div class="max-w-6xl mx-auto px-4 py-3">
@@ -399,8 +479,8 @@ def generate_monthly_page(month, year, data=None, now=None):
                         <span class="text-xl">💰</span>
                     </div>
                     <div>
-                        <h3 class="font-semibold text-slate-900 mb-1">$5.99 - $8.99 Deals</h3>
-                        <p class="text-slate-600 text-sm">Most tracked coupons land between {price_stat} and $12.99 depending on your market, against a regular adult cut of roughly $17-$23.</p>
+                        <h3 class="font-semibold text-slate-900 mb-1">{range_heading}</h3>
+                        <p class="text-slate-600 text-sm">{range_body}</p>
                     </div>
                 </div>
                 <div class="flex gap-4">
