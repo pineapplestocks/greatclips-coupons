@@ -147,6 +147,29 @@ def update(text: str, now: datetime | None = None) -> str:
         text,
     )
 
+    # Meta descriptions: no fixed price range. When the board has US haircut
+    # prices, quote the live lowest one; otherwise make no price claim.
+    prices = [
+        c["price_value"] for c in coupons
+        if c.get("price_value") and not national_offer.is_dollar_off(c)
+        and (c.get("country") or "US") != "CA"
+    ]
+    if prices:
+        low = "$" + f"{min(prices):.2f}"
+        desc = (f"Find Great Clips coupon codes for {period}. Haircut coupons from "
+                f"{low} on the live board. No promo code needed - just show the coupon!")
+        og = f"Get Great Clips coupon codes. Haircut coupons from {low} today."
+    else:
+        desc = (f"Find Great Clips coupon codes for {period}. Current haircut coupons, "
+                "updated daily. No promo code needed - just show the coupon!")
+        og = "Get Great Clips coupon codes. Current haircut coupons, updated daily."
+    text = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                  lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), text, count=1)
+    text = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + html.escape(og, quote=True) + m.group(2), text, count=1)
+    text = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + html.escape(og, quote=True) + m.group(2), text, count=1)
+
     def cards(match: re.Match) -> str:
         return match.group(1) + render_cards(coupons) + match.group(3)
 

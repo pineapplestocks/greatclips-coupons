@@ -332,11 +332,11 @@ def render_universal_card(coupon):
                                                 <h3 class="text-white font-semibold text-lg mb-1">Any Great Clips</h3>
                                                 <p class="text-white/60 text-sm mb-4">Valid at all participating US salons</p>
                                                 <div class="space-y-2">
-                                                    <button onclick='{js_call("getCoupon", coupon.get("url") or "", coupon.get("price") or "", "US-wide", "", "")}'
+                                                    <button onclick='{js_call("getCoupon", coupon.get("url") or "", deal_label(coupon) or "", "US-wide", "", "")}'
                                                         class="block w-full bg-white text-purple-600 font-semibold py-3 px-4 rounded-lg text-center hover:bg-purple-50 transition-colors cursor-pointer">
                                                         Get your coupon now →
                                                     </button>
-                                                    <button onclick='{js_call("shareCoupon", coupon.get("url") or "", coupon.get("price") or "")}'
+                                                    <button onclick='{js_call("shareCoupon", coupon.get("url") or "", deal_label(coupon) or "")}'
                                                         class="w-full bg-white/20 hover:bg-white/30 text-white font-medium py-2.5 px-4 rounded-lg text-center transition-colors flex items-center justify-center gap-2">
                                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
@@ -371,11 +371,11 @@ def render_area_card(coupon):
                                                 </h3>
                                                 <p class="text-white/60 text-sm mb-4">Valid at participating salons in this area</p>
                                                 <div class="space-y-2">
-                                                    <button onclick='{js_call("getCoupon", coupon.get("url") or "", coupon.get("price") or "", area_name, "", coupon.get("state") or "")}'
+                                                    <button onclick='{js_call("getCoupon", coupon.get("url") or "", deal_label(coupon) or "", area_name, "", coupon.get("state") or "")}'
                                                         class="block w-full bg-white text-orange-600 font-semibold py-3 px-4 rounded-lg text-center hover:bg-orange-50 transition-colors cursor-pointer">
                                                         Get your coupon now →
                                                     </button>
-                                                    <button onclick='{js_call("shareCoupon", coupon.get("url") or "", coupon.get("price") or "")}'
+                                                    <button onclick='{js_call("shareCoupon", coupon.get("url") or "", deal_label(coupon) or "")}'
                                                         class="w-full bg-white/20 hover:bg-white/30 text-white font-medium py-2.5 px-4 rounded-lg text-center transition-colors flex items-center justify-center gap-2">
                                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
@@ -407,7 +407,7 @@ def render_regular_row(coupon):
                                                 <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">{escape_html(format_city_state(coupon))}</td>
                                                 <td class="py-2.5 pr-3 text-slate-400 text-sm whitespace-nowrap hidden sm:table-cell">{escape_html(get_expiration(coupon))}</td>
                                                 <td class="py-2.5 pr-4 text-right whitespace-nowrap">
-                                                    <button onclick='{js_call("getCoupon", coupon_url, coupon.get("price") or "", coupon.get("location_name") or "", coupon.get("city") or "", coupon.get("state") or "")}'
+                                                    <button onclick='{js_call("getCoupon", coupon_url, deal_label(coupon) or "", coupon.get("location_name") or "", coupon.get("city") or "", coupon.get("state") or "")}'
                                                         class="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-sm font-semibold py-2 px-4 rounded-lg transition-all cursor-pointer">
                                                         Get Coupon
                                                     </button>
@@ -894,7 +894,7 @@ def render_deal_report(stats, scraped_dt):
                             </p>
                             <p>
                                 {expiring_sentence} In our experience tracking these promotions, most franchise offers run for roughly two weeks
-                                from the day they first appear, and popular price points (the $5.99–$8.99 range) tend to be replaced quickly.
+                                from the day they first appear, and the lowest-priced offers tend to be replaced quickly.
                             </p>
                             <p class="text-sm text-slate-500 border-t border-slate-100 pt-4">
                                 <strong class="text-slate-600">Methodology:</strong> every figure above is computed from our live dataset —
@@ -1037,7 +1037,7 @@ def render_national_banner(coupons):
                                     <p class="text-sm text-slate-600">Works at participating Great Clips salons anywhere in the US, whatever you filter by.</p>
                                 </div>
                             </div>
-                            <button onclick='{js_call("getCoupon", offer.get("url") or "", offer.get("price") or "", "Nationwide", "", "")}'
+                            <button onclick='{js_call("getCoupon", offer.get("url") or "", deal_label(offer) or "", "Nationwide", "", "")}'
                                 class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-2.5 px-5 rounded-xl transition-all shadow-md">
                                 Get Coupon
                             </button>
@@ -1096,7 +1096,7 @@ def build_static_app_html(coupons, scraped_at):
                                 <a href="/states" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">Browse by State</a>
                                 <a href="/calculator" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">Savings Calculator</a>
                                 <a href="/how-to-use" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">How to Use</a>
-                                <a href="/blog" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">Blog</a>
+                                <a href="/blog/" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">Blog</a>
                                 <a href="/faq" class="text-slate-600 hover:text-purple-600 font-medium transition-colors">FAQ</a>
                             </div>
                             <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden text-slate-600 p-2">
@@ -1111,7 +1111,7 @@ def build_static_app_html(coupons, scraped_at):
                                 <a href="/states" class="text-slate-600 hover:text-purple-600 font-medium py-1">Browse by State</a>
                                 <a href="/calculator" class="text-slate-600 hover:text-purple-600 font-medium py-1">Savings Calculator</a>
                                 <a href="/how-to-use" class="text-slate-600 hover:text-purple-600 font-medium py-1">How to Use</a>
-                                <a href="/blog" class="text-slate-600 hover:text-purple-600 font-medium py-1">Blog</a>
+                                <a href="/blog/" class="text-slate-600 hover:text-purple-600 font-medium py-1">Blog</a>
                                 <a href="/faq" class="text-slate-600 hover:text-purple-600 font-medium py-1">FAQ</a>
                                 <a href="/about" class="text-slate-600 hover:text-purple-600 font-medium py-1">About</a>
                                 <a href="/contact" class="text-slate-600 hover:text-purple-600 font-medium py-1">Contact</a>
@@ -1243,7 +1243,7 @@ def build_static_app_html(coupons, scraped_at):
                                     <li><a href="/prices" class="hover:text-purple-400 transition-colors">Great Clips Prices</a></li>
                                     <li><a href="/calculator" class="hover:text-purple-400 transition-colors">Savings Calculator</a></li>
                                     <li><a href="/faq" class="hover:text-purple-400 transition-colors">FAQ</a></li>
-                                    <li><a href="/blog" class="hover:text-purple-400 transition-colors">Blog</a></li>
+                                    <li><a href="/blog/" class="hover:text-purple-400 transition-colors">Blog</a></li>
                                 </ul>
                             </div>
                             <div>
@@ -1346,7 +1346,12 @@ def generate_website():
     # Compact, not indent=8: expanding market coupons to one row per salon makes
     # this ~960 records, and pretty-printing them cost about half a megabyte of
     # whitespace in a file every visitor downloads.
-    coupons_json = json.dumps(coupons, separators=(",", ":"))
+    # Card data read by the homepage JS: a dollar-off offer ("$5 OFF") is a
+    # discount, not a haircut price, so its price field reads "$5 off" too.
+    card_coupons = [
+        {**c, "price": deal_label(c)} if is_dollar_off(c) else c for c in coupons
+    ]
+    coupons_json = json.dumps(card_coupons, separators=(",", ":"))
     html = re.sub(
         r'const COUPON_DATA = \[\];',
         lambda _: f'const COUPON_DATA = {coupons_json};',

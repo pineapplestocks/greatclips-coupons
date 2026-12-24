@@ -424,7 +424,7 @@ def nav_html() -> str:
                     <span class="font-bold text-lg text-purple-600">GreatClipsDeal</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-sm">
-                    <a href="/salons" class="text-slate-600 hover:text-purple-600 font-medium">Salon Directory</a>
+                    <a href="/salons/" class="text-slate-600 hover:text-purple-600 font-medium">Salon Directory</a>
                     <a href="/states" class="text-slate-600 hover:text-purple-600 font-medium">Browse by State</a>
                     <a href="/faq" class="text-slate-600 hover:text-purple-600 font-medium">FAQ</a>
                 </div>
@@ -992,7 +992,7 @@ def build_city_page(
         f'<a href="{state_href}" class="text-purple-600 font-medium hover:underline">'
         f'See every {esc(state_name)} city with a Great Clips &rarr;</a>'
         if state_href
-        else '<a href="/salons" class="text-purple-600 font-medium hover:underline">'
+        else '<a href="/salons/" class="text-purple-600 font-medium hover:underline">'
              'Browse every state in the salon directory &rarr;</a>'
     )
     nearby = markets.nearest_cities(city, cities, limit=10, max_mi=40.0)
@@ -1113,7 +1113,7 @@ def build_city_page(
         <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
             <a href="/" class="hover:text-purple-600">Home</a>
             <span class="mx-2">&rsaquo;</span>
-            <a href="/salons" class="hover:text-purple-600">Salons</a>
+            <a href="/salons/" class="hover:text-purple-600">Salons</a>
             <span class="mx-2">&rsaquo;</span>
             {state_crumb}
             <span class="mx-2">&rsaquo;</span>
@@ -1392,7 +1392,7 @@ def build_llms_txt(cities: dict, metros: dict, national: dict | None) -> str:
         "",
         "- [Homepage](https://greatclipsdeal.com/): every current coupon, filterable "
         "by city, state and price.",
-        "- [Salon directory](https://greatclipsdeal.com/salons): all "
+        "- [Salon directory](https://greatclipsdeal.com/salons/): all "
         f"{len(cities):,} cities that have a Great Clips, grouped by state.",
         "- [How we verify coupons](https://greatclipsdeal.com/how-we-verify-coupons)",
         "- [FAQ](https://greatclipsdeal.com/faq)",

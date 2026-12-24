@@ -241,6 +241,12 @@ def generate_monthly_page(month, year, data=None, now=None):
         else "Participating salons"
     )
     price_stat = data.get("lowest") or "$5.99"
+    best_deal_text = (
+        f"Right now the lowest tracked haircut coupon is {data['lowest']}. "
+        "Check our homepage for the current lowest prices available in your area."
+        if data.get("lowest") else
+        "Check our homepage for the current lowest prices available in your area."
+    )
     updated_label = data.get("updated") or now.strftime("%B %-d, %Y")
     updated_suffix = f" (updated {updated_label})" if updated_label else ""
     earliest_expiry = data.get("earliest_expiry") or "See official offer"
@@ -462,7 +468,7 @@ def generate_monthly_page(month, year, data=None, now=None):
             <p class="text-slate-600 text-sm">
                 Which coupons work depends on where you are, because most Great Clips
                 offers are tied to a metro market rather than the whole country.
-                <a href="/salons" class="text-purple-600 hover:underline">Open your city</a>
+                <a href="/salons/" class="text-purple-600 hover:underline">Open your city</a>
                 to see its salons and the offers valid there, or read
                 <a href="/blog/do-great-clips-coupons-work-at-any-location" class="text-purple-600 hover:underline">how coupon scopes work</a>.
             </p>
@@ -490,15 +496,6 @@ def generate_monthly_page(month, year, data=None, now=None):
                     <div>
                         <h3 class="font-semibold text-slate-900 mb-1">Location-Specific Deals</h3>
                         <p class="text-slate-600 text-sm">Some coupons are valid at specific salons. Filter by your state to find local deals.</p>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span class="text-xl">⏰</span>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-slate-900 mb-1">14-Day Validity</h3>
-                        <p class="text-slate-600 text-sm">Once you click a coupon, it's typically valid for 14 days. Plan your visit accordingly!</p>
                     </div>
                 </div>
                 <div class="flex gap-4">
@@ -549,7 +546,7 @@ def generate_monthly_page(month, year, data=None, now=None):
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">What's the best Great Clips deal in {month_name} {year}?</h3>
-                    <p class="text-slate-600">The best deals are typically $5.99-$6.99 haircut coupons. Check our homepage for the current lowest prices available in your area.</p>
+                    <p class="text-slate-600">{best_deal_text}</p>
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">How do I use a {month_name} coupon?</h3>

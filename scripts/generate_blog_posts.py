@@ -46,7 +46,7 @@ DEFAULT_SOURCES = (
     "Salon counts, addresses and hours come from the official Great Clips salon "
     "locator; coupon figures come from our own tracking, refreshed every six hours. "
     "Counts on this site are actual counts rather than estimates, and can be checked "
-    'against the <a href="/salons" class="text-purple-600 hover:underline">salon '
+    'against the <a href="/salons/" class="text-purple-600 hover:underline">salon '
     "directory</a>."
 )
 
@@ -191,7 +191,7 @@ def page(
             <div class="mt-8 gradient-bg rounded-2xl p-8 text-center text-white">
                 <h2 class="text-2xl font-bold mb-3">Find the coupons that work at your salon</h2>
                 <p class="text-white/80 mb-6">Pick your city to see its Great Clips locations and every offer valid there.</p>
-                <a href="/salons" class="inline-block bg-white text-purple-600 font-bold py-3 px-8 rounded-xl hover:bg-purple-50 transition-colors">Browse all cities &rarr;</a>
+                <a href="/salons/" class="inline-block bg-white text-purple-600 font-bold py-3 px-8 rounded-xl hover:bg-purple-50 transition-colors">Browse all cities &rarr;</a>
             </div>
         </article>
     </main>
@@ -200,9 +200,9 @@ def page(
         <p>&copy; 2024-2026 GreatClipsDeal.com &middot; Not affiliated with Great Clips Inc.</p>
         <p class="mt-2">
             <a href="/" class="hover:text-purple-400">Home</a> &middot;
-            <a href="/blog" class="hover:text-purple-400">Blog</a> &middot;
+            <a href="/blog/" class="hover:text-purple-400">Blog</a> &middot;
             <a href="/states" class="hover:text-purple-400">States</a> &middot;
-            <a href="/salons" class="hover:text-purple-400">Salon Directory</a>
+            <a href="/salons/" class="hover:text-purple-400">Salon Directory</a>
         </p>
     </footer>
 </body>
@@ -342,7 +342,7 @@ def post_scopes(cities, metros, feed) -> tuple[str, str]:
     body += p(
         "So the useful question is not \"is my city on the coupon?\" but \"is my city "
         "in that coupon's market?\" That is exactly what our "
-        '<a href="/salons" class="text-purple-600 hover:underline">city pages</a> '
+        '<a href="/salons/" class="text-purple-600 hover:underline">city pages</a> '
         "answer &mdash; each one lists the offers that actually reach it."
     )
 
@@ -359,7 +359,7 @@ def post_scopes(cities, metros, feed) -> tuple[str, str]:
     body += p(
         "Read the fine print for the scope first, then check your town. If the offer "
         "names a region you do not recognise, look up your city in the "
-        '<a href="/salons" class="text-purple-600 hover:underline">salon directory</a> '
+        '<a href="/salons/" class="text-purple-600 hover:underline">salon directory</a> '
         "&mdash; the page for your town lists the national, statewide and market "
         "offers that reach it, so you do not have to work out which metro you are in."
     )
@@ -639,7 +639,7 @@ def post_declined(cities, metros, feed) -> tuple[str, str]:
 
     body += h2("The quickest way to avoid all of this")
     body += p(
-        'Open your city on the <a href="/salons" class="text-purple-600 '
+        'Open your city on the <a href="/salons/" class="text-purple-600 '
         'hover:underline">salon directory</a>. The page lists that city\'s salons and '
         "the offers that actually reach it &mdash; nationwide, statewide and market "
         "&mdash; so you are not guessing which metro a coupon belongs to. Then confirm "
@@ -776,7 +776,7 @@ def post_back_to_school(cities, metros, feed) -> tuple[str, str]:
         "dedicated back-to-school page &mdash; but most of their coupons are scoped to "
         "a metro market rather than the whole country, so an offer you see online may "
         "not apply where you live. Check "
-        '<a href="/salons" class="text-purple-600 hover:underline">your city</a> for '
+        '<a href="/salons/" class="text-purple-600 hover:underline">your city</a> for '
         "the offers that actually reach your local salons, and see "
         '<a href="/blog/do-great-clips-coupons-work-at-any-location" '
         'class="text-purple-600 hover:underline">how coupon scopes work</a> if an '
@@ -876,7 +876,7 @@ def post_holiday(cities, metros, feed) -> tuple[str, str]:
         "Christmas Day. Every city page on this site lists each salon's regular hours "
         "and links to its official page, which is where any holiday exception is "
         "posted &mdash; find "
-        '<a href="/salons" class="text-purple-600 hover:underline">your city</a> '
+        '<a href="/salons/" class="text-purple-600 hover:underline">your city</a> '
         "before you set off."
     )
 
@@ -895,7 +895,7 @@ def post_holiday(cities, metros, feed) -> tuple[str, str]:
         "than being national. If you are travelling for the holidays, that matters: a "
         "coupon that works at home may not work where you are going. Check the city "
         "you will actually be in &mdash; our "
-        '<a href="/salons" class="text-purple-600 hover:underline">directory</a> '
+        '<a href="/salons/" class="text-purple-600 hover:underline">directory</a> '
         "covers every US city with a salon."
     )
     body += p(
@@ -1038,7 +1038,7 @@ def post_what_to_ask(cities, metros, feed) -> tuple[str, str]:
     body += p(
         "Style sorted, the last step is not paying full price. Which coupons work "
         "depends on where you are &mdash; most Great Clips offers are tied to a metro "
-        'market. Open <a href="/salons" class="text-purple-600 hover:underline">your '
+        'market. Open <a href="/salons/" class="text-purple-600 hover:underline">your '
         "city</a> to see its salons and the offers valid at them."
     )
 
@@ -1180,7 +1180,7 @@ def post_kids_styles(cities, metros, feed) -> tuple[str, str]:
         'in <a href="/blog/great-clips-kids-haircut" class="text-purple-600 '
         'hover:underline">Great Clips kids haircut prices</a>. The short version is '
         "that a coupon usually saves several dollars, and which coupons apply depends "
-        'on your metro market. Check <a href="/salons" class="text-purple-600 '
+        'on your metro market. Check <a href="/salons/" class="text-purple-600 '
         'hover:underline">your city</a> for the offers valid nearby.'
     )
 
@@ -1306,7 +1306,7 @@ def post_guards(cities, metros, feed) -> tuple[str, str]:
     body += h2("Getting it cheap")
     body += p(
         "A clipper cut is the quickest service in the salon and the easiest to get on "
-        'a coupon. Check <a href="/salons" class="text-purple-600 hover:underline">'
+        'a coupon. Check <a href="/salons/" class="text-purple-600 hover:underline">'
         "your city</a> for the offers that reach your local salons."
     )
 

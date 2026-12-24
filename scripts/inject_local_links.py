@@ -409,7 +409,7 @@ def state_block(state_name: str, state_abbr: str, members: list[dict]) -> str:
             </div>
             <p class="mt-6 text-sm text-slate-500">
                 Counts come from the official Great Clips salon locator.
-                <a href="/salons" class="text-purple-600 hover:underline">Browse all states &rarr;</a>
+                <a href="/salons/" class="text-purple-600 hover:underline">Browse all states &rarr;</a>
             </p>
         </section>"""
     return wrap(inner)
