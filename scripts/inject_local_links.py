@@ -941,8 +941,8 @@ def inject_static_state_coupons(check: bool = False) -> tuple[int, int]:
         if not n_grid:
             continue
         text = re.sub(r'(<div[^>]*id="couponCount"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + str(count) + m.group(2), text, count=1)
-        text = text.replace("coupon.link || '/'", "coupon.url || coupon.link || '/'")
-        text = text.replace("coupon.price || '$5 off'", "coupon.deal_label || coupon.price || '$5 off'")
+        text = re.sub(r"(?:coupon\.url \|\| )*coupon\.link \|\| '/'", "coupon.url || coupon.link || '/'", text)
+        text = re.sub(r"(?:coupon\.deal_label \|\| )*coupon\.price \|\| '\$5 off'", "coupon.deal_label || coupon.price || '$5 off'", text)
         text = text.replace(
             "                if (stateCoupons.length === 0) {\n                    // Show all coupons if none match\n                    displayCoupons(data.coupons.slice(0, 8));",
             "                if (stateCoupons.length === 0) {\n                    const nat = data.coupons.filter(c => c.scope === 'national');\n                    if (nat.length) displayCoupons(nat); else return;",
