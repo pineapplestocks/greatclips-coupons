@@ -1386,7 +1386,7 @@ def build_static_app_html(coupons, scraped_at):
                                 hoping the right ad finds you.
                             </p>
                             <p class="mb-6 text-slate-300">
-                                Typical savings run $3 to $10 per haircut, and every offer links directly to Great Clips' own
+                                Every offer links directly to Great Clips' own
                                 redemption page — we never rewrite, exaggerate, or invent deals. If nothing is listed for your area
                                 today, the best universal offer at the top of the page is honored at participating salons nationwide.
                             </p>
@@ -1479,8 +1479,21 @@ def generate_website():
 
     static_app_html = build_static_app_html(coupons, scraped_at)
     html = html.replace('{{STATIC_APP_HTML}}', static_app_html)
+    deal_stats = compute_deal_stats(coupons, scraped_dt)
+    if deal_stats['national']:
+        nat_phrase = national_offer_phrase(deal_stats)
+        meta_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked every six hours from official Great Clips promotions.'
+        og_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked every six hours.'
+        twitter_desc = f'Live Great Clips coupons, including {nat_phrase} nationwide. Checked every six hours.'
+    else:
+        meta_desc = f'Live Great Clips coupons for {homepage_period}. Checked every six hours from official Great Clips promotions.'
+        og_desc = f'Live Great Clips coupons for {homepage_period}. Checked every six hours.'
+        twitter_desc = 'Live Great Clips coupons. Checked every six hours.'
     html = html.replace('{{HOMEPAGE_YEAR}}', homepage_year)
     html = html.replace('{{HOMEPAGE_PERIOD}}', homepage_period)
+    html = html.replace('{{HOMEPAGE_META_DESCRIPTION}}', escape_html(meta_desc))
+    html = html.replace('{{HOMEPAGE_OG_DESCRIPTION}}', escape_html(og_desc))
+    html = html.replace('{{HOMEPAGE_TWITTER_DESCRIPTION}}', escape_html(twitter_desc))
     html = html.replace('{{SCHEMA_OFFER_COUNT}}', offer_count)
     html = html.replace('{{SCHEMA_VALID_FROM}}', schema_date)
     html = html.replace('{{SCHEMA_DATE_MODIFIED}}', schema_date)

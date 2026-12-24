@@ -607,7 +607,7 @@ def get_prices_page_schema():
                 "name": "How much can I save with a Great Clips coupon?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips coupons can save you $7-12 per haircut. Regular price is $15-19, but with coupons from greatclipsdeal.com you can pay $5.99-$8.99."
+                    "text": "Savings vary by location and current promotion. Check greatclipsdeal.com for live Great Clips offers valid at participating salons near you."
                 }}
             }}
         ]

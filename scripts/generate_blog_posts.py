@@ -1452,6 +1452,12 @@ def post_meta(path: Path) -> dict | None:
     summary = (
         html.unescape(re.sub(r"\s+", " ", desc.group(1))).strip() if desc else ""
     )
+    # Never display a hardcoded stale "Updated <Month> <Year>." label on /blog/ cards.
+    summary = re.sub(
+        r"\s*Updated\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d\d\.?$",
+        "",
+        summary,
+    ).strip()
     if len(summary) > 150:
         summary = summary[:147].rsplit(" ", 1)[0] + "..."
 
