@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """
 Generate SEO-optimized state and city pages for GreatClipsDeal.com
@@ -19,6 +20,48 @@ CURRENT_DATE = NOW.strftime("%Y-%m-%d")
 
 # Historical per-state stats computed from our coupon-tracking dataset
 # (see data/state_history_stats.json; regenerate when refreshing the studies).
+import collections as _collections
+import sys as _sys
+_ROOT = os.path.dirname(os.path.abspath(__file__))
+if _ROOT not in _sys.path:
+    _sys.path.insert(0, _ROOT)
+from coupon_validity import is_expired as _is_expired
+
+def _load_actual_salon_counts():
+    salons_path = os.path.join(_ROOT, "data", "salons.json")
+    if not os.path.exists(salons_path):
+        return {}
+    with open(salons_path, "r", encoding="utf-8") as _f:
+        raw = json.load(_f)
+    rows = raw.get("salons", raw) if isinstance(raw, dict) else raw
+    return dict(_collections.Counter((s.get("state") or "").upper() for s in rows if isinstance(s, dict)))
+
+def _load_live_state_lowest():
+    coupons_path = os.path.join(_ROOT, "data", "coupons.json")
+    if not os.path.exists(coupons_path):
+        return {}
+    with open(coupons_path, "r", encoding="utf-8") as _f:
+        raw = json.load(_f)
+    best = {}
+    for c in raw.get("coupons", []):
+        if _is_expired(c) or national_offer.is_dollar_off(c):
+            continue
+        st = (c.get("state") or "").upper()
+        if not st or st in {"US", "AREA", "UNKNOWN"}:
+            continue
+        if (c.get("country") or "US").upper() != "US":
+            continue
+        pv = c.get("price_value")
+        if pv is None:
+            m = re.search(r"(\d+\.\d{2})", str(c.get("price") or ""))
+            pv = float(m.group(1)) if m else None
+        if pv is not None and (st not in best or pv < best[st]):
+            best[st] = pv
+    return best
+
+ACTUAL_SALON_COUNTS = _load_actual_salon_counts()
+LIVE_STATE_LOWEST = _load_live_state_lowest()
+
 STATS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "state_history_stats.json")
 try:
     with open(STATS_FILE, encoding="utf-8") as _f:
@@ -139,14 +182,21 @@ def build_state_stats_section(name, code):
     stats = STATE_STATS.get(code)
     if not stats:
         return ""
-    lowest = f"${stats['lowest_price']:.2f}"
+    live_lowest = LIVE_STATE_LOWEST.get(code)
     med = f"${stats['median_price']:.2f}"
+    lowest_card = (
+        f'<div class="rounded-xl border border-slate-200 p-5 text-center">'
+        f'<div class="text-3xl font-bold text-purple-600">${live_lowest:.2f}</div>'
+        f'<p class="text-slate-600">lowest live {code} price</p></div>'
+        if live_lowest is not None else ""
+    )
+    grid_cols = "md:grid-cols-3" if live_lowest is not None else "md:grid-cols-2"
     return f'''
         <!-- Tracked Data -->
         <div class="bg-white rounded-xl p-8 shadow-md mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-2">{name} Coupons by the Numbers</h2>
             <p class="text-sm text-slate-500 mb-6">From our own tracking of Great Clips' official Facebook advertising, {STATS_PERIOD}.</p>
-            <div class="grid md:grid-cols-3 gap-6 mb-6">
+            <div class="grid {grid_cols} gap-6 mb-6">
                 <div class="rounded-xl border border-slate-200 p-5 text-center">
                     <div class="text-3xl font-bold text-purple-600">{stats['unique_coupons']}</div>
                     <p class="text-slate-600">unique {code} coupons tracked</p>
@@ -155,10 +205,7 @@ def build_state_stats_section(name, code):
                     <div class="text-3xl font-bold text-purple-600">{med}</div>
                     <p class="text-slate-600">median coupon price in {code}</p>
                 </div>
-                <div class="rounded-xl border border-slate-200 p-5 text-center">
-                    <div class="text-3xl font-bold text-purple-600">{lowest}</div>
-                    <p class="text-slate-600">lowest {code} price we've seen</p>
-                </div>
+                {lowest_card}
             </div>
             <p class="text-slate-600">These figures come from our historical dataset, not estimates — see the full
             <a href="/blog/which-states-get-the-most-great-clips-coupons" class="text-purple-600 hover:underline">state-by-state coupon study</a>
@@ -172,14 +219,20 @@ def generate_state_page(slug, data):
     name = data['name']
     code = data['code']
     cities = data['cities']
-    locations = data['locations']
+    locations = ACTUAL_SALON_COUNTS.get(code, data['locations'])
     cities_list = ', '.join(cities[:4])
     copy = get_state_copy(slug, name)
     featured_city_links = get_featured_city_links(name, cities)
     related_states = RELATED_STATE_LINKS.get(slug, ['texas', 'california', 'florida', 'ohio'])
     stats = STATE_STATS.get(code)
-    lowest_tile_value = f"${stats['lowest_price']:.2f}" if stats else FLOOR_PLUS
-    lowest_tile_label = f"Lowest {code} price we've tracked" if stats else "Coupon prices from"
+    live_state_low = LIVE_STATE_LOWEST.get(code)
+    lowest_tile_html = (
+        f'<div class="bg-white rounded-xl p-6 shadow-md text-center">'
+        f'<div class="text-3xl font-bold text-green-600">${live_state_low:.2f}</div>'
+        f'<p class="text-slate-600">Lowest live {code} price</p></div>'
+        if live_state_low is not None else ""
+    )
+    stats_grid_cols = "md:grid-cols-3" if live_state_low is not None else "md:grid-cols-2"
     stats_section = build_state_stats_section(name, code)
     
     return f'''<!DOCTYPE html>
@@ -202,7 +255,7 @@ def generate_state_page(slug, data):
     <meta name="google-adsense-account" content="ca-pub-3200720519944493">
     
     <title>Great Clips Coupons {name} ({CURRENT_MONTH} {CURRENT_YEAR}) - Local Haircut Deals</title>
-    <meta name="description" content="Find Great Clips coupons for {name}. Save $5-$10 on haircuts at participating salons / confirm locally. Updated daily, from {FLOOR}.">
+    <meta name="description" content="Find Great Clips coupons for {name}. Live haircut coupons and deals at participating salons. Updated daily, from {FLOOR}.">
     <meta name="keywords" content="Great Clips coupons {name}, Great Clips {code}, Great Clips coupon {cities[0]}, {name} haircut coupons, cheap haircuts {name}">
     <link rel="canonical" href="https://greatclipsdeal.com/{slug}">
     
@@ -296,20 +349,17 @@ def generate_state_page(slug, data):
             </nav>
             <span class="bg-green-500 text-white text-sm font-bold px-4 py-1 rounded-full mb-4 inline-block">UPDATED {CURRENT_MONTH.upper()} {CURRENT_YEAR}</span>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Great Clips Coupons {name}</h1>
-            <p class="text-xl text-white/80 mb-2">{locations}+ locations • {cities_list} & more</p>
-            <p class="text-white/60">Save $5-$10 on your next haircut in {name}</p>
+            <p class="text-xl text-white/80 mb-2">{locations} locations • {cities_list} & more</p>
+            <p class="text-white/60">Live haircut coupons and deals in {name}</p>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto px-4 py-12">
         <!-- Quick Stats -->
-        <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="grid {stats_grid_cols} gap-6 mb-12">
+            {lowest_tile_html}
             <div class="bg-white rounded-xl p-6 shadow-md text-center">
-                <div class="text-3xl font-bold text-green-600">{lowest_tile_value}</div>
-                <p class="text-slate-600">{lowest_tile_label}</p>
-            </div>
-            <div class="bg-white rounded-xl p-6 shadow-md text-center">
-                <div class="text-3xl font-bold text-purple-600">{locations}+</div>
+                <div class="text-3xl font-bold text-purple-600">{locations}</div>
                 <p class="text-slate-600">{name} Locations</p>
             </div>
             <div class="bg-white rounded-xl p-6 shadow-md text-center">
@@ -453,8 +503,9 @@ def generate_city_page(slug, data):
     state_code = data['state_code']
     locations = data['locations']
     city_stats = STATE_STATS.get(state_code)
-    city_lowest_value = f"${city_stats['lowest_price']:.2f}" if city_stats else FLOOR_PLUS
-    city_lowest_label = f"Lowest {state_code} price we've tracked" if city_stats else "Coupon prices from"
+    _city_live = LIVE_STATE_LOWEST.get(state_code)
+    city_lowest_value = f"${_city_live:.2f}" if _city_live is not None else "Live"
+    city_lowest_label = f"Lowest live {state_code} price" if _city_live is not None else "Check current offers"
     
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -476,7 +527,7 @@ def generate_city_page(slug, data):
     <meta name="google-adsense-account" content="ca-pub-3200720519944493">
     
     <title>Great Clips Coupons {name}, {state_code} ({CURRENT_MONTH} {CURRENT_YEAR}) - Local Deals</title>
-    <meta name="description" content="Find Great Clips coupons for {name}, {state}. Save $5-$10 on haircuts at participating salons / confirm locally. Updated daily, from {FLOOR}.">
+    <meta name="description" content="Find Great Clips coupons for {name}, {state}. Live haircut coupons and deals at participating salons. Updated daily, from {FLOOR}.">
     <meta name="keywords" content="Great Clips coupons {name}, Great Clips {name} {state_code}, {name} haircut coupons, cheap haircuts {name}">
     <link rel="canonical" href="https://greatclipsdeal.com/cities/{slug}">
     
@@ -564,7 +615,7 @@ def generate_city_page(slug, data):
             <span class="bg-green-500 text-white text-sm font-bold px-4 py-1 rounded-full mb-4 inline-block">UPDATED {CURRENT_MONTH.upper()} {CURRENT_YEAR}</span>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Great Clips Coupons {name}</h1>
             <p class="text-xl text-white/80 mb-2">{locations}+ locations in {name}, {state_code}</p>
-            <p class="text-white/60">Save $5-$10 on your next haircut</p>
+            <p class="text-white/60">Live haircut coupons and deals</p>
         </div>
     </header>
 

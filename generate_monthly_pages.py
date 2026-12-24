@@ -370,13 +370,13 @@ def generate_monthly_page(month, year, data=None, now=None):
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
     <title>Great Clips Coupons {month_name} {year} - {title_price}</title>
-    <meta name="description" content="Find working Great Clips coupons for {month_name} {year}. Save $5-$10 on haircuts with daily updated {month_name} coupon codes. Valid at participating salons / confirm locally.">
+    <meta name="description" content="Find working Great Clips coupons for {month_name} {year}. Current haircut coupons with daily updated {month_name} coupon codes. Valid at participating salons / confirm locally.">
     <meta name="keywords" content="Great Clips coupons {month_name} {year}, Great Clips {month_name} {year}, haircut coupons {month_name}, Great Clips deals {month_name} {year}">
     <link rel="canonical" href="{SITE_URL}/{slug}">
     
     <!-- Open Graph -->
     <meta property="og:title" content="Great Clips Coupons {month_name} {year} - {title_price}">
-    <meta property="og:description" content="Find working Great Clips coupons for {month_name} {year}. Save $5-$10 on haircuts.">
+    <meta property="og:description" content="Find working Great Clips coupons for {month_name} {year}. Current haircut coupons.">
     <meta property="og:url" content="{SITE_URL}/{slug}">
     <meta property="og:type" content="website">
     
@@ -599,8 +599,8 @@ def generate_monthly_page(month, year, data=None, now=None):
                 <div>
                     <h3 class="text-white font-bold mb-3">Popular Coupons</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="/5-99-coupon" class="hover:text-purple-400">$5.99 Coupons</a></li>
-                        <li><a href="/6-99-coupon" class="hover:text-purple-400">$6.99 Coupons</a></li>
+                        <li><a href="/coupon-codes" class="hover:text-purple-400">Coupon Codes</a></li>
+                        <li><a href="/prices" class="hover:text-purple-400">Great Clips Prices</a></li>
                         <li><a href="/senior-discount" class="hover:text-purple-400">Senior Discounts</a></li>
                     </ul>
                 </div>

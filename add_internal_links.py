@@ -22,8 +22,8 @@ FOOTER_HTML = '''
                 <div>
                     <h3 class="font-bold text-slate-900 mb-4">Popular Coupons</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="/5-99-coupon" class="text-slate-600 hover:text-purple-600">$5.99 Haircut Coupon</a></li>
-                        <li><a href="/6-99-coupon" class="text-slate-600 hover:text-purple-600">$6.99 Haircut Coupon</a></li>
+                        <li><a href="/coupon-codes" class="text-slate-600 hover:text-purple-600">Coupon Codes</a></li>
+                        <li><a href="/calculator" class="text-slate-600 hover:text-purple-600">Savings Calculator</a></li>
                         <li><a href="/prices" class="text-slate-600 hover:text-purple-600">Great Clips Prices</a></li>
                         <li><a href="/how-to-use" class="text-slate-600 hover:text-purple-600">How to Use Coupons</a></li>
                     </ul>

@@ -108,7 +108,6 @@ HOMEPAGE_SCHEMA = '''
             "offerCount": "50",
             "availability": "https://schema.org/InStock",
             "validFrom": "''' + CURRENT_DATE + '''",
-            "priceValidUntil": "2026-12-31",
             "url": "https://greatclipsdeal.com/"
         }
     }
@@ -287,7 +286,6 @@ def get_price_page_schema(price, url_slug):
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "validFrom": "{CURRENT_DATE}",
-        "priceValidUntil": "2026-12-31",
         "url": "https://greatclipsdeal.com/{url_slug}",
         "itemOffered": {{
             "@type": "Service",
