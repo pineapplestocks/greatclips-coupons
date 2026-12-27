@@ -1172,8 +1172,6 @@ export default {
     const priceStr = escapeHtml(price ? price : 'Great Clips');
     const subjectPrice = price ? String(price).slice(0, 40) : 'Great Clips';
     const subject = `Your ${subjectPrice} Great Clips coupon is ready`;
-    // Replaces the old curry leaf partner ad. Empty until DEAL_DROPPER_URL is set.
-    const dealDropper = dealDropperHtml(env);
 
     const unsubscribeUrl = await unsubUrl(env, email);
     const ticketPrice = price ? priceStr : 'Coupon';
@@ -1189,7 +1187,7 @@ export default {
 ${EMAIL_STYLE}
 </head>
 <body style="margin:0;padding:0;background:#f5f4f0;font-family:Arial,Helvetica,sans-serif;color:#063c2d;">
-  <div style="display:none;font-size:1px;line-height:1px;color:#f5f4f0;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Open your ${priceStr} haircut coupon${dealDropper ? ' &mdash; plus get Amazon deal alerts from our free WhatsApp group.' : ' and show it before your haircut.'}</div>
+  <div style="display:none;font-size:1px;line-height:1px;color:#f5f4f0;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Open your ${priceStr} haircut coupon and show it before your haircut.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f4f0" style="background:#f5f4f0;"><tr><td class="outer-pad" align="center" style="padding:24px 12px;">
   <!--[if mso]><table role="presentation" width="640" align="center"><tr><td><![endif]-->
   <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;">
@@ -1256,7 +1254,6 @@ ${EMAIL_STYLE}
     </td></tr>
 
     <!-- Partner block -->
-    ${dealDropper ? `<tr><td style="padding-top:16px;">${dealDropper}</td></tr>` : ''}
 
     <!-- Footer -->
     <tr><td align="center" style="padding:24px 20px 0;color:#66736e;font-size:12px;line-height:20px;">

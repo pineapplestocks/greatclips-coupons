@@ -1254,10 +1254,10 @@
         }
 
         // ============ EMAIL CAPTURE SYSTEM ============
+        let emailSession = 0;
         let pendingCouponUrl = '';
         let pendingCouponPrice = '';
         let pendingLocation = { location_name: '', city: '', state: '' };
-        const WORKER_URL = 'https://greatclips-email.mehulchaudhari.workers.dev';
 
         // Subscribers arriving from a campaign link (?subscribed=1) already gave
         // us their email. Remember that so no visit re-gates them.
@@ -1272,12 +1272,13 @@
         }
 
         function getCoupon(url, price, location_name, city, state) {
-            if (window.GCDayPass?.open(url)) return;
             if (isSubscriber()) {
                 window.open(url, '_blank', 'noopener');
                 return;
             }
             // Always show email modal — coupon is delivered by email
+            emailSession++;
+            trackCouponEmail('view');
             pendingCouponUrl = url;
             pendingCouponPrice = price || '';
             pendingLocation = { location_name: location_name || '', city: city || '', state: state || '' };
@@ -1292,6 +1293,7 @@
             document.getElementById('emailSuccessView').classList.add('hidden');
             const btn = document.querySelector('#emailFormView button[type="submit"]');
             if (btn) { btn.innerHTML = 'Send Me the Coupon 📧'; btn.disabled = false; }
+            emailSession++;
             pendingCouponUrl = '';
             pendingLocation = { location_name: '', city: '', state: '' };
         }
@@ -1306,26 +1308,21 @@
             }
 
             const couponUrl = pendingCouponUrl;
+            const session = emailSession;
             const price = pendingCouponPrice;
             const location = pendingLocation;
 
             // Show loading state
             const btn = e.target.querySelector('button[type="submit"]');
+            if (btn.disabled) return;
             btn.innerHTML = 'Sending... ⏳';
             btn.disabled = true;
 
-            // Send coupon via Cloudflare Worker → Brevo
             try {
-                const res = await fetch(WORKER_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, coupon_url: couponUrl, price, ...location })
-                });
-                if (!res.ok) {
-                    const result = await res.json().catch(() => ({}));
-                    throw new Error(result.error || 'Unable to send your coupon');
-                }
+                await sendCouponEmail({ email, coupon_url: couponUrl, price, ...location });
+                if (session !== emailSession) return;
             } catch (error) {
+                if (session !== emailSession) return;
                 alert(error.message || 'Unable to send your coupon. Please try again.');
                 btn.innerHTML = 'Send Me the Coupon 📧';
                 btn.disabled = false;
@@ -1339,15 +1336,16 @@
         }
 
         function skipEmail() {
+            trackCouponEmail('skip');
             const couponUrl = pendingCouponUrl;
             closeEmailModal();
-            window.open(couponUrl, '_blank');
+            window.open(couponUrl, '_blank', 'noopener');
         }
 
         function openReadyCoupon() {
             const couponUrl = pendingCouponUrl;
             closeEmailModal();
-            window.open(couponUrl, '_blank');
+            window.open(couponUrl, '_blank', 'noopener');
         }
         
         // Close modal on escape key
@@ -1356,6 +1354,7 @@
         });
     </script>
     
+    <script src="/assets/coupon-email.js?v=1"></script>
     <!-- Email Capture Modal -->
     <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
         <!-- Backdrop -->
@@ -1373,14 +1372,14 @@
                     <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4">
                         <span class="text-3xl">✂️</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-900">Get Your Coupon!</h3>
+                    <h3 class="text-2xl font-bold text-slate-900">Get your free coupon</h3>
                     <p class="text-slate-600 mt-2">Enter your email and we'll send you the coupon link instantly</p>
                 </div>
                 
                 <!-- Form -->
                 <form onsubmit="submitEmail(event)" class="space-y-4">
                     <input 
-                        type="email" 
+                        type="email" autocomplete="email" aria-label="Email address" maxlength="254"
                         id="emailInput"
                         placeholder="Enter your email"
                         class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors"
@@ -1404,7 +1403,7 @@
                 
                 <!-- Trust signals -->
                 <p class="text-center text-xs text-slate-400 mt-4">
-                    🔒 No spam, unsubscribe anytime. We respect your privacy.
+                    🔒 We’ll email your coupon and occasional deals. Unsubscribe anytime.
                 </p>
             </div>
 
@@ -1422,24 +1421,8 @@
                 </button>
                 <p class="text-slate-500 text-xs mt-3">Didn't get it? Check your spam folder. It usually arrives within 30 seconds.</p>
 
-                <!-- GC-DEAL-DROPPER: WhatsApp group promo shown after signup -->
-                <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left">
-                    <div class="flex items-center gap-3">
-                        <img src="/assets/email/deal-dropper-logo.png" alt="Deal Dropper" width="48" height="48" class="w-12 h-12 rounded-xl shrink-0">
-                        <div>
-                            <p class="text-[11px] font-bold tracking-widest text-emerald-700 uppercase">While you're here</p>
-                            <p class="text-base font-extrabold text-slate-900 leading-tight">Join Deal Dropper on WhatsApp</p>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm mt-3">Price glitches and massive coupons on Amazon products, dropped in your chat as they happen. Free to join, leave anytime.</p>
-                    <a href="https://chat.whatsapp.com/Jgifq2XjPAkIgfXMdwM5j5" target="_blank" rel="noopener"
-                        class="mt-3 flex items-center justify-center w-full bg-[#1fa855] hover:bg-[#178f47] text-white font-bold py-3 px-6 rounded-xl transition-colors">
-                        Join the WhatsApp group →
-                    </a>
-                </div>
             </div>
         </div>
     </div>
-<script src="/assets/zernio-coupon-option.js?v=8"></script>
 </body>
 </html>

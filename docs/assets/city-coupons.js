@@ -1,4 +1,28 @@
-var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z-50 flex items-center justify-center p-4\">\n        <div class=\"absolute inset-0 bg-black/60 backdrop-blur-sm\" onclick=\"gcCloseModal()\"></div>\n        <div class=\"relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto\">\n            <button onclick=\"gcCloseModal()\" aria-label=\"Close\"\n                    class=\"absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl\">&times;</button>\n\n            <div id=\"gcFormView\">\n                <div class=\"text-center mb-6\">\n                    <div class=\"inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4\">\n                        <span class=\"text-3xl\">&#9986;</span>\n                    </div>\n                    <h3 class=\"text-2xl font-bold text-slate-900\">Get Your Coupon!</h3>\n                    <p class=\"text-slate-600 mt-2\">Enter your email and we&rsquo;ll send the coupon link instantly.</p>\n                    <p id=\"gcModalSalon\" class=\"text-sm font-medium text-purple-600 mt-3\"></p>\n                </div>\n                <form onsubmit=\"gcSubmitEmail(event)\" class=\"space-y-4\">\n                    <input type=\"email\" id=\"gcEmailInput\" placeholder=\"Enter your email\" required\n                           class=\"w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors\">\n                    <button type=\"submit\" id=\"gcSubmitBtn\"\n                            class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200\">\n                        Send Me the Coupon &#128231;\n                    </button>\n                </form>\n                <button onclick=\"gcSkipEmail()\"\n                        class=\"w-full mt-3 text-slate-500 hover:text-slate-700 text-sm py-2 transition-colors\">\n                    No thanks, just show me the coupon\n                </button>\n                <p class=\"text-center text-xs text-slate-400 mt-4\">\n                    &#128274; No spam, unsubscribe anytime. We respect your privacy.\n                </p>\n            </div>\n\n            <div id=\"gcSuccessView\" class=\"hidden text-center\">\n                <div class=\"inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4\">\n                    <span class=\"text-3xl\">&#10003;</span>\n                </div>\n                <h3 class=\"text-2xl font-bold text-slate-900 mb-2\">Check your email!</h3>\n                <p class=\"text-slate-600 mb-1\">Your coupon link is on its way to:</p>\n                <p class=\"font-semibold text-purple-600 mb-4\" id=\"gcSuccessEmail\"></p>\n                <button onclick=\"gcOpenCoupon()\"\n                        class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all\">\n                    Open my coupon &rarr;\n                </button>\n                <p class=\"text-slate-500 text-xs mt-3\">Didn&rsquo;t get it? Check your spam folder. It usually arrives within 30 seconds.</p>\n\n                <!-- GC-DEAL-DROPPER: WhatsApp group promo shown after signup -->\n                <div class=\"mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left\">\n                    <div class=\"flex items-center gap-3\">\n                        <img src=\"/assets/email/deal-dropper-logo.png\" alt=\"Deal Dropper\" width=\"48\" height=\"48\" class=\"w-12 h-12 rounded-xl shrink-0\">\n                        <div>\n                            <p class=\"text-[11px] font-bold tracking-widest text-emerald-700 uppercase\">While you&rsquo;re here</p>\n                            <p class=\"text-base font-extrabold text-slate-900 leading-tight\">Join Deal Dropper on WhatsApp</p>\n                        </div>\n                    </div>\n                    <p class=\"text-slate-700 text-sm mt-3\">Price glitches and massive coupons on Amazon products, dropped in your chat as they happen. Free to join, leave anytime.</p>\n                    <a href=\"https://chat.whatsapp.com/Jgifq2XjPAkIgfXMdwM5j5\" target=\"_blank\" rel=\"noopener\"\n                        class=\"mt-3 flex items-center justify-center w-full bg-[#1fa855] hover:bg-[#178f47] text-white font-bold py-3 px-6 rounded-xl transition-colors\">\n                        Join the WhatsApp group &rarr;\n                    </a>\n                </div>\n            </div>\n        </div>\n    </div>\n";
+// Shared by the homepage and the generated city/salon widget.
+function trackCouponEmail(stage) {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  window.gtag?.('event', 'coupon_email_' + stage, {
+    coupon_source: window.__GC_PAGE__ ? (window.gcPendingSalon ? 'salon' : 'city') : 'home'
+  });
+}
+
+async function sendCouponEmail(payload) {
+  trackCouponEmail('submit');
+  try {
+    const response = await fetch('https://greatclips-email.mehulchaudhari.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok || (await response.json()).ok !== true) throw new Error();
+  } catch {
+    trackCouponEmail('error');
+    throw new Error("We couldn't confirm your coupon email. Check your address and try again.");
+  }
+  trackCouponEmail('sent');
+}
+var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z-50 flex items-center justify-center p-4\">\n        <div class=\"absolute inset-0 bg-black/60 backdrop-blur-sm\" onclick=\"gcCloseModal()\"></div>\n        <div class=\"relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto\">\n            <button onclick=\"gcCloseModal()\" aria-label=\"Close\"\n                    class=\"absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl\">&times;</button>\n\n            <div id=\"gcFormView\">\n                <div class=\"text-center mb-6\">\n                    <div class=\"inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4\">\n                        <span class=\"text-3xl\">&#9986;</span>\n                    </div>\n                    <h3 class=\"text-2xl font-bold text-slate-900\">Get your free coupon</h3>\n                    <p class=\"text-slate-600 mt-2\">Enter your email and we&rsquo;ll send the coupon link instantly.</p>\n                    <p id=\"gcModalSalon\" class=\"text-sm font-medium text-purple-600 mt-3\"></p>\n                </div>\n                <form onsubmit=\"gcSubmitEmail(event)\" class=\"space-y-4\">\n                    <input type=\"email\" autocomplete=\"email\" aria-label=\"Email address\" maxlength=\"254\" id=\"gcEmailInput\" placeholder=\"Enter your email\" required\n                           class=\"w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors\">\n                    <button type=\"submit\" id=\"gcSubmitBtn\"\n                            class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200\">\n                        Send Me the Coupon &#128231;\n                    </button>\n                </form>\n                <button onclick=\"gcSkipEmail()\"\n                        class=\"w-full mt-3 text-slate-500 hover:text-slate-700 text-sm py-2 transition-colors\">\n                    No thanks, just show me the coupon\n                </button>\n                <p class=\"text-center text-xs text-slate-400 mt-4\">\n                    &#128274; We\u2019ll email your coupon and occasional deals. Unsubscribe anytime.\n                </p>\n            </div>\n\n            <div id=\"gcSuccessView\" class=\"hidden text-center\">\n                <div class=\"inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4\">\n                    <span class=\"text-3xl\">&#10003;</span>\n                </div>\n                <h3 class=\"text-2xl font-bold text-slate-900 mb-2\">Check your email!</h3>\n                <p class=\"text-slate-600 mb-1\">Your coupon link is on its way to:</p>\n                <p class=\"font-semibold text-purple-600 mb-4\" id=\"gcSuccessEmail\"></p>\n                <button onclick=\"gcOpenCoupon()\"\n                        class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all\">\n                    Open my coupon &rarr;\n                </button>\n                <p class=\"text-slate-500 text-xs mt-3\">Didn&rsquo;t get it? Check your spam folder. It usually arrives within 30 seconds.</p>\n\n            </div>\n        </div>\n    </div>\n";
 
 (function () {
   var PAGE = window.__GC_PAGE__;
@@ -150,7 +174,7 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
 // Same contract as the homepage: POST to the worker, which stores the signup and
 // mails the coupon through Brevo. Skipping is still allowed so a reader who does
 // not want to hand over an address is not stranded.
-var GC_WORKER_URL = 'https://greatclips-email.mehulchaudhari.workers.dev';
+var gcSession = 0;
 var gcPending = null;
 var gcPendingSalon = null;
 var gcModalReady = false;
@@ -180,15 +204,16 @@ function gcEnsureModal() {
 }
 
 function gcOpenModal(coupon, salon) {
-  if (window.GCDayPass?.open(coupon?.url)) return;
   if (gcIsSubscriber()) {
     if (coupon && coupon.url) window.open(coupon.url, '_blank', 'noopener');
     return;
   }
   if (!coupon || !coupon.url) return;
   gcEnsureModal();
+  gcSession++;
   gcPending = coupon;
   gcPendingSalon = salon;
+  trackCouponEmail('view');
 
   var page = window.__GC_PAGE__ || {};
   var label = document.getElementById('gcModalSalon');
@@ -209,6 +234,9 @@ function gcOpenModal(coupon, salon) {
 }
 
 function gcCloseModal() {
+  gcSession++;
+  var btn = document.getElementById('gcSubmitBtn');
+  if (btn && btn.disabled) { btn.textContent = 'Send Me the Coupon'; btn.disabled = false; }
   var modal = document.getElementById('gcEmailModal');
   if (modal) modal.classList.add('hidden');
 }
@@ -220,6 +248,7 @@ function gcOpenCoupon() {
 }
 
 function gcSkipEmail() {
+  trackCouponEmail('skip');
   gcOpenCoupon();
 }
 
@@ -235,28 +264,21 @@ function gcSubmitEmail(event) {
   var payload = {
     email: email,
     coupon_url: gcPending && gcPending.url,
-    price: (gcPending && gcPending.price) || '',
+    price: window.dealLabel(gcPending) || '',
     location_name: salon.street || (page.cityLabel || ''),
     city: (page.cityLabel || '').split(',')[0],
     state: page.state || '',
     zip_code: salon.zip || ''
   };
 
+  if (btn && btn.disabled) return;
+  var session = gcSession;
   var original = btn ? btn.innerHTML : '';
   if (btn) { btn.innerHTML = 'Sending... ⏳'; btn.disabled = true; }
 
-  fetch(GC_WORKER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-    .then(function (res) {
-      if (res.ok) return res.json().catch(function () { return {}; });
-      return res.json().catch(function () { return {}; }).then(function (r) {
-        throw new Error(r.error || 'Unable to send your coupon');
-      });
-    })
+  sendCouponEmail(payload)
     .then(function () {
+      if (session !== gcSession) return;
       var successEmail = document.getElementById('gcSuccessEmail');
       if (successEmail) successEmail.textContent = email;
       var form = document.getElementById('gcFormView');
@@ -265,15 +287,14 @@ function gcSubmitEmail(event) {
       if (success) success.classList.remove('hidden');
     })
     .catch(function (err) {
+      if (session !== gcSession) return;
       alert(err.message || 'Unable to send your coupon. Please try again.');
     })
     .then(function () {
-      if (btn) { btn.innerHTML = original; btn.disabled = false; }
+      if (session === gcSession && btn) { btn.innerHTML = original; btn.disabled = false; }
     });
 }
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') gcCloseModal();
 });
-
-{ const script=document.createElement("script"); script.src="/assets/zernio-coupon-option.js?v=8"; document.head.appendChild(script); }

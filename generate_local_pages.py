@@ -284,7 +284,7 @@ COUPON_WIDGET_JS = """(function () {
 // Same contract as the homepage: POST to the worker, which stores the signup and
 // mails the coupon through Brevo. Skipping is still allowed so a reader who does
 // not want to hand over an address is not stranded.
-var GC_WORKER_URL = 'https://greatclips-email.mehulchaudhari.workers.dev';
+var gcSession = 0;
 var gcPending = null;
 var gcPendingSalon = null;
 var gcModalReady = false;
@@ -314,15 +314,16 @@ function gcEnsureModal() {
 }
 
 function gcOpenModal(coupon, salon) {
-  if (window.GCDayPass?.open(coupon?.url)) return;
   if (gcIsSubscriber()) {
     if (coupon && coupon.url) window.open(coupon.url, '_blank', 'noopener');
     return;
   }
   if (!coupon || !coupon.url) return;
   gcEnsureModal();
+  gcSession++;
   gcPending = coupon;
   gcPendingSalon = salon;
+  trackCouponEmail('view');
 
   var page = window.__GC_PAGE__ || {};
   var label = document.getElementById('gcModalSalon');
@@ -343,6 +344,9 @@ function gcOpenModal(coupon, salon) {
 }
 
 function gcCloseModal() {
+  gcSession++;
+  var btn = document.getElementById('gcSubmitBtn');
+  if (btn && btn.disabled) { btn.textContent = 'Send Me the Coupon'; btn.disabled = false; }
   var modal = document.getElementById('gcEmailModal');
   if (modal) modal.classList.add('hidden');
 }
@@ -354,6 +358,7 @@ function gcOpenCoupon() {
 }
 
 function gcSkipEmail() {
+  trackCouponEmail('skip');
   gcOpenCoupon();
 }
 
@@ -369,28 +374,21 @@ function gcSubmitEmail(event) {
   var payload = {
     email: email,
     coupon_url: gcPending && gcPending.url,
-    price: (gcPending && gcPending.price) || '',
+    price: window.dealLabel(gcPending) || '',
     location_name: salon.street || (page.cityLabel || ''),
     city: (page.cityLabel || '').split(',')[0],
     state: page.state || '',
     zip_code: salon.zip || ''
   };
 
+  if (btn && btn.disabled) return;
+  var session = gcSession;
   var original = btn ? btn.innerHTML : '';
   if (btn) { btn.innerHTML = 'Sending... ⏳'; btn.disabled = true; }
 
-  fetch(GC_WORKER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-    .then(function (res) {
-      if (res.ok) return res.json().catch(function () { return {}; });
-      return res.json().catch(function () { return {}; }).then(function (r) {
-        throw new Error(r.error || 'Unable to send your coupon');
-      });
-    })
+  sendCouponEmail(payload)
     .then(function () {
+      if (session !== gcSession) return;
       var successEmail = document.getElementById('gcSuccessEmail');
       if (successEmail) successEmail.textContent = email;
       var form = document.getElementById('gcFormView');
@@ -399,10 +397,11 @@ function gcSubmitEmail(event) {
       if (success) success.classList.remove('hidden');
     })
     .catch(function (err) {
+      if (session !== gcSession) return;
       alert(err.message || 'Unable to send your coupon. Please try again.');
     })
     .then(function () {
-      if (btn) { btn.innerHTML = original; btn.disabled = false; }
+      if (session === gcSession && btn) { btn.innerHTML = original; btn.disabled = false; }
     });
 }
 
@@ -576,12 +575,12 @@ def email_modal_html() -> str:
                     <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4">
                         <span class="text-3xl">&#9986;</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-900">Get Your Coupon!</h3>
+                    <h3 class="text-2xl font-bold text-slate-900">Get your free coupon</h3>
                     <p class="text-slate-600 mt-2">Enter your email and we&rsquo;ll send the coupon link instantly.</p>
                     <p id="gcModalSalon" class="text-sm font-medium text-purple-600 mt-3"></p>
                 </div>
                 <form onsubmit="gcSubmitEmail(event)" class="space-y-4">
-                    <input type="email" id="gcEmailInput" placeholder="Enter your email" required
+                    <input type="email" autocomplete="email" aria-label="Email address" maxlength="254" id="gcEmailInput" placeholder="Enter your email" required
                            class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors">
                     <button type="submit" id="gcSubmitBtn"
                             class="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200">
@@ -593,7 +592,7 @@ def email_modal_html() -> str:
                     No thanks, just show me the coupon
                 </button>
                 <p class="text-center text-xs text-slate-400 mt-4">
-                    &#128274; No spam, unsubscribe anytime. We respect your privacy.
+                    &#128274; We’ll email your coupon and occasional deals. Unsubscribe anytime.
                 </p>
             </div>
 
@@ -610,21 +609,6 @@ def email_modal_html() -> str:
                 </button>
                 <p class="text-slate-500 text-xs mt-3">Didn&rsquo;t get it? Check your spam folder. It usually arrives within 30 seconds.</p>
 
-                <!-- GC-DEAL-DROPPER: WhatsApp group promo shown after signup -->
-                <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left">
-                    <div class="flex items-center gap-3">
-                        <img src="/assets/email/deal-dropper-logo.png" alt="Deal Dropper" width="48" height="48" class="w-12 h-12 rounded-xl shrink-0">
-                        <div>
-                            <p class="text-[11px] font-bold tracking-widest text-emerald-700 uppercase">While you&rsquo;re here</p>
-                            <p class="text-base font-extrabold text-slate-900 leading-tight">Join Deal Dropper on WhatsApp</p>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm mt-3">Price glitches and massive coupons on Amazon products, dropped in your chat as they happen. Free to join, leave anytime.</p>
-                    <a href="https://chat.whatsapp.com/Jgifq2XjPAkIgfXMdwM5j5" target="_blank" rel="noopener"
-                        class="mt-3 flex items-center justify-center w-full bg-[#1fa855] hover:bg-[#178f47] text-white font-bold py-3 px-6 rounded-xl transition-colors">
-                        Join the WhatsApp group &rarr;
-                    </a>
-                </div>
             </div>
         </div>
     </div>
@@ -1215,7 +1199,7 @@ def build_city_page(
     </main>
 {footer_html()}
     <script>window.__GC_PAGE__ = {json.dumps(page_state, separators=(",", ":"))};</script>
-    <script src="/assets/city-coupons.js?v=zernio-6" defer></script>
+    <script src="/assets/city-coupons.js?v=email-1" defer></script>
 </body>
 </html>
 """
@@ -1539,7 +1523,8 @@ def main() -> int:
     asset_path.parent.mkdir(parents=True, exist_ok=True)
     modal_literal = "var GC_MODAL_HTML = " + json.dumps(email_modal_html()) + ";\n\n"
     with asset_path.open("w", encoding="utf-8") as fh:
-        fh.write(modal_literal + COUPON_WIDGET_JS + '\n{ const script=document.createElement("script"); script.src="/assets/zernio-coupon-option.js?v=8"; document.head.appendChild(script); }\n')
+        delivery = (asset_path.parent / "coupon-email.js").read_text(encoding="utf-8")
+        fh.write(delivery + modal_literal + COUPON_WIDGET_JS)
 
     llms_path = REPO_ROOT / "docs" / "llms.txt"
     with llms_path.open("w", encoding="utf-8") as fh:
