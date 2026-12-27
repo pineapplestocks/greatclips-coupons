@@ -8,14 +8,15 @@ const url = 'https://offers.greatclips.com/test';
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
 for (const source of ['home', 'city', 'salon']) {
-  test(source + ' offers free email delivery, retry and direct opening', async t => {
+  test(source + ' offers email-only delivery and retry', async t => {
     const home = source === 'home';
     const html = home ? read('index.html') : '<div id="liveCoupons"></div>';
     assert.doesNotMatch(html, /zernio-coupon-option|coupon-day-pass|chat\.whatsapp/i);
-    const dom = new JSDOM(html, {runScripts:'outside-only', url:'https://greatclipsdeal.com/'});
+    const dom = new JSDOM(html, {runScripts:'outside-only', url:'https://greatclipsdeal.com/?subscribed=1'});
     t.after(() => dom.window.close());
     const w = dom.window;
     const events = [], requests = [], opened = [], errors = [];
+    w.localStorage.setItem('gcd_subscribed','1');
     w.AbortSignal = AbortSignal;
     w.alert = msg => errors.push(msg);
     w.open = link => opened.push(link);
@@ -59,12 +60,11 @@ for (const source of ['home', 'city', 'salon']) {
     assert.equal(requests[1].email,input.value);
     if (salon) assert.equal(requests[1].zip_code,salon.zip);
     assert.equal(modal.querySelector(home?'#emailSuccessView':'#gcSuccessView').classList.contains('hidden'),false);
-    (home ? w.openReadyCoupon : w.gcOpenCoupon)();
-    show();
-    (home ? w.skipEmail : w.gcSkipEmail)();
-    assert.deepEqual(opened,[url,url]);
     assert.equal(requests.length,2);
-    assert.deepEqual(events.map(e=>e[1]),['view','submit','error','submit','sent','view','skip'].map(s=>'coupon_email_'+s));
+    assert.doesNotMatch(modal.innerHTML, /skipEmail|openReadyCoupon|gcOpenCoupon|No thanks|offers\.greatclips\.com/i);
+    assert.equal(modal.querySelectorAll('a,button:not([type=submit]):not([onclick*="Close"]):not([onclick*="close"])').length,0);
+    assert.equal(opened.length,0);
+    assert.deepEqual(events.map(e=>e[1]),['view','submit','error','submit','sent'].map(s=>'coupon_email_'+s));
     assert.ok(events.every(e=>e[2].coupon_source===source));
     assert.ok(!JSON.stringify(events).includes(input.value || 'reader@example.org'));
   });

@@ -117,7 +117,7 @@ def render_cards(coupons: list[dict]) -> str:
                         <span class="{badge_cls} text-xs font-bold px-2 py-1 rounded">{badge}</span>
                     </div>
                     <p class="text-slate-600 text-sm mb-3">{esc(where(c))}</p>{exp_html}
-                    <a href="{esc(url)}" target="_blank" rel="noopener nofollow" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+                    <a href="/#request={esc(url.rsplit('/', 1)[-1])}" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
                         Get This Code &rarr;
                     </a>
                 </div>""")

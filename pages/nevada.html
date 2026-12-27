@@ -279,7 +279,7 @@
                             <span class="text-xs text-slate-500">${coupon.state || 'NV'}</span>
                         </div>
                         <p class="text-slate-600 text-sm mb-3">${coupon.description || 'Haircut coupon for Nevada'}</p>
-                        <a href="${coupon.link || '/'}" target="_blank" 
+                        <a href="/#request=${encodeURIComponent(coupon.coupon_code || (coupon.url || coupon.link || '').split('/').pop())}"
                            class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 font-medium">
                             Get Coupon
                         </a>

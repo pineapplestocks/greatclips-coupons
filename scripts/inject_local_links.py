@@ -910,7 +910,7 @@ def _render_static_state_cards(coupons: list[dict], state_code: str, state_name:
             f'<span class="text-xs text-slate-600">{_html.escape(state_code if c.get("scope") != "national" else "US")}</span>'
             f'</div>'
             f'<p class="text-slate-600 text-sm mb-3">{desc}</p>'
-            f'<a href="{_html.escape(url)}" target="_blank" rel="noopener" '
+            f'<a href="/#request={_html.escape(url.rsplit("/", 1)[-1])}" '
             f'class="block w-full bg-purple-700 text-white text-center py-2 rounded-lg hover:bg-purple-800 font-medium">'
             f'Get Coupon</a>'
             f'</div></div>'

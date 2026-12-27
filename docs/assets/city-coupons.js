@@ -22,7 +22,7 @@ async function sendCouponEmail(payload) {
   }
   trackCouponEmail('sent');
 }
-var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z-50 flex items-center justify-center p-4\">\n        <div class=\"absolute inset-0 bg-black/60 backdrop-blur-sm\" onclick=\"gcCloseModal()\"></div>\n        <div class=\"relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto\">\n            <button onclick=\"gcCloseModal()\" aria-label=\"Close\"\n                    class=\"absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl\">&times;</button>\n\n            <div id=\"gcFormView\">\n                <div class=\"text-center mb-6\">\n                    <div class=\"inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4\">\n                        <span class=\"text-3xl\">&#9986;</span>\n                    </div>\n                    <h3 class=\"text-2xl font-bold text-slate-900\">Get your free coupon</h3>\n                    <p class=\"text-slate-600 mt-2\">Enter your email and we&rsquo;ll send the coupon link instantly.</p>\n                    <p id=\"gcModalSalon\" class=\"text-sm font-medium text-purple-600 mt-3\"></p>\n                </div>\n                <form onsubmit=\"gcSubmitEmail(event)\" class=\"space-y-4\">\n                    <input type=\"email\" autocomplete=\"email\" aria-label=\"Email address\" maxlength=\"254\" id=\"gcEmailInput\" placeholder=\"Enter your email\" required\n                           class=\"w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors\">\n                    <button type=\"submit\" id=\"gcSubmitBtn\"\n                            class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200\">\n                        Send Me the Coupon &#128231;\n                    </button>\n                </form>\n                <button onclick=\"gcSkipEmail()\"\n                        class=\"w-full mt-3 text-slate-500 hover:text-slate-700 text-sm py-2 transition-colors\">\n                    No thanks, just show me the coupon\n                </button>\n                <p class=\"text-center text-xs text-slate-400 mt-4\">\n                    &#128274; We\u2019ll email your coupon and occasional deals. Unsubscribe anytime.\n                </p>\n            </div>\n\n            <div id=\"gcSuccessView\" class=\"hidden text-center\">\n                <div class=\"inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4\">\n                    <span class=\"text-3xl\">&#10003;</span>\n                </div>\n                <h3 class=\"text-2xl font-bold text-slate-900 mb-2\">Check your email!</h3>\n                <p class=\"text-slate-600 mb-1\">Your coupon link is on its way to:</p>\n                <p class=\"font-semibold text-purple-600 mb-4\" id=\"gcSuccessEmail\"></p>\n                <button onclick=\"gcOpenCoupon()\"\n                        class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all\">\n                    Open my coupon &rarr;\n                </button>\n                <p class=\"text-slate-500 text-xs mt-3\">Didn&rsquo;t get it? Check your spam folder. It usually arrives within 30 seconds.</p>\n\n            </div>\n        </div>\n    </div>\n";
+var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z-50 flex items-center justify-center p-4\">\n        <div class=\"absolute inset-0 bg-black/60 backdrop-blur-sm\" onclick=\"gcCloseModal()\"></div>\n        <div class=\"relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto\">\n            <button onclick=\"gcCloseModal()\" aria-label=\"Close\"\n                    class=\"absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl\">&times;</button>\n\n            <div id=\"gcFormView\">\n                <div class=\"text-center mb-6\">\n                    <div class=\"inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full mb-4\">\n                        <span class=\"text-3xl\">&#9986;</span>\n                    </div>\n                    <h3 class=\"text-2xl font-bold text-slate-900\">Get your free coupon</h3>\n                    <p class=\"text-slate-600 mt-2\">We\u2019ll send the coupon link directly to your inbox.</p>\n                    <p id=\"gcModalSalon\" class=\"text-sm font-medium text-purple-600 mt-3\"></p>\n                </div>\n                <form onsubmit=\"gcSubmitEmail(event)\" class=\"space-y-4\">\n                    <input type=\"email\" autocomplete=\"email\" aria-label=\"Email address\" maxlength=\"254\" id=\"gcEmailInput\" placeholder=\"Enter your email\" required\n                           class=\"w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors\">\n                    <button type=\"submit\" id=\"gcSubmitBtn\"\n                            class=\"w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200\">\n                        Send Me the Coupon &#128231;\n                    </button>\n                </form>\n                <p class=\"text-center text-xs text-slate-400 mt-4\">\n                    &#128274; We\u2019ll email your coupon and occasional deals. Unsubscribe anytime.\n                </p>\n            </div>\n\n            <div id=\"gcSuccessView\" class=\"hidden text-center\">\n                <div class=\"inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4\">\n                    <span class=\"text-3xl\">&#10003;</span>\n                </div>\n                <h3 class=\"text-2xl font-bold text-slate-900 mb-2\">Check your email!</h3>\n                <p class=\"text-slate-600 mb-1\">We sent the coupon link to</p>\n                <p class=\"font-semibold text-purple-600 mb-4\" id=\"gcSuccessEmail\"></p>\n                <p class=\"text-slate-500 text-xs mt-3\">Didn&rsquo;t get it? Check your spam or Promotions folder.</p>\n\n            </div>\n        </div>\n    </div>\n";
 
 (function () {
   var PAGE = window.__GC_PAGE__;
@@ -171,25 +171,11 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
 })();
 
 // --- email capture -------------------------------------------------------
-// Same contract as the homepage: POST to the worker, which stores the signup and
-// mails the coupon through Brevo. Skipping is still allowed so a reader who does
-// not want to hand over an address is not stranded.
+// The worker stores the signup and emails the selected coupon through Brevo.
 var gcSession = 0;
 var gcPending = null;
 var gcPendingSalon = null;
 var gcModalReady = false;
-
-// Subscribers arriving from a campaign link (?subscribed=1) already gave us
-// their email. Remember that so no visit re-gates them.
-try {
-  if (new URLSearchParams(location.search).get('subscribed') === '1') {
-    localStorage.setItem('gcd_subscribed', '1');
-  }
-} catch (e) {}
-
-function gcIsSubscriber() {
-  try { return localStorage.getItem('gcd_subscribed') === '1'; } catch (e) { return false; }
-}
 
 // Built on first use so the markup ships once in this file, not on every page.
 function gcEnsureModal() {
@@ -204,10 +190,6 @@ function gcEnsureModal() {
 }
 
 function gcOpenModal(coupon, salon) {
-  if (gcIsSubscriber()) {
-    if (coupon && coupon.url) window.open(coupon.url, '_blank', 'noopener');
-    return;
-  }
   if (!coupon || !coupon.url) return;
   gcEnsureModal();
   gcSession++;
@@ -239,17 +221,6 @@ function gcCloseModal() {
   if (btn && btn.disabled) { btn.textContent = 'Send Me the Coupon'; btn.disabled = false; }
   var modal = document.getElementById('gcEmailModal');
   if (modal) modal.classList.add('hidden');
-}
-
-function gcOpenCoupon() {
-  var url = gcPending && gcPending.url;
-  gcCloseModal();
-  if (url) window.open(url, '_blank', 'noopener');
-}
-
-function gcSkipEmail() {
-  trackCouponEmail('skip');
-  gcOpenCoupon();
 }
 
 function gcSubmitEmail(event) {

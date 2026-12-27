@@ -1417,7 +1417,7 @@ def build_static_app_html(coupons, scraped_at):
                             <div class="space-y-4 text-sm">
                                 <div>
                                     <h4 class="font-medium text-white">How do I use a Great Clips coupon?</h4>
-                                    <p class="text-slate-400">Click "Get Coupon" to open the offer page. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
+                                    <p class="text-slate-400">Click "Get Coupon" and enter your email. Open the offer link in your inbox. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Are these Great Clips coupons legitimate?</h4>

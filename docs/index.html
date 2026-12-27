@@ -1267,7 +1267,7 @@
                             <div class="space-y-4 text-sm">
                                 <div>
                                     <h4 class="font-medium text-white">How do I use a Great Clips coupon?</h4>
-                                    <p class="text-slate-400">Click "Get Coupon" to open the offer page. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
+                                    <p class="text-slate-400">Click "Get Coupon" and enter your email. Open the offer link in your inbox. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Are these Great Clips coupons legitimate?</h4>
@@ -2077,9 +2077,6 @@
                                                             class="flex-1 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold py-2.5 px-4 rounded-xl text-center transition-all shadow-md shadow-purple-200 cursor-pointer">
                                                             Get Coupon
                                                         </button>
-                                                        <button onclick="navigator.clipboard.writeText('${c.url}'); this.textContent='✓'; setTimeout(() => this.textContent='📋', 2000)"
-                                                            class="bg-slate-100 hover:bg-slate-200 text-slate-600 p-2.5 rounded-xl transition-colors"
-                                                            title="Copy link">📋</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2157,7 +2154,7 @@
                             <div class="space-y-4 text-sm">
                                 <div>
                                     <h4 class="font-medium text-white">How do I use a Great Clips coupon?</h4>
-                                    <p class="text-slate-400">Click "Get Coupon" to open the offer page. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
+                                    <p class="text-slate-400">Click "Get Coupon" and enter your email. Open the offer link in your inbox. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Are these Great Clips coupons legitimate?</h4>
@@ -2201,24 +2198,7 @@
         let pendingCouponPrice = '';
         let pendingLocation = { location_name: '', city: '', state: '' };
 
-        // Subscribers arriving from a campaign link (?subscribed=1) already gave
-        // us their email. Remember that so no visit re-gates them.
-        try {
-            if (new URLSearchParams(location.search).get('subscribed') === '1') {
-                localStorage.setItem('gcd_subscribed', '1');
-            }
-        } catch (e) {}
-
-        function isSubscriber() {
-            try { return localStorage.getItem('gcd_subscribed') === '1'; } catch (e) { return false; }
-        }
-
         function getCoupon(url, price, location_name, city, state) {
-            if (isSubscriber()) {
-                window.open(url, '_blank', 'noopener');
-                return;
-            }
-            // Always show email modal — coupon is delivered by email
             emailSession++;
             trackCouponEmail('view');
             pendingCouponUrl = url;
@@ -2277,19 +2257,6 @@
             document.getElementById('emailSuccessView').classList.remove('hidden');
         }
 
-        function skipEmail() {
-            trackCouponEmail('skip');
-            const couponUrl = pendingCouponUrl;
-            closeEmailModal();
-            window.open(couponUrl, '_blank', 'noopener');
-        }
-
-        function openReadyCoupon() {
-            const couponUrl = pendingCouponUrl;
-            closeEmailModal();
-            window.open(couponUrl, '_blank', 'noopener');
-        }
-        
         // Close modal on escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeEmailModal();
@@ -2297,6 +2264,17 @@
     </script>
     
     <script src="/assets/coupon-email.js?v=1"></script>
+    <script>
+        // State and coupon-code pages select a current offer, never a URL supplied by a visitor.
+        document.addEventListener('DOMContentLoaded', () => {
+            const code = new URLSearchParams(location.hash.slice(1)).get('request');
+            if (!code) return;
+            const offer = COUPON_DATA.find(c => c.coupon_code === code || c.url === 'https://offers.greatclips.com/' + code);
+            if (!offer) return;
+            const price = typeof dealLabel === 'function' ? dealLabel(offer) : offer.price;
+            getCoupon(offer.url, price, offer.location_name, offer.city, offer.state);
+        });
+    </script>
     <!-- Email Capture Modal -->
     <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
         <!-- Backdrop -->
@@ -2315,7 +2293,7 @@
                         <span class="text-3xl">✂️</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-900">Get your free coupon</h3>
-                    <p class="text-slate-600 mt-2">Enter your email and we'll send you the coupon link instantly</p>
+                    <p class="text-slate-600 mt-2">We’ll send the coupon link directly to your inbox.</p>
                 </div>
                 
                 <!-- Form -->
@@ -2335,14 +2313,6 @@
                     </button>
                 </form>
                 
-                <!-- Skip option -->
-                <button 
-                    onclick="skipEmail()" 
-                    class="w-full mt-3 text-slate-500 hover:text-slate-700 text-sm py-2 transition-colors"
-                >
-                    No thanks, just show me the coupon
-                </button>
-                
                 <!-- Trust signals -->
                 <p class="text-center text-xs text-slate-400 mt-4">
                     🔒 We’ll email your coupon and occasional deals. Unsubscribe anytime.
@@ -2355,13 +2325,9 @@
                     <span class="text-3xl">✓</span>
                 </div>
                 <h3 class="text-2xl font-bold text-slate-900 mb-2">Check your email!</h3>
-                <p id="successMessage" class="text-slate-600 mb-1">Your coupon link is on its way to:</p>
+                <p id="successMessage" class="text-slate-600 mb-1">We sent the coupon link to</p>
                 <p class="font-semibold text-purple-600 mb-4" id="successEmail"></p>
-                <button onclick="openReadyCoupon()"
-                    class="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-purple-200">
-                    Open Coupon
-                </button>
-                <p class="text-slate-500 text-xs mt-3">Didn't get it? Check your spam folder. It usually arrives within 30 seconds.</p>
+                <p class="text-slate-500 text-xs mt-3">Didn't get it? Check your spam or Promotions folder.</p>
 
             </div>
         </div>

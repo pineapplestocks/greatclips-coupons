@@ -281,25 +281,11 @@ COUPON_WIDGET_JS = """(function () {
 })();
 
 // --- email capture -------------------------------------------------------
-// Same contract as the homepage: POST to the worker, which stores the signup and
-// mails the coupon through Brevo. Skipping is still allowed so a reader who does
-// not want to hand over an address is not stranded.
+// The worker stores the signup and emails the selected coupon through Brevo.
 var gcSession = 0;
 var gcPending = null;
 var gcPendingSalon = null;
 var gcModalReady = false;
-
-// Subscribers arriving from a campaign link (?subscribed=1) already gave us
-// their email. Remember that so no visit re-gates them.
-try {
-  if (new URLSearchParams(location.search).get('subscribed') === '1') {
-    localStorage.setItem('gcd_subscribed', '1');
-  }
-} catch (e) {}
-
-function gcIsSubscriber() {
-  try { return localStorage.getItem('gcd_subscribed') === '1'; } catch (e) { return false; }
-}
 
 // Built on first use so the markup ships once in this file, not on every page.
 function gcEnsureModal() {
@@ -314,10 +300,6 @@ function gcEnsureModal() {
 }
 
 function gcOpenModal(coupon, salon) {
-  if (gcIsSubscriber()) {
-    if (coupon && coupon.url) window.open(coupon.url, '_blank', 'noopener');
-    return;
-  }
   if (!coupon || !coupon.url) return;
   gcEnsureModal();
   gcSession++;
@@ -349,17 +331,6 @@ function gcCloseModal() {
   if (btn && btn.disabled) { btn.textContent = 'Send Me the Coupon'; btn.disabled = false; }
   var modal = document.getElementById('gcEmailModal');
   if (modal) modal.classList.add('hidden');
-}
-
-function gcOpenCoupon() {
-  var url = gcPending && gcPending.url;
-  gcCloseModal();
-  if (url) window.open(url, '_blank', 'noopener');
-}
-
-function gcSkipEmail() {
-  trackCouponEmail('skip');
-  gcOpenCoupon();
 }
 
 function gcSubmitEmail(event) {
@@ -576,7 +547,7 @@ def email_modal_html() -> str:
                         <span class="text-3xl">&#9986;</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-900">Get your free coupon</h3>
-                    <p class="text-slate-600 mt-2">Enter your email and we&rsquo;ll send the coupon link instantly.</p>
+                    <p class="text-slate-600 mt-2">We’ll send the coupon link directly to your inbox.</p>
                     <p id="gcModalSalon" class="text-sm font-medium text-purple-600 mt-3"></p>
                 </div>
                 <form onsubmit="gcSubmitEmail(event)" class="space-y-4">
@@ -587,10 +558,6 @@ def email_modal_html() -> str:
                         Send Me the Coupon &#128231;
                     </button>
                 </form>
-                <button onclick="gcSkipEmail()"
-                        class="w-full mt-3 text-slate-500 hover:text-slate-700 text-sm py-2 transition-colors">
-                    No thanks, just show me the coupon
-                </button>
                 <p class="text-center text-xs text-slate-400 mt-4">
                     &#128274; We’ll email your coupon and occasional deals. Unsubscribe anytime.
                 </p>
@@ -601,13 +568,9 @@ def email_modal_html() -> str:
                     <span class="text-3xl">&#10003;</span>
                 </div>
                 <h3 class="text-2xl font-bold text-slate-900 mb-2">Check your email!</h3>
-                <p class="text-slate-600 mb-1">Your coupon link is on its way to:</p>
+                <p class="text-slate-600 mb-1">We sent the coupon link to</p>
                 <p class="font-semibold text-purple-600 mb-4" id="gcSuccessEmail"></p>
-                <button onclick="gcOpenCoupon()"
-                        class="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all">
-                    Open my coupon &rarr;
-                </button>
-                <p class="text-slate-500 text-xs mt-3">Didn&rsquo;t get it? Check your spam folder. It usually arrives within 30 seconds.</p>
+                <p class="text-slate-500 text-xs mt-3">Didn&rsquo;t get it? Check your spam or Promotions folder.</p>
 
             </div>
         </div>
@@ -1199,7 +1162,7 @@ def build_city_page(
     </main>
 {footer_html()}
     <script>window.__GC_PAGE__ = {json.dumps(page_state, separators=(",", ":"))};</script>
-    <script src="/assets/city-coupons.js?v=email-1" defer></script>
+    <script src="/assets/city-coupons.js?v=email-2" defer></script>
 </body>
 </html>
 """
