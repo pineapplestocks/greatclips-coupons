@@ -623,6 +623,15 @@ def salon_schema(salon: dict, city: dict) -> dict:
     return node
 
 
+def _history_range_short(stats: dict) -> str:
+    """'Dec 2025 to Jul 2026' from the archive period in state_history_stats.json."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})", str(stats.get("period") or ""))
+    if not m:
+        return ""
+    a, b = (datetime.strptime(x, "%Y-%m-%d") for x in m.groups())
+    return f"{a.strftime('%b %Y')} to {b.strftime('%b %Y')}"
+
+
 def price_line(state: str, stats: dict) -> tuple[str, str]:
     """Human sentence plus a short badge value for a state's recent prices."""
     entry = (stats.get("states") or {}).get(state)
@@ -638,7 +647,8 @@ def price_line(state: str, stats: dict) -> tuple[str, str]:
     if not bits:
         return ("", "Varies")
     sentence = (
-        f"Over the last six months, verified {state} Great Clips coupons ran "
+        (f"From {_history_range_short(stats)}, " if _history_range_short(stats) else "In our tracking archive, ")
+        + f"verified {state} Great Clips coupons ran "
         + " with ".join(bits)
         + "."
     )
@@ -701,7 +711,8 @@ def faq_entries(
         ),
         (
             f"What is the cheapest Great Clips haircut in {name}?",
-            (f"Recent verified coupons in {state} have gone as low as {cheapest}. "
+            ((f"From {_history_range_short(stats)}, " if _history_range_short(stats) else "In our tracking archive, ")
+             + f"verified coupons in {state} have gone as low as {cheapest}. "
              if cheapest else "")
             + f"Current offers for {name} are listed at the top of this page.",
         ),
@@ -1098,7 +1109,7 @@ def build_city_page(
     )
 
     intro_streets = ""
-    if streets:
+    if streets and count > 1:
         shown = streets[:3]
         intro_streets = " Locations include " + ", ".join(esc(s) for s in shown)
         intro_streets += f" and {len(streets) - len(shown)} more." if len(streets) > len(shown) else "."
@@ -1220,7 +1231,7 @@ def build_city_page(
         <div class="max-w-6xl mx-auto px-4">
             <div class="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-1.5 mb-4">
                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-                <span class="text-sm font-medium">Coupons checked daily</span>
+                <span class="text-sm font-medium">Coupons checked several times a day</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Great Clips Coupons in {esc(name)}, {esc(state)}</h1>
             <p class="text-lg text-white font-semibold max-w-3xl mb-3" data-opening-line>{esc(opening_line(city, cities, feed_coupons or [], national, stats))}</p>
@@ -1239,7 +1250,7 @@ def build_city_page(
             </div>
             <div class="bg-white rounded-xl p-5 text-center shadow-sm">
                 <div class="text-3xl font-bold text-purple-600">{price_badge}</div>
-                <div class="text-slate-600 text-sm mt-1">Recent {esc(state)} low</div>
+                <div class="text-slate-600 text-sm mt-1">{esc(state)} low{(' (' + esc(_history_range_short(stats).replace(' to ', '&ndash;')) + ')') if _history_range_short(stats) else ''}</div>
             </div>
             <div class="bg-white rounded-xl p-5 text-center shadow-sm">
                 <div class="text-3xl font-bold text-purple-600">{metro['salon_count']}</div>
@@ -1453,7 +1464,7 @@ def build_llms_txt(cities: dict, metros: dict, national: dict | None) -> str:
         "# GreatClipsDeal",
         "",
         "> Independent directory of verified Great Clips haircut coupons, refreshed "
-        "every six hours. Covers "
+        "several times a day. Covers "
         f"{total_salons:,} salons across {len(cities):,} US cities in "
         f"{len(states)} states, with each salon's address, phone number and hours "
         "taken from the official Great Clips salon locator.",
@@ -1520,7 +1531,7 @@ def build_llms_txt(cities: dict, metros: dict, national: dict | None) -> str:
         "",
         "- Salon addresses, phone numbers, hours and coordinates: the official "
         "Great Clips salon locator (salons.greatclips.com).",
-        "- Coupon offers: Great Clips advertising, re-checked every six hours.",
+        "- Coupon offers: Great Clips advertising, re-checked several times a day.",
         "- Location counts on this site are actual counts from the locator, not "
         "estimates.",
         "",

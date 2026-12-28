@@ -1,6 +1,6 @@
 # Great Clips Coupon Scraper & Website
 
-Automatically scrapes Great Clips coupons from Facebook Ad Library every six hours. The public greatclipsdeal.com domain serves the `greatclips-coupons` Cloudflare Worker assets; Workers Builds follows committed `docs/` updates. GitHub Pages is also deployed.
+Automatically scrapes Great Clips coupons from Facebook Ad Library several times a day (cron is every 6 hours; GitHub often delays runs). The public greatclipsdeal.com domain serves the `greatclips-coupons` Cloudflare Worker assets; Workers Builds follows committed `docs/` updates. GitHub Pages is also deployed.
 
 Automated narrated YouTube videos, thumbnails, captions, and optional uploads are
 available through `python -m video`. See [video setup and automation](video/README.md).
