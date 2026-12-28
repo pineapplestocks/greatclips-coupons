@@ -20,14 +20,30 @@ AZ = {"scope": "salon", "price": "$7.99", "state": "AZ", "location_name": "The P
 
 class OpeningLine(unittest.TestCase):
     def test_dollar_off_never_a_price(self):
-        line = g.opening_line(CITY, {"NE/omaha": CITY}, [NATIONAL])
-        self.assertNotIn("$5", line)
-        self.assertIn("no live local coupon anywhere in Nebraska", line)
+        line = g.opening_line(CITY, {"NE/omaha": CITY}, [NATIONAL], NATIONAL)
+        self.assertNotIn("$5 haircut", line)
+        self.assertNotIn("$5.00", line)
+        self.assertIn("dollar-off discount, not a haircut price", line)
+        self.assertIn("No live local coupon is posted for Omaha right now.", line)
+        self.assertTrue(line.startswith("A nationwide $5 off Great Clips offer is running now; it is a dollar-off discount"))
 
     def test_nearest_fixed_coupon(self):
-        line = g.opening_line(CITY, {"NE/omaha": CITY, "AZ/chandler": OTHER}, [NATIONAL, AZ])
-        self.assertIn("$7.99 at Great Clips The Park in Chandler, AZ", line)
-        self.assertIn("miles away", line)
+        line = g.opening_line(CITY, {"NE/omaha": CITY, "AZ/chandler": OTHER}, [NATIONAL, AZ], NATIONAL)
+        # Chandler is far from Omaha (> 50 mi): mentioned briefly, not led with.
+        self.assertIn("nearest live fixed-price coupon is in Chandler, AZ", line)
+        self.assertNotIn("$7.99", line)
+        self.assertTrue(line.startswith("A nationwide $5 off"))
+
+    def test_far_line_uses_state_history_with_period(self):
+        stats = {"period": "2025-12-30 to 2026-07-06", "states": {"NE": {"lowest_price": 8.99}}}
+        line = g.opening_line(CITY, {"NE/omaha": CITY, "AZ/chandler": OTHER}, [NATIONAL, AZ], NATIONAL, stats)
+        self.assertIn("Tracked Nebraska fixed-price coupons ran as low as $8.99 (Dec 30, 2025 to Jul 6, 2026).", line)
+
+    def test_near_coupon_still_named(self):
+        near = dict(OTHER, key="NE/lincoln", city="Lincoln", state="NE", state_name="Nebraska", lat=40.81, lng=-96.70)
+        az = dict(AZ, state="NE", city_keys=["NE/lincoln"])
+        line = g.opening_line(CITY, {"NE/omaha": CITY, "NE/lincoln": near}, [NATIONAL, az], NATIONAL, {})
+        self.assertIn("$7.99 at Great Clips The Park in Lincoln, NE", line)
 
     def test_local_coupon(self):
         line = g.opening_line(OTHER, {"AZ/chandler": OTHER}, [AZ])

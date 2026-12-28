@@ -44,7 +44,7 @@ STATE_NAMES = markets.STATE_NAMES
 
 DEFAULT_SOURCES = (
     "Salon counts, addresses and hours come from the official Great Clips salon "
-    "locator; coupon figures come from our own tracking, refreshed every six hours. "
+    "locator; coupon figures come from our own tracking, refreshed several times a day. "
     "Counts on this site are actual counts rather than estimates, and can be checked "
     'against the <a href="/salons/" class="text-purple-600 hover:underline">salon '
     "directory</a>."

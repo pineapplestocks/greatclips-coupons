@@ -788,7 +788,7 @@ def render_stats_strip(stats, formatted_date):
 {tiles_html}
                         </div>
                         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-                            Every six hours our system scans Great Clips' official Facebook advertising and indexes each live
+                            Several times a day our system scans Great Clips' official Facebook advertising and indexes each live
                             coupon it finds — as of {escape_html(formatted_date)}, that's
                             <strong>{stats["active_count"]} active offers</strong>, {escape_html(reach_phrase)}.
                             The cheapest haircut on the board right now is
@@ -945,7 +945,7 @@ def render_deal_report(stats, scraped_dt):
                                 {escape_html(coverage_sentence)} That distribution isn't random: Great Clips coupons are funded by
                                 individual franchise owners, not corporate, so deal density follows local franchise advertising budgets and
                                 competition between salons. A state with lots of coupons this week can go quiet next month, and vice versa —
-                                which is why we re-scan every six hours instead of maintaining a static list. If your state isn't on the board
+                                which is why we re-scan several times a day instead of maintaining a static list. If your state isn't on the board
                                 today, check the <a href="/states" class="text-purple-600 hover:underline font-medium">state directory</a> or {fallback_phrase}.
                             </p>
                             <p>
@@ -1271,7 +1271,7 @@ def build_static_app_html(coupons, scraped_at):
                                 <span class="inline-block scissors-animation">✂️</span> Great Clips Coupons
                             </h1>
                             <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto">
-                                Today's working Great Clips coupons, checked every six hours
+                                Today's working Great Clips coupons, checked several times a day
                             </p>
                         </div>
                     </div>
@@ -1405,8 +1405,8 @@ def build_static_app_html(coupons, scraped_at):
                             <p class="mb-4 text-slate-300">
                                 Great Clips doesn't publish coupons in one central place. Individual franchise owners run their own
                                 promotions through Facebook advertising, which means the deals are scattered, short-lived, and easy to
-                                miss. This site exists to solve that problem: our automated system scans those official ads every six
-                                hours and organizes every live coupon by state, city, and price, so you can check one page instead of
+                                miss. This site exists to solve that problem: our automated system scans those official ads several times a
+                                day and organizes every live coupon by state, city, and price, so you can check one page instead of
                                 hoping the right ad finds you.
                             </p>
                             <p class="mb-6 text-slate-300">
@@ -1506,13 +1506,13 @@ def generate_website():
     deal_stats = compute_deal_stats(coupons, scraped_dt)
     if deal_stats['national']:
         nat_phrase = national_offer_phrase(deal_stats)
-        meta_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked every six hours from official Great Clips promotions.'
-        og_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked every six hours.'
-        twitter_desc = f'Live Great Clips coupons, including {nat_phrase} nationwide. Checked every six hours.'
+        meta_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked several times a day from official Great Clips promotions.'
+        og_desc = f'Live Great Clips coupons for {homepage_period}, including {nat_phrase} nationwide. Checked several times a day.'
+        twitter_desc = f'Live Great Clips coupons, including {nat_phrase} nationwide. Checked several times a day.'
     else:
-        meta_desc = f'Live Great Clips coupons for {homepage_period}. Checked every six hours from official Great Clips promotions.'
-        og_desc = f'Live Great Clips coupons for {homepage_period}. Checked every six hours.'
-        twitter_desc = 'Live Great Clips coupons. Checked every six hours.'
+        meta_desc = f'Live Great Clips coupons for {homepage_period}. Checked several times a day from official Great Clips promotions.'
+        og_desc = f'Live Great Clips coupons for {homepage_period}. Checked several times a day.'
+        twitter_desc = 'Live Great Clips coupons. Checked several times a day.'
     html = html.replace('{{HOMEPAGE_YEAR}}', homepage_year)
     html = html.replace('{{HOMEPAGE_PERIOD}}', homepage_period)
     html = html.replace('{{HOMEPAGE_META_DESCRIPTION}}', escape_html(meta_desc))
