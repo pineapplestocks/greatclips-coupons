@@ -1,6 +1,6 @@
 # GreatClipsDeal
 
-> Independent directory of verified Great Clips haircut coupons, refreshed every six hours. Covers 4,304 salons across 2,554 US cities in 51 states, with each salon's address, phone number and hours taken from the official Great Clips salon locator.
+> Independent directory of verified Great Clips haircut coupons, refreshed several times a day. Covers 4,304 salons across 2,554 US cities in 51 states, with each salon's address, phone number and hours taken from the official Great Clips salon locator.
 
 Not affiliated with, endorsed by, or sponsored by Great Clips, Inc.
 
@@ -57,5 +57,5 @@ One page per city at `/salons/{state}/{city}`, each listing that city's salons w
 ## Data provenance
 
 - Salon addresses, phone numbers, hours and coordinates: the official Great Clips salon locator (salons.greatclips.com).
-- Coupon offers: Great Clips advertising, re-checked every six hours.
+- Coupon offers: Great Clips advertising, re-checked several times a day.
 - Location counts on this site are actual counts from the locator, not estimates.
