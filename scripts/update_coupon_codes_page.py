@@ -208,7 +208,7 @@ def build(now: datetime | None = None) -> tuple[str, dict]:
                 <span class="bg-emerald-500 text-xs font-bold px-2 py-1 rounded-full">Updated {esc(updated)}</span>
             </div>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Great Clips Coupon Codes</h1>
-            <p class="text-xl text-white/80">Working discount codes for {esc(period)}</p>
+            <p class="text-xl text-white/80">Live Great Clips coupons for {esc(period)}</p>
         </div>
     </header>
 
