@@ -187,12 +187,21 @@ def _render_urlset(entries: list[tuple[str, str, str, str]]) -> str:
     return "\n".join(lines)
 
 
-def generate_sitemap() -> tuple[str, int, int, str]:
+def sitemap_month_slugs(now: datetime) -> list[str]:
+    """Current and next month slugs, e.g. ['january-2027', 'february-2027']."""
+    if now.month == 12:
+        nxt = (now.year + 1, 1)
+    else:
+        nxt = (now.year, now.month + 1)
+    return [f"{MONTH_NAMES[now.month - 1]}-{now.year}", f"{MONTH_NAMES[nxt[1] - 1]}-{nxt[0]}"]
+
+
+def generate_sitemap(now: datetime | None = None) -> tuple[str, int, int, str]:
     """Build trimmed sitemap-main.xml.
 
     Returns (xml, included_count, skipped_noindex_count, max_lastmod).
     """
-    now = datetime.now()
+    now = now or datetime.now()
     scraped_date, live_states, live_city_keys = _load_feed_meta()
     git_dates = _git_lastmod_map()
 
@@ -238,14 +247,8 @@ def generate_sitemap() -> tuple[str, int, int, str]:
         add(f"{SITE_URL}/{slug}", DOCS_DIR / f"{slug}.html", freq, priority, prefer_live=live)
 
     # 3. Current & next month ONLY (past & far-future excluded)
-    cur_dt = now
-    if now.month == 12:
-        nxt_year, nxt_month = now.year + 1, 1
-    else:
-        nxt_year, nxt_month = now.year, now.month + 1
-    for yr, mo, prio in ((cur_dt.year, cur_dt.month, "0.8"), (nxt_year, nxt_month, "0.8")):
-        slug = f"{MONTH_NAMES[mo - 1]}-{yr}"
-        add(f"{SITE_URL}/{slug}", DOCS_DIR / f"{slug}.html", "weekly", prio, prefer_live=True)
+    for slug in sitemap_month_slugs(now):
+        add(f"{SITE_URL}/{slug}", DOCS_DIR / f"{slug}.html", "weekly", "0.8", prefer_live=True)
 
     # 4. ALL 50 state pages
     for state in ALL_STATES:
@@ -329,9 +332,9 @@ def _write(relative_path: str, text: str) -> Path:
     return path
 
 
-def update_sitemap() -> None:
+def update_sitemap(now: datetime | None = None) -> None:
     """Write trimmed sitemap-main.xml and sitemap.xml index (no sitemap-salons.xml)."""
-    main_xml, main_count, skipped_noindex, max_lastmod = generate_sitemap()
+    main_xml, main_count, skipped_noindex, max_lastmod = generate_sitemap(now)
     _write("sitemap-main.xml", main_xml)
 
     # Remove stale sitemap-salons.xml so it is no longer served or referenced.

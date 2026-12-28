@@ -1192,7 +1192,9 @@ def build_static_app_html(coupons, scraped_at):
     deal_stats = compute_deal_stats(coupons, scraped_dt)
     stats_strip = render_stats_strip(deal_stats, formatted_date)
     deal_report = render_deal_report(deal_stats, scraped_dt)
-    browse_links = render_browse_links(scraped_dt)
+    # Month links follow the real calendar so they roll over on the 1st even if
+    # the most recent scrape is from the previous month.
+    browse_links = render_browse_links(datetime.now())
 
     universal_section = render_universal_section(universal_coupons)
     area_section = render_area_section(area_coupons)

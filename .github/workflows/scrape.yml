@@ -80,6 +80,7 @@ jobs:
           python generate_monthly_pages.py
           python scripts/ensure_static_root_files.py
           python scripts/audit_coupon_pipeline.py --report "$RUNNER_TEMP/coupon-audit.json"
+          python update_sitemap.py
 
       - name: Commit and push changes (race-safe)
         run: |

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Keep /coupon-codes in step with the live coupon board.
+"""Render /coupon-codes in full from the live coupon board.
 
-The page used to ship four hard-coded cards ($5.99, $6.99, $7.99, $8.99) that
-were not live coupons, a title frozen on "2026", and a claim that coupons are
-"valid for 14 days after you first access them" that no official page confirms
-for every coupon. This rewrites those parts from docs/data/coupons.json on every
-scrape; the rest of the page is left as it is.
+Every offer listed comes from docs/data/coupons.json (unexpired only), grouped by
+state with salon, price, expiry and link. Dollar-off offers are labelled as
+discounts, never as haircut prices. The month in the title rolls with the real
+calendar; the "Updated" date is the scrape timestamp, formatted like the
+homepage. No 14-day or other unverifiable claims.
 
 Usage: python scripts/update_coupon_codes_page.py [--check]
 """
@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import html
 import json
-import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -24,46 +23,37 @@ sys.path.insert(0, str(REPO_ROOT))
 
 import national_offer  # noqa: E402
 from coupon_validity import is_expired  # noqa: E402
+from generate_price_data_study import STATE_NAMES  # noqa: E402
 
-PAGE = REPO_ROOT / "docs" / "coupon-codes.html"
+PAGES = [REPO_ROOT / "docs" / "coupon-codes.html", REPO_ROOT / "pages" / "coupon-codes.html"]
 FEED = REPO_ROOT / "docs" / "data" / "coupons.json"
-MAX_CARDS = 6
-UNKNOWN = {"", "OTHER", "UNKNOWN", "N/A"}
-
-CARDS_RE = re.compile(
-    r'(<h2[^>]*>Current Great Clips Discount Codes</h2>\s*<div class="space-y-4 mb-8">)(.*?)(\n\s*</div>\s*\n\s*<div class="text-center">)',
-    re.S,
-)
+CTA = "Get This Coupon &rarr;"
 
 
 def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+def format_scrape_date(raw: str) -> str:
+    """Same format as the homepage's 'Updated ...' badge (generate_website.format_date)."""
+    try:
+        d = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    suffix = "th"
+    if d.day in (1, 21, 31):
+        suffix = "st"
+    elif d.day in (2, 22):
+        suffix = "nd"
+    elif d.day in (3, 23):
+        suffix = "rd"
+    return f"{d.strftime('%B')} {d.day}{suffix}, {d.year}"
+
+
 def load_coupons() -> tuple[list[dict], str]:
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     coupons = [c for c in feed.get("coupons", []) if not is_expired(c)]
     return coupons, str(feed.get("scraped_at") or "")
-
-
-def where(coupon: dict) -> str:
-    scope = coupon.get("scope")
-    if scope == "national":
-        return "Valid at participating Great Clips salons anywhere in the US"
-    if scope == "area":
-        area = (coupon.get("area_name") or coupon.get("market") or "").replace("participating ", "").strip()
-        return f"Valid at participating {area} area salons" if area else "Regional offer"
-    city = (coupon.get("city") or "").strip()
-    state = (coupon.get("state") or "").strip().upper()
-    salon = (coupon.get("location_name") or "").strip()
-    if state in UNKNOWN:
-        state = ""
-    place = ", ".join(p for p in (city, state) if p)
-    if salon and place:
-        return f"Great Clips {salon}, {place}"
-    if place:
-        return f"Great Clips in {place}"
-    return "See the official offer page for where it is valid"
 
 
 def expiry(coupon: dict) -> str:
@@ -74,125 +64,213 @@ def expiry(coupon: dict) -> str:
             return f"Expires {d.strftime('%B')} {d.day}, {d.year}"
         except ValueError:
             continue
-    return ""
+    return "No expiration date listed"
 
 
-def sort_key(coupon: dict):
-    # Nationwide first, then real haircut prices low to high, dollar-off after.
-    return (
-        0 if coupon.get("scope") == "national" else 1,
-        1 if national_offer.is_dollar_off(coupon) else 0,
-        coupon.get("price_value") or 999,
-    )
+def request_href(coupon: dict) -> str:
+    url = coupon.get("url") or ""
+    return f"/#request={esc(url.rsplit('/', 1)[-1])}" if url else "/"
 
 
-def render_cards(coupons: list[dict]) -> str:
-    if not coupons:
-        return """
-                <div class="border border-slate-200 rounded-xl p-5">
-                    <p class="text-slate-600">No live coupon is verified right now. Check the homepage for the next update.</p>
-                </div>"""
-    cards = []
-    ordered = sorted(coupons, key=sort_key)[:MAX_CARDS]
-    for i, c in enumerate(ordered):
-        label = national_offer.deal_label(c)
-        off = national_offer.is_dollar_off(c)
-        title = f"{label.upper()} A HAIRCUT" if off else f"{label} HAIRCUT"
-        if c.get("scope") == "national":
-            badge, badge_cls = "NATIONWIDE", "bg-emerald-500 text-white"
-        elif i == 0 or (len(ordered) > 1 and ordered[0].get("scope") == "national" and i == 1):
-            badge, badge_cls = "LOWEST PRICE", "bg-emerald-500 text-white"
-        else:
-            badge, badge_cls = "LIVE", "bg-purple-100 text-purple-700"
-        if national_offer.is_dollar_off(c) and c.get("scope") != "national":
-            badge = "DISCOUNT"
-        border = "border-2 border-emerald-200 bg-emerald-50" if i == 0 else "border border-slate-200"
-        exp = expiry(c)
-        exp_html = f'\n                    <p class="text-slate-500 text-xs mb-3">{esc(exp)}</p>' if exp else ""
-        url = c.get("url") or "/"
-        cards.append(f"""
-                <div class="{border} rounded-xl p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-2xl font-extrabold text-emerald-600">{esc(title)}</span>
-                        <span class="{badge_cls} text-xs font-bold px-2 py-1 rounded">{badge}</span>
-                    </div>
-                    <p class="text-slate-600 text-sm mb-3">{esc(where(c))}</p>{exp_html}
-                    <a href="/#request={esc(url.rsplit('/', 1)[-1])}" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
-                        Get This Code &rarr;
-                    </a>
-                </div>""")
-    return "\n".join(cards)
+def is_us(c: dict) -> bool:
+    return (c.get("country") or "US").upper() == "US"
 
 
-def update(text: str, now: datetime | None = None) -> str:
+def card(c: dict, title: str, where: str, badge: str) -> str:
+    return f"""
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <div class="flex items-center justify-between mb-2 gap-3">
+                            <span class="text-2xl font-extrabold text-emerald-600">{esc(title)}</span>
+                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded">{esc(badge)}</span>
+                        </div>
+                        <p class="text-slate-700 text-sm mb-1">{where}</p>
+                        <p class="text-slate-500 text-xs mb-3">{esc(expiry(c))}</p>
+                        <a href="{request_href(c)}" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors">{CTA}</a>
+                    </div>"""
+
+
+def build(now: datetime | None = None) -> tuple[str, dict]:
     now = now or datetime.now()
     period = now.strftime("%B %Y")
-    coupons, _ = load_coupons()
+    coupons, scraped_at = load_coupons()
+    updated = format_scrape_date(scraped_at)
 
-    text = re.sub(
-        r"<title>Great Clips Coupon Codes[^-<]*- Online &amp; In-Store Codes</title>"
-        r"|<title>Great Clips Coupon Codes[^<]*</title>",
-        f"<title>Great Clips Coupon Codes (Updated {period})</title>",
-        text,
-        count=1,
-    )
-    text = re.sub(
-        r"Working discount codes for (?:\d{4}|[A-Z][a-z]+ \d{4})",
-        f"Working discount codes for {period}",
-        text,
-    )
-    text = re.sub(
-        r'(<meta (?:property="og:title"|name="twitter:title") content="Great Clips Coupon Codes)[^"]*(")',
-        rf"\g<1> (Updated {period})\g<2>",
-        text,
-    )
+    national = [c for c in coupons if c.get("scope") == "national"]
+    us_fixed = [c for c in coupons if c.get("scope") != "national" and is_us(c)
+                and not national_offer.is_dollar_off(c) and c.get("price_value")]
+    us_off_local = [c for c in coupons if c.get("scope") != "national" and is_us(c)
+                    and national_offer.is_dollar_off(c)]
+    by_state: dict[str, list[dict]] = {}
+    for c in us_fixed + us_off_local:
+        st = (c.get("state") or "").upper()
+        by_state.setdefault(st, []).append(c)
 
-    # Meta descriptions: no fixed price range. When the board has US haircut
-    # prices, quote the live lowest one; otherwise make no price claim.
-    prices = [
-        c["price_value"] for c in coupons
-        if c.get("price_value") and not national_offer.is_dollar_off(c)
-        and (c.get("country") or "US") != "CA"
+    nat_html = ""
+    for c in national:
+        label = national_offer.deal_label(c)
+        nat_html += card(c, label.upper(), "Nationwide &mdash; valid at participating Great Clips salons in the US. "
+                         "<strong>This is a dollar-off discount on the salon's regular price, not a haircut price.</strong>"
+                         if national_offer.is_dollar_off(c) else "Nationwide &mdash; participating US salons.",
+                         "NATIONWIDE DISCOUNT" if national_offer.is_dollar_off(c) else "NATIONWIDE")
+
+    state_sections = []
+    for st in sorted(by_state, key=lambda s: STATE_NAMES.get(s, s)):
+        name = STATE_NAMES.get(st, st)
+        slug = name.lower().replace(" ", "-")
+        items = sorted(by_state[st], key=lambda c: (c.get("price_value") or 999, c.get("city") or ""))
+        cards = []
+        for c in items:
+            off = national_offer.is_dollar_off(c)
+            label = national_offer.deal_label(c)
+            title = f"{label.upper()} (DISCOUNT)" if off else f"{label} HAIRCUT"
+            salon = (c.get("location_name") or "").strip()
+            addr = ", ".join(x for x in ((c.get("address") or "").strip(), (c.get("city") or "").strip(), st) if x)
+            where = f"<strong>Great Clips {esc(salon)}</strong> &middot; {esc(addr)}" if salon else esc(addr)
+            cards.append(card(c, title, where, "DISCOUNT" if off else "LIVE"))
+        n = len(items)
+        state_link = f'<a href="/{slug}" class="text-purple-700 underline">{esc(name)}</a>' if st in STATE_NAMES else esc(name)
+        state_sections.append(f"""
+                <section class="mb-8" id="{esc(st.lower())}">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">{state_link} &middot; {n} live offer{'s' if n != 1 else ''}</h3>
+                    <p class="text-sm text-slate-500 mb-3"><a href="/{slug}" class="underline">More {esc(name)} Great Clips coupons &rarr;</a></p>
+                    <div class="space-y-4">{''.join(cards)}
+                    </div>
+                </section>""")
+
+    prices = sorted(c["price_value"] for c in us_fixed)
+    low = f"${prices[0]:.2f}" if prices else None
+    total = len(us_fixed) + len(us_off_local) + len(national)
+    nat_label = national_offer.deal_label(national[0]) if national else ""
+
+    desc = (f"All {total} live Great Clips coupons for {period}, grouped by state"
+            + (f", from {low} haircuts" if low else "")
+            + (f", plus a nationwide {nat_label} discount" if nat_label else "")
+            + ". Great Clips uses coupon links, not promo codes.")
+    summary = (f"As of {updated}, we list <strong>{len(us_fixed)}</strong> live US fixed-price haircut "
+               f"coupon{'s' if len(us_fixed) != 1 else ''} across <strong>{len(by_state)}</strong> "
+               f"state{'s' if len(by_state) != 1 else ''}"
+               + (f" (lowest <strong>{low}</strong>)" if low else "")
+               + (f", plus the nationwide <strong>{esc(nat_label)}</strong> discount" if nat_label else "")
+               + ".")
+
+    faqs = [
+        ("Is there a Great Clips promo code I can type in?",
+         "No. Great Clips offers come as coupon links (for example on offers.greatclips.com), not promo codes. "
+         "There is no checkout box to type a code into."),
+        ("How do I use a Great Clips coupon?",
+         "Open the coupon link, then either use it when you check in online, or show the coupon on your phone "
+         "at the salon before your haircut. Each coupon lists the salon or area where it is valid."),
+        (f"Is the nationwide {nat_label} a haircut price?" if nat_label else "Is a dollar-off offer a haircut price?",
+         "No. A dollar-off offer is a discount taken off the salon's regular price. It is not the price of the haircut."),
+        ("Do the coupons expire?",
+         "Most do. We show the expiration date printed on each offer, and remove expired offers when we refresh the list."),
+        ("Can I combine coupons?",
+         "The coupon terms we collect state the offer is not valid with any other offer and is limited to one coupon per customer."),
     ]
-    if prices:
-        low = "$" + f"{min(prices):.2f}"
-        desc = (f"Find Great Clips coupon codes for {period}. Haircut coupons from "
-                f"{low} on the live board. No promo code needed - just show the coupon!")
-        og = f"Get Great Clips coupon codes. Haircut coupons from {low} today."
-    else:
-        desc = (f"Find Great Clips coupon codes for {period}. Current haircut coupons, "
-                "updated daily. No promo code needed - just show the coupon!")
-        og = "Get Great Clips coupon codes. Current haircut coupons, updated daily."
-    text = re.sub(r'(<meta name="description" content=")[^"]*(")',
-                  lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), text, count=1)
-    text = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
-                  lambda m: m.group(1) + html.escape(og, quote=True) + m.group(2), text, count=1)
-    text = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
-                  lambda m: m.group(1) + html.escape(og, quote=True) + m.group(2), text, count=1)
+    faq_html = "".join(f'<div><h3 class="font-semibold text-slate-900 mb-2">{esc(q)}</h3><p class="text-slate-600">{esc(a)}</p></div>' for q, a in faqs)
+    faq_schema = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
 
-    def cards(match: re.Match) -> str:
-        return match.group(1) + render_cards(coupons) + match.group(3)
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-90ZQ7M4EFR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', 'G-90ZQ7M4EFR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3200720519944493">
+    <title>Great Clips Coupon Codes (Updated {esc(period)})</title>
+    <meta name="description" content="{esc(desc)}">
+    <link rel="canonical" href="https://greatclipsdeal.com/coupon-codes">
+    <meta property="og:title" content="Great Clips Coupon Codes (Updated {esc(period)})">
+    <meta property="og:description" content="{esc(desc)}">
+    <meta property="og:url" content="https://greatclipsdeal.com/coupon-codes">
+    <meta property="og:image" content="https://greatclipsdeal.com/logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/assets/tailwind.css">
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        body {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
+        .gradient-bg {{ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }}
+    </style>
+    <script type="application/ld+json">{faq_schema}</script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <header class="gradient-bg text-white py-8">
+        <div class="max-w-4xl mx-auto px-4">
+            <nav class="mb-6"><a href="/" class="text-white/80 hover:text-white">&larr; All Coupons</a></nav>
+            <div class="flex items-center gap-2 mb-4">
+                <span class="bg-emerald-500 text-xs font-bold px-2 py-1 rounded-full">Updated {esc(updated)}</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Great Clips Coupon Codes</h1>
+            <p class="text-xl text-white/80">Working discount codes for {esc(period)}</p>
+        </div>
+    </header>
 
-    text, n = CARDS_RE.subn(cards, text, count=1)
-    if not n:
-        print("  ! coupon-codes: card block not found")
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8">
+            <h2 class="font-bold text-amber-800 text-lg mb-2">Great Clips doesn't use promo codes</h2>
+            <p class="text-amber-700 mb-2">There is no code to type in. Great Clips offers come as <strong>coupon links</strong>. Open the link, then either use it when you <strong>check in online</strong>, or <strong>show the coupon on your phone at the salon</strong> before your haircut.</p>
+            <p class="text-amber-700">Most coupons are valid only at the salon or area printed on them, so check the location before you go.</p>
+        </div>
 
-    text = text.replace(
-        "Yes, most coupons are valid for 14 days after you first access them. "
-        "We show expiration dates on each coupon when available.",
-        "Yes. Each coupon has its own terms, and many print an expiration date on the "
-        "official offer page. We show that date on each coupon when it is available.",
-    )
-    return text
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">Current Great Clips Coupons</h2>
+            <p class="text-slate-600 mb-6">{summary}</p>
+            {('<h3 class="text-xl font-bold text-slate-900 mb-3">Nationwide</h3><div class="space-y-4 mb-8">' + nat_html + '</div>') if nat_html else ''}
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Coupons by state</h2>
+            {''.join(state_sections) if state_sections else '<p class="text-slate-600">No state-specific coupon is live right now.</p>'}
+            <div class="text-center mt-6">
+                <a href="/states" class="inline-block bg-gradient-to-r from-violet-600 to-purple-600 text-white font-bold py-3 px-8 rounded-xl">Browse all 50 states &rarr;</a>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">Great Clips Coupon FAQ</h2>
+            <div class="space-y-6">{faq_html}</div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center gap-6 mb-6">
+                <a href="/" class="hover:text-white">All Coupons</a>
+                <a href="/coupon-codes" class="hover:text-white">Coupon Codes</a>
+                <a href="/printable-coupons" class="hover:text-white">Printable</a>
+                <a href="/prices" class="hover:text-white">Prices</a>
+                <a href="/about" class="hover:text-white">About</a>
+            </div>
+            <p class="text-sm">&copy; {now.year} GreatClipsDeal.com &middot; Independent, not affiliated with Great Clips, Inc.</p>
+        </div>
+    </footer>
+</body>
+</html>
+"""
+    stats = {"total": total, "us_fixed": len(us_fixed), "states": len(by_state), "national": len(national)}
+    return page, stats
+
+
+def update(text: str = "", now: datetime | None = None) -> str:
+    """Backward-compatible: returns the freshly rendered page."""
+    return build(now)[0]
 
 
 def run(check: bool = False) -> bool:
-    original = PAGE.read_text(encoding="utf-8")
-    updated = update(original)
-    if updated != original and not check:
-        PAGE.write_text(updated, encoding="utf-8")
-    print(f"coupon-codes: {'changed' if updated != original else 'unchanged'}{' (check)' if check else ''}")
-    return updated != original
+    page, stats = build()
+    changed = False
+    for p in PAGES:
+        old = p.read_text(encoding="utf-8") if p.exists() else ""
+        if old != page:
+            changed = True
+            if not check:
+                p.write_text(page, encoding="utf-8")
+    print(f"coupon-codes: {'changed' if changed else 'unchanged'} {stats}{' (check)' if check else ''}")
+    return changed
 
 
 def main() -> int:

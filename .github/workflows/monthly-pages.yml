@@ -4,6 +4,8 @@ on:
   schedule:
     # Run on the 1st of every month at 2 AM Phoenix / 9 AM UTC
     - cron: '0 9 1 * *'
+    # Safety net shortly after midnight Phoenix on the 1st (07:00 UTC).
+    - cron: '15 7 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +43,10 @@ jobs:
 
       - name: Generate monthly landing pages
         run: |
+          python generate_website.py
+          python scripts/export_coupon_feed.py
+          python generate_local_pages.py
+          python scripts/inject_local_links.py
           python generate_monthly_pages.py
           python scripts/ensure_static_root_files.py
           python update_sitemap.py

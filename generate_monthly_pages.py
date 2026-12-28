@@ -56,7 +56,7 @@ def month_page_exists(year, now=None):
     January 2028, and January 2026 linking to December 2025, were both 404s.
     """
     now = now or datetime.now()
-    return now.year <= year <= now.year + 1
+    return now.year - 1 <= year <= now.year + 1
 
 # How far ahead a month page is allowed to be indexed. Beyond this there is
 # nothing true to say about a month yet, and 12 near-identical pages for next year
@@ -640,13 +640,13 @@ def generate_monthly_page(month, year, data=None, now=None):
 '''
     return html, slug
 
-def main():
+def main(now=None):
     # Create output directory
     output_path = Path(OUTPUT_DIR)
     output_path.mkdir(exist_ok=True)
     
     # Get current date
-    now = datetime.now()
+    now = now or datetime.now()
     current_year = now.year
     current_month = now.month
     
@@ -658,6 +658,16 @@ def main():
     print(f"   Data: {data.get('salons')} salons, "
           f"{data.get('coupon_count')} coupons, lowest {data.get('lowest')}")
     
+    # Previous year too: on January 1 last December must be rewritten with
+    # noindex, which only happens if its page is regenerated.
+    for month in range(1, 13):
+        html, slug = generate_monthly_page(month, current_year - 1, data, now)
+        filepath = output_path / f"{slug}.html"
+        if filepath.exists():
+            with open(filepath, 'w', encoding='utf-8') as f:
+                f.write(html)
+            print(f"✓ Regenerated {slug}.html (previous year, noindex)")
+
     # The whole current year, not only the months still ahead. Past months keep
     # picking up residual search traffic, and leaving them unregenerated is what
     # left seven pages still claiming "4,400+ participating salons".
