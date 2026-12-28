@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-28T05:09:27Z",
+ "generated_at": "2026-12-28T14:35:19Z",
  "scraped_at": "2026-12-27T22:09:08.897453",
- "total": 17,
+ "total": 14,
  "scopes": {
   "national": 1,
-  "salon": 16
+  "salon": 13
  },
  "coupons": [
   {
@@ -140,66 +140,6 @@
    "deal_label": "$7.99",
    "city_keys": [
     "AZ/chandler"
-   ]
-  },
-  {
-   "url": "https://offers.greatclips.com/OmhgQpY",
-   "coupon_code": "OmhgQpY",
-   "price": "$7.99",
-   "location_name": "Sandstone Pointe",
-   "city": "El Paso",
-   "state": "TX",
-   "address": "11100 Sean Haggerty Dr",
-   "market": "TX",
-   "expiration": "12/27/2026",
-   "last_verified": "2026-12-27",
-   "discount_type": "price",
-   "country": "US",
-   "scope": "salon",
-   "price_value": 7.99,
-   "deal_label": "$7.99",
-   "city_keys": [
-    "TX/el-paso"
-   ]
-  },
-  {
-   "url": "https://offers.greatclips.com/mQFpQ69",
-   "coupon_code": "mQFpQ69",
-   "price": "$9.99",
-   "location_name": "Harrison Food City",
-   "city": "Harrison",
-   "state": "TN",
-   "address": "8618 Tennessee Hwy 58",
-   "market": "TN",
-   "expiration": "12/27/2026",
-   "last_verified": "2026-12-27",
-   "discount_type": "price",
-   "country": "US",
-   "scope": "salon",
-   "price_value": 9.99,
-   "deal_label": "$9.99",
-   "city_keys": [
-    "TN/harrison"
-   ]
-  },
-  {
-   "url": "https://offers.greatclips.com/6CbHTJT",
-   "coupon_code": "6CbHTJT",
-   "price": "$9.99",
-   "location_name": "Clanton Walmart",
-   "city": "Clanton",
-   "state": "AL",
-   "address": "1308 Woodfin Ln",
-   "market": "AL",
-   "expiration": "12/27/2026",
-   "last_verified": "2026-12-27",
-   "discount_type": "price",
-   "country": "US",
-   "scope": "salon",
-   "price_value": 9.99,
-   "deal_label": "$9.99",
-   "city_keys": [
-    "AL/clanton"
    ]
   },
   {
