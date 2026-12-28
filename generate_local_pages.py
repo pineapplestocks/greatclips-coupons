@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 import sys
 import urllib.parse
@@ -268,8 +269,9 @@ COUPON_WIDGET_JS = """(function () {
 
       var note = document.createElement('p');
       note.className = 'text-xs text-slate-500 mt-4';
-      note.textContent = 'Showing ' + Math.min(hits.length, 8) + ' of ' + hits.length +
-        ' offers that reach ' + PAGE.cityLabel + '. Verified ' +
+      var shownN = Math.min(hits.length, 8);
+      note.textContent = (shownN === hits.length ? '' : 'Showing ' + shownN + ' of ') + hits.length +
+        (hits.length === 1 ? ' offer that reaches ' : ' offers that reach ') + PAGE.cityLabel + '. Verified ' +
         (feed.scraped_at || '').slice(0, 10) + '.';
       box.appendChild(note);
     })
@@ -651,18 +653,20 @@ def coverage_paragraph(city: dict, metro: dict, salon_count: int) -> str:
             f"Great Clips issues most of its offers by market rather than by single "
             f"salon. {esc(city['city'])} is the centre of the "
             f"<strong>{esc(metro['name'])} coupon market</strong>, which covers "
-            f"{metro['salon_count']} salons across {metro['city_count']} nearby "
-            f"communities - so a coupon advertised for this market is generally "
-            f"honoured at all {salon_count} {esc(city['city'])} locations."
+            f"{metro['salon_count']} {'salon' if metro['salon_count'] == 1 else 'salons'} across {metro['city_count']} nearby "
+            f"{'community' if metro['city_count'] == 1 else 'communities'} - so a coupon advertised for this market is generally "
+            + (f"honoured at the {esc(city['city'])} salon." if salon_count == 1
+            else f"honoured at all {salon_count} {esc(city['city'])} locations.")
         )
     return (
         f"Great Clips issues most of its offers by market rather than by single "
         f"salon, which is why a coupon may be advertised for a nearby big city and "
         f"still work here. {esc(city['city'])} sits inside the "
         f"<strong>{esc(metro['name'])} coupon market</strong> "
-        f"({metro['salon_count']} salons across {metro['city_count']} communities), "
-        f"so {esc(metro['name'])}-area offers are generally valid at the "
-        f"{salon_count} Great Clips in {esc(city['city'])}."
+        f"({metro['salon_count']} {'salon' if metro['salon_count'] == 1 else 'salons'} across {metro['city_count']} {'community' if metro['city_count'] == 1 else 'communities'}), "
+        f"so {esc(metro['name'])}-area offers are generally valid at "
+        + (f"the {esc(city['city'])} salon." if salon_count == 1
+           else f"the {salon_count} Great Clips in {esc(city['city'])}.")
     )
 
 
@@ -675,7 +679,7 @@ def faq_entries(
     zip_text = ", ".join(zips[:6]) + (" and others" if len(zips) > 6 else "")
     entry = (stats.get("states") or {}).get(state) or {}
     low = entry.get("lowest_price")
-    cheapest = f"${low:.2f}" if low is not None else "under $10"
+    cheapest = f"${low:.2f}" if low is not None else None
 
     plural = "salon" if count == 1 else "salons"
     faqs = [
@@ -697,15 +701,16 @@ def faq_entries(
         ),
         (
             f"What is the cheapest Great Clips haircut in {name}?",
-            f"Recent verified coupons in {state} have gone {cheapest} against a "
-            f"regular adult haircut of roughly $17-$23, so a coupon typically saves "
-            f"$5-$10. Current offers for {name} are listed at the top of this page.",
+            (f"Recent verified coupons in {state} have gone as low as {cheapest}. "
+             if cheapest else "")
+            + f"Current offers for {name} are listed at the top of this page.",
         ),
         (
             f"Do I need an appointment at Great Clips in {name}?",
-            f"No. All {count} {name} {plural} take walk-ins. You can also use Online "
-            f"Check-In from the salon's official page to join the waitlist before you "
-            f"leave home, which usually cuts the wait to a few minutes.",
+            ("No. The " + name + " salon takes walk-ins. " if count == 1
+             else f"No. All {count} {name} salons take walk-ins. ")
+            + "You can also use Online Check-In from the salon's official page to "
+            "join the waitlist before you leave home.",
         ),
     ]
 
@@ -718,8 +723,9 @@ def faq_entries(
                 f"Is there a nationwide Great Clips coupon that works in {name}?",
                 f"Yes. A {national_offer.coupon_phrase(national)} coupon from Great Clips is currently "
                 f"running nationwide and is valid at participating Great Clips salons "
-                f"anywhere in the United States, including all {count} {plural} in "
-                f"{name}, {state}. It is not tied to a city or market, so it applies "
+                f"anywhere in the United States, including "
+                + (f"the {name} salon" if count == 1 else f"all {count} salons in {name}, {state}")
+                + ". It is not tied to a city or market, so it applies "
                 f"here regardless of which local offers are running.",
             ),
         )
@@ -746,8 +752,7 @@ def national_section_html(offer: dict | None, city: dict) -> str:
                     <p class="text-slate-700 mb-4">
                         A <strong>{esc(phrase)} coupon</strong> from Great Clips is currently running
                         nationwide, valid at participating Great Clips salons anywhere in the United
-                        States &ndash; including all {count} {plural} in
-                        {esc(city['city'])}, {esc(city['state'])} listed below. Unlike the
+                        States &ndash; including {f"the {esc(city['city'])} salon" if count == 1 else f"all {count} salons in {esc(city['city'])}, {esc(city['state'])}"} listed below. Unlike the
                         market-specific offers, this one does not depend on your city.
                     </p>
                     <button type="button" id="gcNationalBtn"
@@ -805,7 +810,20 @@ def _exp_text(c: dict) -> str:
         return "expires " + raw
 
 
-def opening_line(city: dict, cities: dict, feed_coupons: list[dict]) -> str:
+NEAR_MILES = 50.0
+
+
+def _history_period(stats: dict) -> str:
+    raw = str(stats.get("period") or "")
+    m = re.match(r"(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})", raw)
+    if not m:
+        return ""
+    a, b = (datetime.strptime(x, "%Y-%m-%d") for x in m.groups())
+    return f"{a.strftime('%b %-d, %Y')} to {b.strftime('%b %-d, %Y')}"
+
+
+def opening_line(city: dict, cities: dict, feed_coupons: list[dict],
+                 national: dict | None = None, stats: dict | None = None) -> str:
     """One data-only sentence (or two) that is specific to this city.
 
     Built from the live feed on every run: the city's own coupon if it has one,
@@ -838,13 +856,33 @@ def opening_line(city: dict, cities: dict, feed_coupons: list[dict]) -> str:
                 d = markets.haversine_mi(city["lat"], city["lng"], other["lat"], other["lng"])
                 if best is None or d < best[0]:
                     best = (d, c, other)
-    parts = [f"No live coupon is posted for {name} right now."]
-    if best:
-        d, c, other = best
-        parts.append(f"The nearest live fixed-price coupon is ${_fixed_price(c):.2f} at Great Clips "
-                     f"{c.get('location_name') or other['city']} in {other['city']}, {other['state']}, "
-                     f"about {d:,.0f} miles away.")
     in_state = [_fixed_price(c) for c in fixed if c.get("state") == state]
+    if best is None or best[0] > NEAR_MILES:
+        # Too far to be useful: lead with the nationwide dollar-off offer and the
+        # state's tracked low, and mention the distant coupon only briefly.
+        parts = []
+        if national and national.get("price") and national_offer.is_dollar_off(national):
+            parts.append(f"A nationwide {national_offer.deal_label(national)} Great Clips offer is running "
+                         f"now; it is a dollar-off discount, not a haircut price.")
+        elif national and national.get("price"):
+            parts.append(f"A nationwide {national_offer.coupon_phrase(national)} coupon is running now.")
+        entry = ((stats or {}).get("states") or {}).get(state) or {}
+        low = entry.get("lowest_price")
+        period = _history_period(stats or {})
+        if low is not None:
+            parts.append(f"Tracked {city['state_name']} fixed-price coupons ran as low as ${low:.2f}"
+                         + (f" ({period})" if period else "") + ".")
+        parts.append(f"No live local coupon is posted for {name} right now.")
+        if best:
+            d, c, other = best
+            parts.append(f"The nearest live fixed-price coupon is in {other['city']}, {other['state']}, "
+                         f"about {d:,.0f} miles away.")
+        return " ".join(parts)
+    parts = [f"No live coupon is posted for {name} right now."]
+    d, c, other = best
+    parts.append(f"The nearest live fixed-price coupon is ${_fixed_price(c):.2f} at Great Clips "
+                 f"{c.get('location_name') or other['city']} in {other['city']}, {other['state']}, "
+                 f"about {d:,.0f} miles away.")
     if in_state:
         parts.append(f"The lowest live fixed price in {city['state_name']} is ${min(in_state):.2f}.")
     else:
@@ -952,7 +990,10 @@ def live_coupons_html(hits: list[dict], city: dict, label: str, scraped_at: str)
     shown = min(len(hits), 8)
     verified = esc((scraped_at or "")[:10])
     reach = "offer that reaches" if len(hits) == 1 else "offers that reach"
-    note = f"Showing {shown} of {len(hits)} {reach} {esc(label)}."
+    if shown == len(hits):
+        note = f"{len(hits)} {reach} {esc(label)}."
+    else:
+        note = f"Showing {shown} of {len(hits)} {reach} {esc(label)}."
     if verified:
         note += f" Verified {verified}."
     return f"""                <div class="grid gap-4 sm:grid-cols-2">
@@ -984,7 +1025,7 @@ def national_offer_schema(offer: dict | None, city: dict, canonical: str) -> dic
         "description": (
             f"Nationwide Great Clips coupon for {phrase}, valid at "
             f"participating Great Clips salons across the United States, including "
-            f"{city['salon_count']} in {city['city']}, {city['state']}."
+            + (f"the {city['city']} salon." if city['salon_count'] == 1 else f"{city['salon_count']} in {city['city']}, {city['state']}.")
         ),
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
@@ -1049,7 +1090,9 @@ def build_city_page(
         f"{'' if count == 1 else 's'} & Haircut Deals ({generated[:4]})"
     )
     description = (
-        f"Great Clips coupons for {label}: all {count} {plural} with addresses, "
+        f"Great Clips coupons for {label}: "
+        + (f"the {name} salon" if count == 1 else f"all {count} salons")
+        + " with addresses, "
         f"phone numbers and hours, plus the national, {state} and "
         f"{metro['name']}-area offers that are valid here."
     )
@@ -1180,7 +1223,7 @@ def build_city_page(
                 <span class="text-sm font-medium">Coupons checked daily</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Great Clips Coupons in {esc(name)}, {esc(state)}</h1>
-            <p class="text-lg text-white font-semibold max-w-3xl mb-3" data-opening-line>{esc(opening_line(city, cities, feed_coupons or []))}</p>
+            <p class="text-lg text-white font-semibold max-w-3xl mb-3" data-opening-line>{esc(opening_line(city, cities, feed_coupons or [], national, stats))}</p>
             <p class="text-lg text-white/85 max-w-3xl">
                 {count} Great Clips {plural} in {esc(name)}, part of the {esc(metro['name'])} coupon market.
                 Real addresses, phone numbers and hours below - plus every offer that reaches this city.
@@ -1200,11 +1243,11 @@ def build_city_page(
             </div>
             <div class="bg-white rounded-xl p-5 text-center shadow-sm">
                 <div class="text-3xl font-bold text-purple-600">{metro['salon_count']}</div>
-                <div class="text-slate-600 text-sm mt-1">Salons in market</div>
+                <div class="text-slate-600 text-sm mt-1">{'Salon' if metro['salon_count'] == 1 else 'Salons'} in market</div>
             </div>
             <div class="bg-white rounded-xl p-5 text-center shadow-sm">
                 <div class="text-3xl font-bold text-purple-600">{metro['city_count']}</div>
-                <div class="text-slate-600 text-sm mt-1">Cities in market</div>
+                <div class="text-slate-600 text-sm mt-1">{'City' if metro['city_count'] == 1 else 'Cities'} in market</div>
             </div>
         </section>
 
@@ -1224,7 +1267,7 @@ def build_city_page(
 
         <section class="bg-white rounded-2xl shadow-sm p-8 mb-10">
             <h2 class="text-2xl font-bold text-slate-900 mb-2">
-                All {count} Great Clips {plural} in {esc(name)}, {esc(state)}
+                {f"The Great Clips salon in {esc(name)}, {esc(state)}" if count == 1 else f"All {count} Great Clips salons in {esc(name)}, {esc(state)}"}
             </h2>
             <p class="text-slate-500 text-sm mb-6">
                 Source: official Great Clips salon locator.{intro_streets}

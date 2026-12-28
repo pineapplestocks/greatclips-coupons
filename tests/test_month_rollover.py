@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import generate_monthly_pages as gmp  # noqa: E402
 import generate_website as gw  # noqa: E402
+import generate_local_pages as glp  # noqa: E402
 import update_coupon_codes_page as ucc  # noqa: E402
 import update_sitemap as us  # noqa: E402
 
@@ -57,6 +58,14 @@ class MonthRollover(unittest.TestCase):
         self.assertNotIn("Working discount codes", page)
         self.assertIn("<title>Great Clips Coupon Codes (Updated January 2027)</title>", page)
         self.assertNotIn("December 2026)", page)
+
+    def test_salon_title_year_rolls(self):
+        cities, metros = glp.markets.build_all()
+        city = cities["NJ/freehold"]
+        metro = metros[city["metro_key"]]
+        for day, year in ((JAN1, "2027"), (DEC28, "2026")):
+            page = glp.build_city_page(city, metro, cities, glp.load_stats(), day.strftime("%Y-%m-%d"))
+            self.assertIn(f"Haircut Deals ({year})", page)
 
     def test_coupon_codes_rules(self):
         page, _ = ucc.build(DEC28)

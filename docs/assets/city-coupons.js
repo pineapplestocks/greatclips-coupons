@@ -158,8 +158,9 @@ var GC_MODAL_HTML = "    <div id=\"gcEmailModal\" class=\"hidden fixed inset-0 z
 
       var note = document.createElement('p');
       note.className = 'text-xs text-slate-500 mt-4';
-      note.textContent = 'Showing ' + Math.min(hits.length, 8) + ' of ' + hits.length +
-        ' offers that reach ' + PAGE.cityLabel + '. Verified ' +
+      var shownN = Math.min(hits.length, 8);
+      note.textContent = (shownN === hits.length ? '' : 'Showing ' + shownN + ' of ') + hits.length +
+        (hits.length === 1 ? ' offer that reaches ' : ' offers that reach ') + PAGE.cityLabel + '. Verified ' +
         (feed.scraped_at || '').slice(0, 10) + '.';
       box.appendChild(note);
     })
