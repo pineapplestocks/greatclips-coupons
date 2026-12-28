@@ -14,6 +14,9 @@ on:
   schedule:
     # Run every 6 hours
     - cron: '0 */6 * * *'
+    # GitHub often delays or drops scheduled runs; this extra run lands just after
+    # midnight Phoenix so offers that expired yesterday leave every page promptly.
+    - cron: '30 7 * * *'
   workflow_dispatch:  # Allow manual trigger
 
 jobs:
@@ -76,7 +79,7 @@ jobs:
       - name: Refresh local links, months and duplicate pages
         run: |
           python scripts/inject_local_links.py
-          python scripts/generate_blog_posts.py --study-only
+          python scripts/generate_blog_posts.py --study-only  # data study + prices guide + blog index
           python generate_monthly_pages.py
           python scripts/ensure_static_root_files.py
           python scripts/audit_coupon_pipeline.py --report "$RUNNER_TEMP/coupon-audit.json"
@@ -115,7 +118,7 @@ jobs:
             python scripts/export_coupon_feed.py
             python generate_local_pages.py
             python scripts/inject_local_links.py
-            python scripts/generate_blog_posts.py --study-only
+            python scripts/generate_blog_posts.py --study-only  # data study + prices guide + blog index
             python generate_monthly_pages.py
             python scripts/ensure_static_root_files.py
             python scripts/audit_coupon_pipeline.py --report "$RUNNER_TEMP/coupon-audit.json"

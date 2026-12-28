@@ -53,7 +53,8 @@ class MonthRollover(unittest.TestCase):
 
     def test_coupon_codes_title(self):
         page, _ = ucc.build(JAN1)
-        self.assertIn("Working discount codes for January 2027", page)
+        self.assertIn("Live Great Clips coupons for January 2027", page)
+        self.assertNotIn("Working discount codes", page)
         self.assertIn("<title>Great Clips Coupon Codes (Updated January 2027)</title>", page)
         self.assertNotIn("December 2026)", page)
 

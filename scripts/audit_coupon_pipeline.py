@@ -51,6 +51,17 @@ def audit(root=ROOT):
         errors.append("Feed total is incorrect")
     if feed.get("scraped_at") != source.get("scraped_at"):
         errors.append("Feed scan timestamp does not match source")
+    # Live-count pages must agree with the published feed (stale counts once
+    # shipped "17 live offers" after 3 offers had expired).
+    live = len(feed.get("coupons", []))
+    for rel, pat in (("docs/blog/great-clips-coupon-prices-data-study.html", r"(\d+) live offers"),
+                     ("docs/blog/great-clips-prices-2026.html", r"(\d+) active offers"),
+                     ("docs/coupon-codes.html", r"All (\d+) live Great Clips coupons")):
+        page = root/rel
+        if page.exists():
+            counts = {int(n) for n in re.findall(pat, page.read_text(encoding="utf-8"))}
+            if counts and counts != {live}:
+                errors.append(f"{rel}: live count {sorted(counts)} != feed {live}")
     sw = (root/"docs/sw.js").read_text(encoding="utf-8")
     if "INDEX_SOURCE" in sw or "raw.githubusercontent.com" in sw:
         errors.append("Legacy service-worker navigation proxy is still enabled")
