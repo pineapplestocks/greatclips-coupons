@@ -767,6 +767,89 @@ def national_section_html(offer: dict | None, city: dict) -> str:
 
 
 INDEX_SALON_THRESHOLD = 10
+ALLOWLIST_FILE = REPO_ROOT / "data" / "salon_indexable_allowlist.json"
+
+
+def load_index_allowlist(path: Path = ALLOWLIST_FILE) -> set[str]:
+    """City keys like 'NE/omaha' that stay indexable regardless of size."""
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    keys = set()
+    for url in data.get("urls", []):
+        parts = url.strip("/").split("/")
+        if len(parts) == 3 and parts[0] == "salons":
+            keys.add(f"{parts[1].upper()}/{parts[2]}")
+    return keys
+
+
+INDEX_ALLOWLIST: set[str] = load_index_allowlist()
+
+
+def _fixed_price(c: dict) -> float | None:
+    if national_offer.is_dollar_off(c):
+        return None
+    try:
+        return float(str(c.get("price", "")).replace("$", "").replace(",", ""))
+    except ValueError:
+        return None
+
+
+def _exp_text(c: dict) -> str:
+    raw = str(c.get("expiration") or "").strip()
+    if not raw or raw.upper() == "N/A":
+        return "no expiration date listed"
+    try:
+        return "expires " + datetime.strptime(raw, "%m/%d/%Y").strftime("%b %-d, %Y")
+    except ValueError:
+        return "expires " + raw
+
+
+def opening_line(city: dict, cities: dict, feed_coupons: list[dict]) -> str:
+    """One data-only sentence (or two) that is specific to this city.
+
+    Built from the live feed on every run: the city's own coupon if it has one,
+    otherwise the nearest live fixed-price coupon and the state's lowest live
+    fixed price. Dollar-off offers are never presented as a price.
+    """
+    name, state = city["city"], city["state"]
+    fixed = [c for c in (feed_coupons or []) if c.get("scope") != "national" and _fixed_price(c) is not None]
+    here = sorted((c for c in fixed if city["key"] in (c.get("city_keys") or [])), key=_fixed_price)
+    if here:
+        c = here[0]
+        line = (f"Live coupon in {name}: a ${_fixed_price(c):.2f} haircut at Great Clips "
+                f"{c.get('location_name') or name} ({_exp_text(c)}).")
+        if len(here) > 1:
+            line += f" {len(here)} live coupons cover {name} in total."
+        return line
+    reach = [c for c in coupons_for_city(fixed, city) if _fixed_price(c) is not None]
+    if reach:
+        c = min(reach, key=_fixed_price)
+        return (f"No salon-specific coupon is posted for {name}, but a live "
+                f"{c.get('location_name') or state} coupon reaches it: ${_fixed_price(c):.2f} "
+                f"({_exp_text(c)}).")
+    best = None
+    if city.get("lat") is not None and city.get("lng") is not None:
+        for c in fixed:
+            for key in c.get("city_keys") or []:
+                other = cities.get(key)
+                if not other or other.get("lat") is None:
+                    continue
+                d = markets.haversine_mi(city["lat"], city["lng"], other["lat"], other["lng"])
+                if best is None or d < best[0]:
+                    best = (d, c, other)
+    parts = [f"No live coupon is posted for {name} right now."]
+    if best:
+        d, c, other = best
+        parts.append(f"The nearest live fixed-price coupon is ${_fixed_price(c):.2f} at Great Clips "
+                     f"{c.get('location_name') or other['city']} in {other['city']}, {other['state']}, "
+                     f"about {d:,.0f} miles away.")
+    in_state = [_fixed_price(c) for c in fixed if c.get("state") == state]
+    if in_state:
+        parts.append(f"The lowest live fixed price in {city['state_name']} is ${min(in_state):.2f}.")
+    else:
+        parts.append(f"There is no live local coupon anywhere in {city['state_name']} today.")
+    return " ".join(parts)
 
 
 def has_direct_city_coupon(feed_coupons: list[dict], city: dict) -> bool:
@@ -1038,7 +1121,11 @@ def build_city_page(
     if offer_schema:
         schema_nodes.insert(1, offer_schema)
 
-    is_indexable = (count >= INDEX_SALON_THRESHOLD) or has_direct_city_coupon(feed_coupons or [], city)
+    is_indexable = (
+        count >= INDEX_SALON_THRESHOLD
+        or has_direct_city_coupon(feed_coupons or [], city)
+        or f"{state}/{slug}" in INDEX_ALLOWLIST
+    )
     robots_meta = "" if is_indexable else '    <meta name="robots" content="noindex, follow">\n'
     extra_head = robots_meta + "".join(
         '    <script type="application/ld+json">\n'
@@ -1093,6 +1180,7 @@ def build_city_page(
                 <span class="text-sm font-medium">Coupons checked daily</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Great Clips Coupons in {esc(name)}, {esc(state)}</h1>
+            <p class="text-lg text-white font-semibold max-w-3xl mb-3" data-opening-line>{esc(opening_line(city, cities, feed_coupons or []))}</p>
             <p class="text-lg text-white/85 max-w-3xl">
                 {count} Great Clips {plural} in {esc(name)}, part of the {esc(metro['name'])} coupon market.
                 Real addresses, phone numbers and hours below - plus every offer that reaches this city.

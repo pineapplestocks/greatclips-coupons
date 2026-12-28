@@ -304,6 +304,16 @@ def generate_sitemap(now: datetime | None = None) -> tuple[str, int, int, str]:
                 prefer_live=(city_key in live_city_keys),
             )
 
+    # Traffic-earned salon pages (data/salon_indexable_allowlist.json, also read
+    # by generate_local_pages.py) must be listed; fail loudly if one is missing.
+    allow_file = Path(__file__).resolve().parent / "data" / "salon_indexable_allowlist.json"
+    if allow_file.exists():
+        listed = {e[0] for e in entries}
+        missing = [u for u in json.loads(allow_file.read_text(encoding="utf-8")).get("urls", [])
+                   if f"{SITE_URL}{u}" not in listed]
+        if missing:
+            raise SystemExit(f"Allow-listed salon pages missing from sitemap (still noindex?): {missing[:5]}")
+
     max_lastmod = max((e[1] for e in entries), default=(scraped_date or now.strftime("%Y-%m-%d")))
     xml = _render_urlset(entries)
     return xml, len(entries), skipped_noindex, max_lastmod
