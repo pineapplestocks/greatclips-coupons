@@ -198,7 +198,7 @@
         "name": "Great Clips Coupons Directory",
         "description": "Daily updated directory of Great Clips coupons, haircut deals, state pages, and city coupon pages.",
         "url": "https://greatclipsdeal.com/",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "isPartOf": {
             "@id": "https://greatclipsdeal.com/#website"
         },
@@ -208,7 +208,7 @@
         "mainEntity": {
             "@type": "ItemList",
             "name": "Current Great Clips coupon offers",
-            "numberOfItems": "14"
+            "numberOfItems": "15"
         }
     }
     </script>
@@ -222,7 +222,7 @@
         "name": "Great Clips Coupons FAQ",
         "description": "Answers to common questions about finding, using, and saving with Great Clips coupons.",
         "url": "https://greatclipsdeal.com/",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "isPartOf": {
             "@id": "https://greatclipsdeal.com/#website"
         },
@@ -393,20 +393,20 @@
             {
                         "@type": "ListItem",
                         "position": 8,
+                        "name": "Great Clips $9.99 Haircut Coupon - Elgin, TX",
+                        "url": "https://offers.greatclips.com/dWcBLf5"
+            },
+            {
+                        "@type": "ListItem",
+                        "position": 9,
                         "name": "Great Clips $10.99 Haircut Coupon - Boardman, OH",
                         "url": "https://offers.greatclips.com/Uc4JXAU"
             },
             {
                         "@type": "ListItem",
-                        "position": 9,
+                        "position": 10,
                         "name": "Great Clips $11.99 Haircut Coupon - Tracy, CA",
                         "url": "https://offers.greatclips.com/QfRbxmA"
-            },
-            {
-                        "@type": "ListItem",
-                        "position": 10,
-                        "name": "Great Clips $12.99 Haircut Coupon - Livermore, CA",
-                        "url": "https://offers.greatclips.com/BPxNfhv"
             },
             {
                         "@type": "ListItem",
@@ -466,7 +466,7 @@
                         <div class="text-center">
                             <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 mb-4 updated-badge-glow">
                                 <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shadow-lg shadow-emerald-400/50"></span>
-                                <span class="text-white text-sm font-medium">Updated December 29th, 2026</span>
+                                <span class="text-white text-sm font-medium">Updated December 30th, 2026</span>
                             </div>
                             <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">
                                 <span class="inline-block scissors-animation">✂️</span> Great Clips Coupons
@@ -547,7 +547,7 @@
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
 
                             <div class="text-center">
-                                <p class="text-2xl md:text-3xl font-extrabold text-purple-700">14</p>
+                                <p class="text-2xl md:text-3xl font-extrabold text-purple-700">15</p>
                                 <p class="text-xs md:text-sm text-slate-500 font-medium">active coupons</p>
                             </div>
         
@@ -569,8 +569,8 @@
                         </div>
                         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
                             Several times a day our system scans Great Clips' official Facebook advertising and indexes each live
-                            coupon it finds — as of December 29th, 2026, that's
-                            <strong>14 active offers</strong>, one of them valid at participating salons in all 50 states and the rest concentrated in 4 states.
+                            coupon it finds — as of December 30th, 2026, that's
+                            <strong>15 active offers</strong>, one of them valid at participating salons in all 50 states and the rest concentrated in 5 states.
                             The cheapest haircut on the board right now is
                             <strong>$7.99</strong> in Glendale, AZ.
                             Every card links straight to the official offer page on offers.greatclips.com — no codes to type and
@@ -603,7 +603,7 @@
                             <select id="stateFilter" aria-label="Filter by state" onchange="renderResults(); syncStateNav()"
                                 class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none appearance-none cursor-pointer">
                                 <option value="">All States</option>
-<option value="AZ">AZ</option><option value="CA">CA</option><option value="OH">OH</option><option value="VA">VA</option>
+<option value="AZ">AZ</option><option value="CA">CA</option><option value="OH">OH</option><option value="TX">TX</option><option value="VA">VA</option>
                             </select>
                             <label for="maxPrice" class="sr-only">Maximum price</label>
                             <select id="maxPrice" aria-label="Maximum price" onchange="renderResults()"
@@ -649,6 +649,12 @@
                                         OH
                                     </button>
         
+                                    <button type="button" data-state="TX" aria-pressed="false"
+                                            onclick="jumpToState('TX')"
+                                            class="px-3 py-1.5 text-sm bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-700 rounded-lg transition-colors font-medium cursor-pointer">
+                                        TX
+                                    </button>
+        
                                     <button type="button" data-state="VA" aria-pressed="false"
                                             onclick="jumpToState('VA')"
                                             class="px-3 py-1.5 text-sm bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-700 rounded-lg transition-colors font-medium cursor-pointer">
@@ -663,7 +669,7 @@
                 <section class="max-w-7xl mx-auto px-4 pb-12">
                     <div class="flex items-center justify-between mb-6">
                         <p id="resultsCount" class="text-slate-600">
-                            <span class="font-semibold text-slate-900">13</span> local coupons
+                            <span class="font-semibold text-slate-900">14</span> local coupons
                         </p>
                     </div>
 
@@ -932,6 +938,43 @@
                                     </div>
                                 </div>
     
+                                <div class="mb-10" id="state-TX">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <h2 class="text-2xl font-bold text-slate-900">TX</h2>
+                                        <span class="bg-purple-100 text-purple-700 text-sm font-medium px-3 py-1 rounded-full">1 coupon</span>
+                                    </div>
+                                    <div class="bg-white rounded-2xl shadow-md shadow-slate-200/50 border border-slate-100 overflow-x-auto">
+                                        <table class="w-full text-left min-w-[36rem]">
+                                            <thead>
+                                                <tr class="text-xs uppercase tracking-wide text-slate-600 border-b border-slate-100">
+                                                    <th scope="col" class="py-2.5 pl-4 pr-3 font-semibold">Price</th>
+                                                    <th scope="col" class="py-2.5 pr-3 font-semibold">Salon address</th>
+                                                    <th scope="col" class="py-2.5 pr-3 font-semibold">City</th>
+                                                    <th scope="col" class="py-2.5 pr-3 font-semibold hidden sm:table-cell">Expires</th>
+                                                    <th scope="col" class="py-2.5 pr-4 font-semibold text-right">Coupon</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                            <tr class="border-b border-slate-100 hover:bg-purple-50/40">
+                                                <td class="py-2.5 pl-4 pr-3 whitespace-nowrap">
+                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-bold bg-amber-700 text-white">$9.99</span>
+                                                </td>
+                                                <td class="py-2.5 pr-3 text-slate-900">1342 W Highway 290</td>
+                                                <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">Elgin, TX</td>
+                                                <td class="py-2.5 pr-3 text-slate-400 text-sm whitespace-nowrap hidden sm:table-cell">01/07/2027</td>
+                                                <td class="py-2.5 pr-4 text-right whitespace-nowrap">
+                                                    <button onclick='getCoupon(&quot;https://offers.greatclips.com/dWcBLf5&quot;, &quot;$9.99&quot;, &quot;Frontier Crossing&quot;, &quot;Elgin&quot;, &quot;TX&quot;)'
+                                                        class="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-sm font-semibold py-2 px-4 rounded-lg transition-all cursor-pointer">
+                                                        Get Coupon
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                                </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+    
                                 <div class="mb-10" id="state-VA">
                                     <div class="flex items-center gap-3 mb-4">
                                         <h2 class="text-2xl font-bold text-slate-900">VA</h2>
@@ -976,30 +1019,30 @@
                 <section class="max-w-4xl mx-auto px-4 pb-12">
                     <article class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10">
                         <p class="text-sm font-semibold text-purple-600 uppercase tracking-wide mb-2">Daily analysis</p>
-                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6">Great Clips Deal Report — December 29, 2026</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6">Great Clips Deal Report — December 30, 2026</h2>
 
                         <div class="prose-slate space-y-4 text-slate-600 leading-relaxed">
                             <p>
-                                Our latest scan indexed <strong class="text-slate-900">13 single-salon offers</strong> across 4 states, plus a $5 off nationwide offer good in all 50.
+                                Our latest scan indexed <strong class="text-slate-900">14 single-salon offers</strong> across 5 states, plus a $5 off nationwide offer good in all 50.
                                 The lowest price on the board is $7.99, currently offered at 6 locations, including Arrowhead Marketplace in Glendale, AZ. A $5 off coupon is also running nationwide, valid at participating salons anywhere in the US; that is a discount off the regular price, not a $5 haircut. The typical (median) local coupon today is
                                 <strong class="text-slate-900">$10.99</strong>, with prices running as high as
                                 $17.99 in higher-cost metro areas —
-                                6 of today's coupons get you a haircut for under $10.
+                                7 of today's coupons get you a haircut for under $10.
                             </p>
                             <p>
-                                Arizona leads the board with 6 active coupons, followed by California (5), Ohio (1). That distribution isn't random: Great Clips coupons are funded by
+                                Arizona leads the board with 6 active coupons, followed by California (5), Texas (1). That distribution isn't random: Great Clips coupons are funded by
                                 individual franchise owners, not corporate, so deal density follows local franchise advertising budgets and
                                 competition between salons. A state with lots of coupons this week can go quiet next month, and vice versa —
                                 which is why we re-scan several times a day instead of maintaining a static list. If your state isn't on the board
                                 today, check the <a href="/states" class="text-purple-600 hover:underline font-medium">state directory</a> or check the nationwide offer above.
                             </p>
                             <p>
-                                <strong>8 of today's coupons expire within the next seven days.</strong> If one of them matches your salon, plan your visit this week — once a franchise promotion ends, there is no guarantee the next one will match the price. In our experience tracking these promotions, most franchise offers run for roughly two weeks
+                                <strong>7 of today's coupons expire within the next seven days.</strong> If one of them matches your salon, plan your visit this week — once a franchise promotion ends, there is no guarantee the next one will match the price. In our experience tracking these promotions, most franchise offers run for roughly two weeks
                                 from the day they first appear, and the lowest-priced offers tend to be replaced quickly.
                             </p>
                             <p class="text-sm text-slate-500 border-t border-slate-100 pt-4">
                                 <strong class="text-slate-600">Methodology:</strong> every figure above is computed from our live dataset —
-                                14 offers were re-verified on December 29.
+                                15 offers were re-verified on December 30.
                                 Coupons are collected exclusively from Great Clips' official Facebook advertising and link directly to
                                 offers.greatclips.com. We don't create, modify, or exaggerate offers.
                                 Full process: <a href="/how-we-verify-coupons" class="text-purple-700 underline hover:text-purple-900">how we verify coupons</a> ·
@@ -1138,7 +1181,7 @@
 
     <script>
         // Coupon data will be injected here by generate_website.py
-        const COUPON_DATA = [{"url":"https://offers.greatclips.com/wc38aOZ","coupon_code":"wc38aOZ","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/16207/50707-002-1200x600-US-Sparkfly-1off-10off5.jpg","location_name":"participating US Area","state":"AREA","area_name":"participating US","price":"$5 off","market":"US","expiration":null,"last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":"Valid at participating US locations","added_date":"2026-12-07","last_seen":"2026-12-29","discount_type":"off"},{"url":"https://offers.greatclips.com/sVxQOFV","coupon_code":"sVxQOFV","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-24","discount_type":"price","location_name":"Arrowhead Marketplace","address":"7942 W Bell Rd","city":"Glendale","country":"US"},{"url":"https://offers.greatclips.com/9rnpzFR","coupon_code":"9rnpzFR","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-24","discount_type":"price","location_name":"Gateway Pavillions","address":"10030 W McDowell Rd","city":"Avondale","country":"US"},{"url":"https://offers.greatclips.com/59CBSru","coupon_code":"59CBSru","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Village Grove at Verrado","address":"19580 W Indian School Road","city":"Buckeye","country":"US"},{"url":"https://offers.greatclips.com/7H6SDWl","coupon_code":"7H6SDWl","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-21","discount_type":"price","location_name":"The Park","address":"1245 W Chandler Blvd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/gtxjbGj","coupon_code":"gtxjbGj","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-20","discount_type":"price","location_name":"Fry's Anderson Springs","address":"1960 W Ray Rd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/mJ8Q92q","coupon_code":"mJ8Q92q","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-15","discount_type":"price","location_name":"Chandler Village Center","address":"3415 W Frye Rd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/Uc4JXAU","coupon_code":"Uc4JXAU","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8462/50707-002-1200x600-10.99.jpg","state":"OH","price":"$10.99","market":"OH","expiration":"12/30/2026","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-15","last_seen":"2026-12-23","discount_type":"price","location_name":"Presidential Square","address":"813 Boardman Poland Rd","city":"Boardman","country":"US"},{"url":"https://offers.greatclips.com/QfRbxmA","coupon_code":"QfRbxmA","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8465/50707-002-1200x600-11.99.jpg","state":"CA","price":"$11.99","discount_type":"price","expiration":"01/08/2027","location_name":"Village Center","address":"2050 Ellis Town Dr","city":"Tracy","country":"US","market":"CA","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-28","last_seen":"2026-12-29"},{"url":"https://offers.greatclips.com/BPxNfhv","coupon_code":"BPxNfhv","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8466/50707-002-1200x600-12.99.jpg","state":"CA","price":"$12.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Lowe's Livermore","address":"4227 1st St","city":"Livermore","country":"US"},{"url":"https://offers.greatclips.com/ZC24btB","coupon_code":"ZC24btB","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8466/50707-002-1200x600-12.99.jpg","state":"CA","price":"$12.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Shops at Waterford","address":"4550 Tassajara Rd","city":"Dublin","country":"US"},{"url":"https://offers.greatclips.com/wtf21Tj","coupon_code":"wtf21Tj","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8475/50707-002-1200x600-16.99.jpg","state":"VA","price":"$16.99","market":"VA","expiration":"01/03/2027","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Shops at County Center","address":"12797 Galveston CT","city":"Manassas","country":"US"},{"url":"https://offers.greatclips.com/PywFnTc","coupon_code":"PywFnTc","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8478/50707-002-1200x600-17.99.jpg","state":"CA","price":"$17.99","market":"CA","expiration":"01/23/2027","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-29","discount_type":"price","location_name":"Whitney Ranch","address":"920 University Ave","city":"Rocklin","country":"US"},{"url":"https://offers.greatclips.com/Og4y0Bf","coupon_code":"Og4y0Bf","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8477/50707-002-1200x600-17.99.jpg","state":"CA","price":"$17.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-29","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-29","discount_type":"price","location_name":"Eden Shores","address":"28525 Hesperian Blvd","city":"Hayward","country":"US"}];
+        const COUPON_DATA = [{"url":"https://offers.greatclips.com/wc38aOZ","coupon_code":"wc38aOZ","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/16207/50707-002-1200x600-US-Sparkfly-1off-10off5.jpg","location_name":"participating US Area","state":"AREA","area_name":"participating US","price":"$5 off","market":"US","expiration":null,"last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":"Valid at participating US locations","added_date":"2026-12-07","last_seen":"2026-12-30","discount_type":"off"},{"url":"https://offers.greatclips.com/sVxQOFV","coupon_code":"sVxQOFV","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-24","discount_type":"price","location_name":"Arrowhead Marketplace","address":"7942 W Bell Rd","city":"Glendale","country":"US"},{"url":"https://offers.greatclips.com/9rnpzFR","coupon_code":"9rnpzFR","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-24","discount_type":"price","location_name":"Gateway Pavillions","address":"10030 W McDowell Rd","city":"Avondale","country":"US"},{"url":"https://offers.greatclips.com/59CBSru","coupon_code":"59CBSru","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Village Grove at Verrado","address":"19580 W Indian School Road","city":"Buckeye","country":"US"},{"url":"https://offers.greatclips.com/7H6SDWl","coupon_code":"7H6SDWl","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-21","discount_type":"price","location_name":"The Park","address":"1245 W Chandler Blvd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/gtxjbGj","coupon_code":"gtxjbGj","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-20","discount_type":"price","location_name":"Fry's Anderson Springs","address":"1960 W Ray Rd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/mJ8Q92q","coupon_code":"mJ8Q92q","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8456/50707-002-1200x600-7.99.jpg","state":"AZ","price":"$7.99","market":"AZ","expiration":"12/31/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-15","discount_type":"price","location_name":"Chandler Village Center","address":"3415 W Frye Rd","city":"Chandler","country":"US"},{"url":"https://offers.greatclips.com/dWcBLf5","coupon_code":"dWcBLf5","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8460/50707-002-1200x600-9.99.jpg","state":"TX","price":"$9.99","discount_type":"price","expiration":"01/07/2027","location_name":"Frontier Crossing","address":"1342 W Highway 290","city":"Elgin","country":"US","market":"TX","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-30","last_seen":"2026-12-30"},{"url":"https://offers.greatclips.com/Uc4JXAU","coupon_code":"Uc4JXAU","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8462/50707-002-1200x600-10.99.jpg","state":"OH","price":"$10.99","market":"OH","expiration":"12/30/2026","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-15","last_seen":"2026-12-23","discount_type":"price","location_name":"Presidential Square","address":"813 Boardman Poland Rd","city":"Boardman","country":"US"},{"url":"https://offers.greatclips.com/QfRbxmA","coupon_code":"QfRbxmA","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8465/50707-002-1200x600-11.99.jpg","state":"CA","price":"$11.99","discount_type":"price","expiration":"01/08/2027","location_name":"Village Center","address":"2050 Ellis Town Dr","city":"Tracy","country":"US","market":"CA","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-28","last_seen":"2026-12-30"},{"url":"https://offers.greatclips.com/BPxNfhv","coupon_code":"BPxNfhv","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8466/50707-002-1200x600-12.99.jpg","state":"CA","price":"$12.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Lowe's Livermore","address":"4227 1st St","city":"Livermore","country":"US"},{"url":"https://offers.greatclips.com/ZC24btB","coupon_code":"ZC24btB","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8466/50707-002-1200x600-12.99.jpg","state":"CA","price":"$12.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Shops at Waterford","address":"4550 Tassajara Rd","city":"Dublin","country":"US"},{"url":"https://offers.greatclips.com/wtf21Tj","coupon_code":"wtf21Tj","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8475/50707-002-1200x600-16.99.jpg","state":"VA","price":"$16.99","market":"VA","expiration":"01/03/2027","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-05","discount_type":"price","location_name":"Shops at County Center","address":"12797 Galveston CT","city":"Manassas","country":"US"},{"url":"https://offers.greatclips.com/PywFnTc","coupon_code":"PywFnTc","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8478/50707-002-1200x600-17.99.jpg","state":"CA","price":"$17.99","market":"CA","expiration":"01/23/2027","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-04","last_seen":"2026-12-30","discount_type":"price","location_name":"Whitney Ranch","address":"920 University Ave","city":"Rocklin","country":"US"},{"url":"https://offers.greatclips.com/Og4y0Bf","coupon_code":"Og4y0Bf","image_url":"https://5cfac31ce2fbf02462a3-5c2a4595f00d000c62f38115ac0c4e4e.ssl.cf1.rackcdn.com/uploads_production/promotion_images/file/8477/50707-002-1200x600-17.99.jpg","state":"CA","price":"$17.99","market":"CA","expiration":"01/08/2027","last_verified":"2026-12-30","source":"facebook_ad_library","participating_location_note":null,"added_date":"2026-12-05","last_seen":"2026-12-30","discount_type":"price","location_name":"Eden Shores","address":"28525 Hesperian Blvd","city":"Hayward","country":"US"}];
         // Expire dated offers at the end of the visitor's local calendar day.
         function isCurrentCoupon(coupon) {
             const raw = String(coupon.expiration || '').trim();
@@ -1154,7 +1197,7 @@
         const currentCoupons = COUPON_DATA.filter(isCurrentCoupon);
         const removedExpiredCoupons = currentCoupons.length !== COUPON_DATA.length;
         COUPON_DATA.splice(0, COUPON_DATA.length, ...currentCoupons);
-        const LAST_UPDATED = "2026-12-29T22:22:00.479654";
+        const LAST_UPDATED = "2026-12-30T06:48:02.538904";
 
         // Format date like "December 31st, 2026"
         function formatDate(dateStr) {
