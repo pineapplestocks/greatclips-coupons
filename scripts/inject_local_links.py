@@ -114,8 +114,8 @@ def national_block(
         "name": f"Great Clips {phrase} coupon (nationwide)",
         "description": (
             f"Nationwide Great Clips coupon for {phrase}, valid at "
-            f"participating Great Clips salons across the United States, "
-            f"including {salon_count} in {reach}."
+            f"participating Great Clips salons across the United States; "
+            f"confirm participation at the salon."
         ),
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
@@ -143,9 +143,8 @@ def national_block(
                     </h2>
                     <p class="text-slate-700 mb-4">
                         A <strong>{esc(phrase)} coupon</strong> from Great Clips is currently running
-                        nationwide, valid at participating Great Clips salons anywhere in the United
-                        States &ndash; including all {salon_count} {plural} in {esc(reach)}. Unlike the
-                        market-specific offers below, this one does not depend on where you are.
+                        nationwide, valid at participating Great Clips salons in the United
+                        States. It is not limited to a single city or market.
                     </p>
                     <a href="/" class="inline-block bg-gradient-to-r from-emerald-600 to-teal-600
                               hover:from-emerald-700 hover:to-teal-700 text-white font-semibold
@@ -321,10 +320,9 @@ def faq_answer(offer: dict, salon_count: int, reach: str) -> str:
     plural = "salon" if salon_count == 1 else "salons"
     return (
         f"Yes. A {phrase} coupon from Great Clips is currently running nationwide "
-        f"and is valid at participating Great Clips salons anywhere in the United "
-        f"States, including the {salon_count} {plural} in {reach}. It is not tied to "
-        f"a city or market, so it applies here regardless of which local offers are "
-        f"running."
+        f"and is valid at participating Great Clips salons in the United "
+        f"States. It is not tied to a city or market. Participation is set by each "
+        f"franchise owner, so confirm at the salon."
     )
 
 
@@ -622,8 +620,8 @@ def city_block(
             f"{esc(city['city'])} itself has {city['salon_count']} "
             f"Great Clips salon{'' if city['salon_count'] == 1 else 's'}. "
             f"The wider {esc(metro['name'])} coupon market covers "
-            f"{metro['salon_count']} salons across {metro['city_count']} cities, and "
-            f"market-wide offers are generally valid at any of them."
+            f"{metro['salon_count']} salons across {metro['city_count']} cities. "
+            f"Check each coupon for the salons where it is valid."
         )
         own = (
             f'<p class="mb-6"><a href="/salons/{city["state"].lower()}/{city["slug"]}" '

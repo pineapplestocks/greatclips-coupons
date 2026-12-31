@@ -762,9 +762,8 @@ def national_section_html(offer: dict | None, city: dict) -> str:
                     </h2>
                     <p class="text-slate-700 mb-4">
                         A <strong>{esc(phrase)} coupon</strong> from Great Clips is currently running
-                        nationwide, valid at participating Great Clips salons anywhere in the United
-                        States &ndash; including {f"the {esc(city['city'])} salon" if count == 1 else f"all {count} salons in {esc(city['city'])}, {esc(city['state'])}"} listed below. Unlike the
-                        market-specific offers, this one does not depend on your city.
+                        nationwide, valid at participating Great Clips salons in the United
+                        States. It is not limited to a single city or market.
                     </p>
                     <button type="button" id="gcNationalBtn"
                             class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700
