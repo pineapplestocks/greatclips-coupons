@@ -451,7 +451,7 @@ def generate_city_page(city):
                 </div>
             </div>
             <div class="border-t border-slate-800 pt-6 text-center text-sm">
-                <p>© 2024-2026 GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
+                <p>© 2025-2026 GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
             </div>
         </div>
     </footer>

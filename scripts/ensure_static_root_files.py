@@ -93,11 +93,31 @@ def remove_published_template() -> bool:
     return False
 
 
+def fix_copyright_years() -> int:
+    """Footer copyright starting 2024 -> 2025-<current year> on every published page."""
+    import re
+    from datetime import datetime
+    year = datetime.now().year
+    pat = re.compile(r"((?:©|&copy;)\s*)2024(\s*[-–]\s*)\d{4}")
+    changed = 0
+    for base in (DOCS, ROOT / "pages"):
+        if not base.exists():
+            continue
+        for path in base.rglob("*.html"):
+            text = path.read_text(encoding="utf-8")
+            new = pat.sub(lambda m: f"{m.group(1)}2025{m.group(2)}{year}", text)
+            if new != text:
+                path.write_text(new, encoding="utf-8")
+                changed += 1
+    return changed
+
+
 def main() -> None:
     for filename in STATIC_FILES:
         copy_required_file(filename)
 
     write_file_if_changed(DOCS / ".nojekyll", "\n")
+    print(f"Copyright years corrected on {fix_copyright_years()} pages")
     write_file_if_changed(DOCS / "CNAME", "greatclipsdeal.com\n")
 
     repointed = repoint_missing_image()

@@ -490,7 +490,7 @@ def generate_state_page(slug, data):
 
     <footer class="bg-slate-900 text-white py-12 mt-12">
         <div class="max-w-4xl mx-auto px-4 text-center">
-            <p class="text-slate-400 mb-4">Updated daily with official Great Clips coupons</p>
+            <p class="text-slate-400 mb-4">Updated several times a day with official Great Clips coupons</p>
             <a href="/" class="text-purple-400 hover:text-purple-300">GreatClipsDeal.com</a>
         </div>
     </footer>
@@ -691,7 +691,7 @@ def generate_city_page(slug, data):
 
     <footer class="bg-slate-900 text-white py-12 mt-12">
         <div class="max-w-4xl mx-auto px-4 text-center">
-            <p class="text-slate-400 mb-4">Updated daily with official Great Clips coupons</p>
+            <p class="text-slate-400 mb-4">Updated several times a day with official Great Clips coupons</p>
             <a href="/" class="text-purple-400 hover:text-purple-300">GreatClipsDeal.com</a>
         </div>
     </footer>

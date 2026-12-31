@@ -66,7 +66,7 @@ def month_page_exists(year, now=None):
 INDEX_HORIZON_MONTHS = 4
 
 
-def load_site_data():
+def load_site_data(today=None):
     """Real numbers for the month pages: salon totals and live coupon figures.
 
     These pages used to hardcode "$5.99", "50+" and "4,400+ salons" identically on
@@ -92,7 +92,7 @@ def load_site_data():
         try:
             with open(feed_path, encoding="utf-8") as fh:
                 feed = json.load(fh)
-            coupons = [c for c in feed.get("coupons", []) if not is_expired(c)]
+            coupons = [c for c in feed.get("coupons", []) if not is_expired(c, today)]
             data["coupon_count"] = len(coupons)
             # Dollar-off offers ("$3.00 off") and Canadian offers are not US
             # haircut prices, so they never set the lowest price or the range.
@@ -220,7 +220,7 @@ def generate_monthly_page(month, year, data=None, now=None):
     month_name = MONTH_NAMES[month - 1]
     slug = get_month_slug(month, year)
     adjacent = get_adjacent_months(month, year)
-    data = data or load_site_data()
+    data = data or load_site_data((now or datetime.now()).date())
     now = now or datetime.now()
 
     months_ahead = (year - now.year) * 12 + (month - now.month)
@@ -300,13 +300,12 @@ def generate_monthly_page(month, year, data=None, now=None):
         range_heading = f"{price_stat} - {high_stat} Deals"
         range_body = (
             f"Tracked haircut coupons currently run from {price_stat} to {high_stat} "
-            "depending on your market, against a regular adult cut of roughly $17-$23."
+            "depending on your market."
         )
     else:
         range_heading = f"Deals from {price_stat}" if data.get("lowest") else "Current Deals"
         range_body = (
-            f"The lowest tracked haircut coupon right now is {price_stat}, against a "
-            "regular adult cut of roughly $17-$23." if data.get("lowest") else
+            f"The lowest tracked haircut coupon right now is {price_stat}. "
             "Check the homepage for the coupons running right now."
         )
     coupon_stat = (
@@ -370,7 +369,7 @@ def generate_monthly_page(month, year, data=None, now=None):
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
     <title>Great Clips Coupons {month_name} {year} - {title_price}</title>
-    <meta name="description" content="Find working Great Clips coupons for {month_name} {year}. Current haircut coupons with daily updated {month_name} coupon codes. Valid at participating salons / confirm locally.">
+    <meta name="description" content="Find working Great Clips coupons for {month_name} {year}. Current haircut coupons updated several times a day. Valid at participating salons / confirm locally.">
     <meta name="keywords" content="Great Clips coupons {month_name} {year}, Great Clips {month_name} {year}, haircut coupons {month_name}, Great Clips deals {month_name} {year}">
     <link rel="canonical" href="{SITE_URL}/{slug}">
     
@@ -395,7 +394,7 @@ def generate_monthly_page(month, year, data=None, now=None):
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Great Clips Coupons {month_name} {year}",
-        "description": "Find working Great Clips coupons for {month_name} {year}. Daily updated haircut deals.",
+        "description": "Find working Great Clips coupons for {month_name} {year}. Updated several times a day.",
         "url": "{SITE_URL}/{slug}",
         "dateModified": "{year}-{month:02d}-01",
         "publisher": {{
@@ -456,9 +455,6 @@ def generate_monthly_page(month, year, data=None, now=None):
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
                 Great Clips Coupons {month_name} {year}
             </h1>
-            <p class="text-xl text-white/80 max-w-2xl mx-auto">
-                {seasonal_tips.get(month, "Find the best Great Clips deals this month!")}
-            </p>
         </div>
     </header>
 
@@ -467,11 +463,11 @@ def generate_monthly_page(month, year, data=None, now=None):
         <!-- CTA Section -->
         <section class="bg-white rounded-2xl shadow-lg p-8 mb-10 text-center">
             <h2 class="text-2xl font-bold text-slate-900 mb-4">
-                🎉 {month_name} {year} Coupons Available Now!
+                {month_name} {year} Great Clips Coupons
             </h2>
             <p class="text-slate-600 mb-6 max-w-2xl mx-auto">
-                We update our coupon database daily with the latest Great Clips deals. 
-                Click below to see all available coupons for {month_name} {year}.
+                We check for new Great Clips deals several times a day.
+                See all available coupons for {month_name} {year} on our homepage.
             </p>
             <a href="/" class="inline-block bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition-all shadow-lg shadow-purple-200">
                 View All {month_name} Coupons →
@@ -497,9 +493,8 @@ def generate_monthly_page(month, year, data=None, now=None):
         <!-- What is actually different about this month -->
         <section class="bg-white rounded-2xl shadow-sm p-8 mb-10">
             <h2 class="text-2xl font-bold text-slate-900 mb-4">
-                {month_name} at Great Clips: {context_heading}
+                {month_name} {year} Great Clips coupons
             </h2>
-            <p class="text-slate-700 mb-4">{context_body}</p>
             <p class="text-slate-700 mb-4">{national_line} {market_line}</p>
             <p class="text-slate-600 text-sm">
                 Which coupons work depends on where you are, because most Great Clips
@@ -531,7 +526,7 @@ def generate_monthly_page(month, year, data=None, now=None):
                     </div>
                     <div>
                         <h3 class="font-semibold text-slate-900 mb-1">Location-Specific Deals</h3>
-                        <p class="text-slate-600 text-sm">Some coupons are valid at specific salons. Filter by your state to find local deals.</p>
+                        <p class="text-slate-600 text-sm">Some coupons are valid at specific salons. <a href="/states" class="text-purple-600 hover:underline">Open your state's page</a> to find local deals.</p>
                     </div>
                 </div>
                 <div class="flex gap-4">
@@ -539,8 +534,8 @@ def generate_monthly_page(month, year, data=None, now=None):
                         <span class="text-xl">🔄</span>
                     </div>
                     <div>
-                        <h3 class="font-semibold text-slate-900 mb-1">Daily Updates</h3>
-                        <p class="text-slate-600 text-sm">We scan for new coupons every day, so check back often for fresh deals.</p>
+                        <h3 class="font-semibold text-slate-900 mb-1">Updated Several Times a Day</h3>
+                        <p class="text-slate-600 text-sm">We check for new coupons several times a day, so check back often for fresh deals.</p>
                     </div>
                 </div>
             </div>
@@ -578,7 +573,7 @@ def generate_monthly_page(month, year, data=None, now=None):
             <div class="space-y-6">
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">Are {month_name} {year} Great Clips coupons still valid?</h3>
-                    <p class="text-slate-600">Yes! We update our coupon database daily. All coupons shown on our site are currently active and sourced from official Great Clips Facebook ads.</p>
+                    <p class="text-slate-600">Yes! We update our coupon database several times a day. All coupons shown on our site are currently active and sourced from official Great Clips Facebook ads.</p>
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">What's the best Great Clips deal in {month_name} {year}?</h3>
@@ -631,7 +626,7 @@ def generate_monthly_page(month, year, data=None, now=None):
                 </div>
             </div>
             <div class="border-t border-slate-800 pt-6 text-center text-sm">
-                <p>© 2024-{year} GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
+                <p>© 2025-{datetime.now().year} GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
             </div>
         </div>
     </footer>
@@ -654,7 +649,7 @@ def main(now=None):
     # - All remaining months of current year
     # - All months of next year
     pages_generated = []
-    data = load_site_data()
+    data = load_site_data(now.date())
     print(f"   Data: {data.get('salons')} salons, "
           f"{data.get('coupon_count')} coupons, lowest {data.get('lowest')}")
     

@@ -980,6 +980,41 @@ PRICE_STATUS_START = "<!-- GC-PRICE-STATUS:START -->"
 PRICE_STATUS_END = "<!-- GC-PRICE-STATUS:END -->"
 
 
+PRICE_SCHEMA_RE = re.compile(
+    r'\s*<script type="application/ld\+json">(?:(?!</script>).)*?"@type":\s*"Product"(?:(?!</script>).)*?</script>',
+    re.S,
+)
+PRICE_MONTH_RE = re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}")
+
+
+def sync_price_page_claims(text: str, price_str: str, live: bool, period: str) -> str:
+    """Title, meta, robots and Product/Offer schema follow the live board.
+
+    With no live coupon at this price the page must not claim the offer exists,
+    is verified, or is in stock, and it is set to noindex,follow.
+    """
+    if live:
+        title = f"Great Clips {price_str} Coupon {period} - Live on the Board"
+        desc = (f"A Great Clips {price_str} haircut coupon is live on our board for {period}. "
+                "Check the offer page for participating salons and terms.")
+    else:
+        title = f"Great Clips {price_str} Coupon - No Live {price_str} Offer Right Now ({period})"
+        desc = (f"No Great Clips {price_str} haircut coupon is live on our board as of {period}. "
+                "See the Great Clips coupons that are live right now.")
+    text = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", text, count=1)
+    text = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), text, count=1)
+    for prop in ("og:title", "twitter:title"):
+        text = re.sub(r'(<meta (?:property|name)="' + prop + r'" content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), text)
+    for prop in ("og:description", "twitter:description"):
+        text = re.sub(r'(<meta (?:property|name)="' + prop + r'" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), text)
+    robots = re.compile(r'\s*<meta name="robots" content="[^"]*">')
+    text = robots.sub("", text)
+    if not live:
+        text = text.replace("</title>", '</title>\n    <meta name="robots" content="noindex, follow">', 1)
+        text = PRICE_SCHEMA_RE.sub("", text)
+    return text
+
+
 def update_price_pages_status(check: bool = False) -> int:
     """Add an accurate live-availability note on /5-99-coupon and /6-99-coupon."""
     feed_path = DOCS / "data" / "coupons.json"
@@ -1003,9 +1038,11 @@ def update_price_pages_status(check: bool = False) -> int:
             continue
         orig = path.read_text(encoding="utf-8")
         text = orig
+        from coupon_validity import is_expired as _is_expired
         matches = [
             c for c in coupons
-            if not national_offer.is_dollar_off(c)
+            if not _is_expired(c)
+            and not national_offer.is_dollar_off(c)
             and abs(float(c.get("price_value") or 0) - target) < 0.005
         ]
         price_str = f"${target:.2f}"
@@ -1044,6 +1081,9 @@ def update_price_pages_status(check: bool = False) -> int:
             )
         elif "</h1>" in text:
             text = text.replace("</h1>", "</h1>\n            " + notice, 1)
+        m_period = PRICE_MONTH_RE.search(orig)
+        period = m_period.group(0) if m_period else updated_label
+        text = sync_price_page_claims(text, price_str, bool(matches), period)
         if text != orig:
             changed += 1
             if not check:
@@ -1100,6 +1140,9 @@ def main() -> int:
 
     total_s30, upd_s30 = inject_static_state_coupons(args.check)
     print(f"Static state pages (SSR coupons): updated {upd_s30} of {total_s30}")
+
+    import refresh_state_pages  # noqa: PLC0415
+    print(f"State page facts (lowest fixed price, counts, schema, live lists): {refresh_state_pages.refresh(check=args.check)} changed")
 
     p_upd = update_price_pages_status(args.check)
     print(f"Price pages live-status note: updated {p_upd} of 2")

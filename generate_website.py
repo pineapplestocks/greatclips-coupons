@@ -1439,7 +1439,7 @@ def build_static_app_html(coupons, scraped_at):
 
                         <div class="border-t border-slate-800 pt-6 text-center">
                             <p class="mb-2">Coupons sourced from public Facebook ads • Updated daily</p>
-                            <p class="text-sm text-slate-500">© 2024-2026 GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
+                            <p class="text-sm text-slate-500">© 2025-2026 GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
                         </div>
                     </div>
                 </footer>
