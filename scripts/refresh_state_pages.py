@@ -172,18 +172,191 @@ def live_list_html(name: str, code: str, fixed: list[dict], board: list[dict]) -
             f"        </section>\n        {STATE_LIST_END}")
 
 
+PRICE_MARK = "<!--gc-live-price-->"
+PRICE_MARK_END = "<!--/gc-live-price-->"
+FAQ_FALLBACK = "Prices vary by salon; check each coupon for its price and participating locations."
+
+
+def live_price_sentence(name: str, fixed: list[dict]) -> str:
+    """Name the lowest live fixed-price coupon and where it applies."""
+    if not fixed:
+        return ""
+    c = fixed[0]
+    sentence = "The lowest live %s coupon right now is $%.2f" % (name, _fixed(c))
+    loc = html.unescape(str(c.get("location_name") or "").strip())
+    city = html.unescape(str(c.get("city") or "").strip())
+    if loc and city:
+        sentence += f" at {loc} in {city}"
+    elif loc:
+        sentence += f" at {loc}"
+    elif city:
+        sentence += f" in {city}"
+    return sentence.rstrip(".") + "."
+
+
+def clean_prose(text: str, name: str, fixed: list[dict]) -> str:
+    """Remove unbacked price, coverage and waiting claims; insert live data."""
+    sentence = live_price_sentence(name, fixed)
+    slot = PRICE_MARK + PRICE_MARK_END
+    faq = sentence or FAQ_FALLBACK
+
+    faq_pat = re.compile(r'"text":\s*("(?:[^"\\]|\\.)*")')
+
+    def faq_replace(m):
+        value = json.loads(m.group(1))
+        if (re.match(r"Great Clips haircuts in .+ typically cost ", value)
+                or value.startswith("The lowest live ")
+                or value == FAQ_FALLBACK):
+            return '"text": ' + json.dumps(faq)
+        return m.group(0)
+
+    text = faq_pat.sub(faq_replace, text)
+
+    whole = [
+        r"Regular haircut prices in [^<]+?typically range from [^<]+?\.\s*With our coupons,[^<]*",
+        r"Regular prices at [^<]+?Great Clips locations typically range from [^<]+?\.\s*With our coupons,[^<]*",
+        r"Without a coupon, expect to pay [^<]+?\.\s*With our coupons,[^<]*",
+        r"With our coupons, you can get haircuts for as low as [^<]*?\.",
+        r"With our coupons, you can get a haircut for as low as [^<]*?\. Check our homepage for the current best deals\.",
+        r"With our daily-updated coupons, [^<]*?residents can save <strong>[^<]*</strong>\.\s*(?:The cheapest coupon running right now is [^<]*?\.|Live coupon prices and dollar-off discounts vary by week and salon—check the current board for active offers\.)",
+        r"Prices typically start at <strong>[^<]*</strong> with a coupon, compared to [^<]*?regular price\.",
+    ]
+    for pat in whole:
+        text = re.sub(pat, lambda m: slot, text)
+
+    # A FAQ must still answer its question; use wording without a price.
+    text = re.sub(
+        r'(<h[23][^>]*>[^<]*(?:cheapest|How much)[^<]*</h[23]>\s*<p[^>]*>)\s*<!--gc-live-price-->.*?<!--/gc-live-price-->',
+        lambda m: m.group(1) + "<!--gc-live-price-faq--><!--/gc-live-price-faq-->",
+        text, flags=re.S,
+    )
+    text = re.sub(re.escape(PRICE_MARK) + r".*?" + re.escape(PRICE_MARK_END),
+                  lambda m: PRICE_MARK + html.escape(sentence, quote=False) + PRICE_MARK_END, text, flags=re.S)
+    text = re.sub(r"<!--gc-live-price-faq-->.*?<!--/gc-live-price-faq-->",
+                  lambda m: "<!--gc-live-price-faq-->" + html.escape(faq, quote=False) + "<!--/gc-live-price-faq-->",
+                  text, flags=re.S)
+
+    # Keep an empty paragraph marked so a later scrape can fill it again.
+    text = text.replace(" data-gc-price-empty>", ">")
+    text = re.sub(
+        r'(<p(?:\s[^>]*)?)(>)(\s*' + re.escape(PRICE_MARK) + re.escape(PRICE_MARK_END) + r'\s*</p>)',
+        lambda m: m.group(1) + ' data-gc-price-empty' + m.group(2) + m.group(3), text
+    )
+    if 'data-gc-price-empty>' in text and '<style data-gc-price-style>' not in text:
+        text = text.replace('</head>', '<style data-gc-price-style>[data-gc-price-empty]{display:none}</style>\n</head>', 1)
+
+    text = re.sub(
+        r"Most coupons work at any Great Clips location in ([^<]+?)\. Just show the coupon at checkout!",
+        lambda m: f"Check each coupon to see which Great Clips locations in {m.group(1)} accept it before you visit.",
+        text,
+    )
+    text = re.sub(
+        r"Most coupons are accepted at Great Clips locations throughout ([^<]+?)\. Some may be specific to certain areas\. Check the coupon details or call ahead if unsure\.",
+        lambda m: f"Coupons may be limited to specific salons or areas in {m.group(1)}. Check the coupon details or call ahead if unsure.",
+        text,
+    )
+    text = re.sub(
+        r"Most coupons are accepted at participating salons across ([^<]+?)\. Some may be specific to certain cities - check the coupon details and confirm locally\.",
+        lambda m: f"Coupons may be limited to specific salons or cities in {m.group(1)}. Check the coupon details and confirm locally.",
+        text,
+    )
+    text = re.sub(
+        r"Most coupons work at all ([^<]+?) locations, but some are specific to certain salons\. Check the coupon details before visiting\.",
+        "Each coupon lists where it is valid. Check the coupon details before visiting.",
+        text,
+    )
+    text = re.sub(
+        r"(<strong>Visit Great Clips</strong> - )Go to any [^<]+? location",
+        lambda m: m.group(1) + "Go to a salon listed on the coupon",
+        text,
+    )
+    text = re.sub(
+        r"Go to any of the [^<]*?Great Clips locations (?:in|near) ([^<]+?)\.",
+        "Go to a Great Clips location that accepts your coupon.",
+        text,
+    )
+    text = re.sub(
+        r"Many ([^<]+?) locations offer location-specific coupons in addition to the universal coupons that work anywhere\.",
+        lambda m: f"Check each {m.group(1)} coupon for the salons where it is valid.",
+        text,
+    )
+    text = text.replace("Haircut deals for all TX locations", "Haircut deals at participating TX locations")
+    text = re.sub(
+        r"Find Great Clips coupons for Texas locations\. (?:Get \$[^<\"]*?|Find haircut coupons[^<\"]*?) & all TX cities\.",
+        "Find Great Clips coupons for Texas locations. Check which salons accept each coupon.",
+        text,
+    )
+    text = text.replace("Find Great Clips coupons for all Texas locations.", "Find Great Clips coupons for participating Texas locations.")
+    text = re.sub(r"(?i)valid at all (?:US|U\.S\.|United States) locations", "valid at participating US locations", text)
+
+    text = re.sub(
+        r'\s*<p class="text-slate-600">\s*<strong>Pro tip:</strong> Use the Great Clips app to check wait times at [^<]*? before you go!\s*</p>',
+        "", text,
+    )
+    text = text.replace(
+        "Use the Great Clips app to check in online and reduce your wait time.",
+        "You can also check in online with the Great Clips app.",
+    )
+    text = text.replace(
+        "You can also check in online via their app to save time.",
+        "You can also check in online via their app.",
+    )
+    text = text.replace(
+        "Florida coupons can change fast around busy tourist weeks, so the safest workflow is to open the newest coupon, check the expiration, and show it before the haircut starts.",
+        "Before your haircut, open the coupon, check the expiration date, and confirm which salons accept it.",
+    )
+
+    text = re.sub(r"Visit any Great Clips in ([^<]+?) and show the coupon at checkout",
+                  lambda m: f"Visit a Great Clips in {m.group(1)} that accepts your coupon and show it at checkout", text)
+    text = re.sub(r"Coupons are typically accepted at participating salons in ([^<]+?)\. Filter by city on our main page and confirm locally\.",
+                  lambda m: f"Check each coupon to see which salons in {m.group(1)} accept it. Filter by city on our main page and confirm locally.", text)
+    text = re.sub(r"Our coupons are pulled from official Great Clips Facebook ads and are typically accepted at participating salons in ([^<]+?)\.",
+                  lambda m: f"Our coupons are pulled from official Great Clips Facebook ads. Check each coupon to see which participating salons accept it.", text)
+    text = re.sub(r"(coupon market covers [\d,]+ salons across [\d,]+ cities), and market-wide offers are generally valid at any of them\.",
+                  r"\1. Check each coupon for the salons where it is valid.", text)
+    text = re.sub(r"Yes! Most ([^<]+?) Great Clips locations offer senior discounts for customers 65\+\.",
+                  "Check with your salon about senior discounts.", text)
+    text = re.sub(r"[A-Z][A-Za-z ]+? shoppers usually see a mix of statewide and metro-specific Great Clips offers\. This page helps you start with the broadest coupon view, then narrow down to city pages when local coverage is stronger\.",
+                  "Check each coupon for the locations where it is valid. Use this page to find coupons, or browse the city pages below.", text)
+    text = text.replace(
+        "Ohio usually has strong statewide coupon coverage, but the best value can still vary between Columbus, Cleveland, Cincinnati, Toledo, and Akron.",
+        "Check each Ohio coupon for its participating salons in Columbus, Cleveland, Cincinnati, Toledo, and Akron.")
+    text = text.replace(
+        "Florida deals tend to cluster around large metro areas like Miami, Orlando, Tampa, and Jacksonville, especially when seasonal travel spikes.",
+        "Check each Florida coupon for participating salons in Miami, Orlando, Tampa, Jacksonville, and other cities.")
+    text = text.replace(
+        "Find Great Clips haircut coupons for Texas. Daily updated deals from $5.99-$8.99 at Texas Great Clips locations.",
+        "Find Great Clips haircut coupons for Texas. Check which salons accept each coupon.")
+
+    # Nationwide blocks are rewritten by inject_local_links in docs/; keep source copies aligned.
+    text = re.sub(r"nationwide, valid at participating Great Clips salons anywhere in the United\s+States &ndash; including all [^<]*?\. Unlike the\s+market-specific offers below, this one does not depend on where you are\.",
+                  "nationwide, valid at participating Great Clips salons in the United States. It is not limited to a single city or market.", text)
+    text = re.sub(r"and is valid at participating Great Clips salons anywhere in the United States, including the [^<\"]*? in [^<\"?]*?\. It is not tied to a city or market, so it applies here regardless of which local offers are running\.",
+                  "and is valid at participating Great Clips salons in the United States. It is not tied to a city or market. Participation is set by each franchise owner, so confirm at the salon.", text)
+    text = re.sub(r'participating Great Clips salons across the United States, including \d+ in [^"]*\."',
+                  lambda m: 'participating Great Clips salons across the United States; confirm participation at the salon."', text)
+
+    text = re.sub(r"Texas has one of the highest concentrations of Great Clips salons in the United States, with ([\d,]+) locations across the state\. From Houston to El Paso, you're never far from a Great Clips\.",
+                  r"There are \1 Great Clips locations in Texas.", text)
+
+    # Metadata and headings that quote a dollar-off discount as a haircut price.
+    text = re.sub(r"Get \$\d+(?:\.\d\d)? off haircuts (at|in)\b", lambda m: f"Get haircut coupons {m.group(1)}", text)
+    text = re.sub(r"- \$\d+(?:\.\d\d)? off Haircut Deals", "- Local Haircut Deals", text)
+    text = re.sub(r"- \$\d+(?:\.\d\d)? off & Local Haircut Deals", "- Local Haircut Deals", text)
+    text = re.sub(r"- \$\d+(?:\.\d\d)? off Haircuts (?=[A-Z][a-z]+ \d{4})", "- Local Haircut Deals ", text)
+    text = re.sub(r"Get \$\d+(?:\.\d\d)? off haircut deals", "Find haircut coupon deals", text)
+    return text
+
 def fix_texas_claims(text: str, name: str, code: str, low: float | None) -> str:
     """Title/meta/FAQ that quote the dollar-off label as if it were a haircut price."""
     if low is not None:
         text = re.sub(r"(<title>Great Clips Coupons " + re.escape(name) + r" \d{4} - )\$\d+(?:\.\d\d)? off Haircuts in " + code,
                       lambda m: m.group(1) + f"Haircuts from ${low:.2f} in " + code, text)
         text = re.sub(r"Get \$\d+(?:\.\d\d)? off haircuts in ", f"Find haircut coupons from ${low:.2f} in ", text)
-        text = re.sub(r"can pay as little as \$\d+(?:\.\d\d)? off\.", f"coupons have been as low as ${low:.2f}.", text)
     else:
         text = re.sub(r"(<title>Great Clips Coupons " + re.escape(name) + r" \d{4} - )\$\d+(?:\.\d\d)? off Haircuts in " + code,
                       lambda m: m.group(1) + "Local Haircut Deals", text)
         text = re.sub(r"Get \$\d+(?:\.\d\d)? off haircuts in ", "Find haircut coupons in ", text)
-        text = re.sub(r"can pay as little as \$\d+(?:\.\d\d)? off\.", "see the coupons that are live now.", text)
     text = text.replace("Updated daily with official Great Clips coupons", "Updated several times a day with official Great Clips coupons")
     text = text.replace(">Daily</div>", ">Several times a day</div>")
     text = text.replace("Updated daily.", "Updated several times a day.")
@@ -209,6 +382,7 @@ def refresh(today: date | None = None, check: bool = False) -> int:
         text = fix_count_tile(text, code, name, counts.get(code, 0))
         text = fix_itemlist(text, name, fixed)
         text = fix_texas_claims(text, name, code, low)
+        text = clean_prose(text, name, fixed)
         if 'id="couponGrid"' not in text:
             block = live_list_html(name, code, fixed, board)
             if STATE_LIST_START in text:
@@ -216,6 +390,33 @@ def refresh(today: date | None = None, check: bool = False) -> int:
                               lambda m: block, text, count=1, flags=re.S)
             elif "<!-- Quick Stats -->" in text:
                 text = text.replace("<!-- Quick Stats -->", block + "\n\n        <!-- Quick Stats -->", 1)
+        if text != orig:
+            changed += 1
+            if not check:
+                path.write_text(text, encoding="utf-8")
+    changed += refresh_city_and_source_prose(board, check)
+    return changed
+
+
+
+def refresh_city_and_source_prose(board: list[dict], check: bool = False) -> int:
+    """Apply the same prose cleanup to city pages and the source copies in pages/."""
+    from inject_local_links import read_city_identity
+    names = {code: slug.replace("-", " ").title() for slug, code in CODES.items()}
+    changed = 0
+    targets = []
+    for slug, code in CODES.items():
+        targets.append((ROOT / "pages" / f"{slug}.html", code, names[code]))
+    for base in (DOCS, ROOT / "pages"):
+        for path in sorted((base / "cities").glob("*.html")):
+            ident = read_city_identity(path.read_text(encoding="utf-8"))
+            if ident and ident[1] in names:
+                targets.append((path, ident[1], names[ident[1]]))
+    for path, code, name in targets:
+        if not path.is_file():
+            continue
+        orig = path.read_text(encoding="utf-8")
+        text = clean_prose(orig, name, state_fixed(board, code))
         if text != orig:
             changed += 1
             if not check:

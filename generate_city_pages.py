@@ -4,6 +4,7 @@ Generate city landing pages for Great Clips coupons.
 Targets major US metros for local SEO.
 """
 
+import sys
 from pathlib import Path
 
 SITE_URL = "https://greatclipsdeal.com"
@@ -370,7 +371,7 @@ def generate_city_page(city):
                 </p>
                 <p>
                     Great Clips {name} locations offer walk-in service with no appointment needed. 
-                    Use the Great Clips app to check in online and reduce your wait time.
+                    You can also check in online with the Great Clips app.
                 </p>
             </div>
         </section>
@@ -467,8 +468,17 @@ def main():
     
     pages_generated = []
     
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+    from inject_local_links import read_city_identity
+    import refresh_state_pages as state_refresh
+    board = state_refresh.load_board()
+    state_names = {code: slug.replace("-", " ").title() for slug, code in state_refresh.CODES.items()}
+
     for city in CITIES:
         html, slug = generate_city_page(city)
+        ident = read_city_identity(html)
+        if ident and ident[1] in state_names:
+            html = state_refresh.clean_prose(html, state_names[ident[1]], state_refresh.state_fixed(board, ident[1]))
         filepath = output_path / f"{slug}.html"
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(html)

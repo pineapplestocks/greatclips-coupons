@@ -154,7 +154,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "How much is a Great Clips haircut without a coupon?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Without a coupon, Great Clips haircuts cost $15-19 for adults, $13-17 for seniors (65+), and $13-16 for children. Prices vary by location. With a coupon from greatclipsdeal.com, you can pay as little as $5.99."
+                    "text": "Prices vary by salon; check each coupon for its price and participating locations."
                 }
             },
             {
@@ -162,7 +162,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "Do Great Clips coupons work at all locations?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Most Great Clips coupons are universal and work at any of the 4,400+ US locations. Some coupons are location-specific. Check the coupon details on greatclipsdeal.com before visiting."
+                    "text": "Some Great Clips coupons are location-specific. Check the coupon details on greatclipsdeal.com before visiting."
                 }
             },
             {
@@ -228,7 +228,7 @@ HOMEPAGE_SCHEMA = '''
             {
                 "@type": "HowToStep",
                 "name": "Visit Great Clips",
-                "text": "Go to your nearest Great Clips salon. Use the Great Clips app to check in online and reduce wait time.",
+                "text": "Go to a Great Clips salon that accepts your coupon. You can also check in online with the Great Clips app.",
                 "position": 4
             },
             {
@@ -455,7 +455,7 @@ def get_state_page_schema(state_name, state_code):
                 "name": "How much does a haircut cost at Great Clips in {state_name}?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips haircuts in {state_name} typically cost $15-19 without a coupon. With coupons from greatclipsdeal.com, {state_name} customers can pay as little as {FLOOR}."
+                    "text": "Prices vary by salon; check each coupon for its price and participating locations."
                 }}
             }},
             {{
@@ -518,7 +518,7 @@ def get_how_to_page_schema():
             {{
                 "@type": "HowToStep",
                 "name": "Check in at Great Clips",
-                "text": "Use the Great Clips app or website to check in at your preferred location. This reduces wait time significantly.",
+                "text": "Check your coupon to confirm that your preferred location accepts it before you go.",
                 "position": 5
             }},
             {{

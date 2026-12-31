@@ -106,6 +106,12 @@ def fix_copyright_years() -> int:
         for path in base.rglob("*.html"):
             text = path.read_text(encoding="utf-8")
             new = pat.sub(lambda m: f"{m.group(1)}2025{m.group(2)}{year}", text)
+            rel = path.relative_to(base)
+            if re.fullmatch(r"\d+-\d+-coupon(?:\.html|/index\.html)", rel.as_posix()):
+                new = re.sub(
+                    r"((?:©|&copy;)\s*)(?:2025\s*[-–]\s*)?20\d\d(?=\s)",
+                    lambda m: f"{m.group(1)}2025-{year}", new,
+                )
             if new != text:
                 path.write_text(new, encoding="utf-8")
                 changed += 1

@@ -348,7 +348,7 @@ def render_universal_card(coupon):
                                                     </span>
                                                 </div>
                                                 <h3 class="text-white font-semibold text-lg mb-1">Any Great Clips</h3>
-                                                <p class="text-white/60 text-sm mb-4">Valid at all participating US salons</p>
+                                                <p class="text-white/60 text-sm mb-4">Valid at participating US salons</p>
                                                 <div class="space-y-2">
                                                     <button onclick='{js_call("getCoupon", coupon.get("url") or "", deal_label(coupon) or "", "US-wide", "", "")}'
                                                         class="block w-full bg-white text-purple-600 font-semibold py-3 px-4 rounded-lg text-center hover:bg-purple-50 transition-colors cursor-pointer">

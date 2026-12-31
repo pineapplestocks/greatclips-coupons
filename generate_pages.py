@@ -161,7 +161,7 @@ RELATED_STATE_LINKS = {
 
 def get_state_copy(slug, name):
     default = {
-        'market': f'{name} shoppers usually see a mix of statewide and metro-specific Great Clips offers. This page helps you start with the broadest coupon view, then narrow down to city pages when local coverage is stronger.',
+        'market': f'Check each coupon for the locations where it is valid. Use this page to find coupons, or browse the city pages below.',
         'verification': f'We update the {name} page daily using public Great Clips offers and keep the copy focused on participating salons, realistic price ranges, and clear redemption guidance.',
         'tip': f'When you have more than one {name} coupon to choose from, compare the newest offer first and confirm the participating-salon details before your visit.',
     }
@@ -313,7 +313,7 @@ def generate_state_page(slug, data):
                 "name": "How much does a Great Clips haircut cost in {name}?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips haircuts in {name} typically cost $15-19 without a coupon. With coupons from greatclipsdeal.com, {name} customers can pay as little as {FLOOR}."
+                    "text": "Prices vary by salon; check each coupon for its price and participating locations."
                 }}
             }},
             {{
@@ -385,7 +385,7 @@ def generate_state_page(slug, data):
             <div class="grid md:grid-cols-2 gap-4">
                 {"".join(f'<div class="flex items-center gap-2"><span class="text-green-500">✓</span> {city}</div>' for city in cities)}
             </div>
-            <p class="mt-6 text-slate-600">Coupons are typically accepted at participating salons in {name}. Filter by city on our main page and confirm locally.</p>
+            <p class="mt-6 text-slate-600">Check each coupon to see which salons in {name} accept it. Filter by city on our main page and confirm locally.</p>
         </div>
 
         <!-- Local Market Notes -->
@@ -437,7 +437,7 @@ def generate_state_page(slug, data):
             <div class="space-y-6">
                 <div>
                     <h3 class="font-bold text-slate-900 mb-2">How much does a Great Clips haircut cost in {name}?</h3>
-                    <p class="text-slate-600">Without a coupon, expect to pay $15-19 for an adult haircut. With our coupons, you can pay as little as {FLOOR}.</p>
+                    <p class="text-slate-600"><!--gc-live-price-faq-->Prices vary by salon; check each coupon for its price and participating locations.<!--/gc-live-price-faq--></p>
                 </div>
                 <div>
                     <h3 class="font-bold text-slate-900 mb-2">Do coupons work at Great Clips in {name}?</h3>
@@ -587,7 +587,7 @@ def generate_city_page(slug, data):
                 "name": "How much is a Great Clips haircut in {name}?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips haircuts in {name} typically cost $15-19 without a coupon. With coupons from greatclipsdeal.com, you can pay as little as {FLOOR} at participating salons in {name}; confirm locally before you go."
+                    "text": "Prices vary by salon; check each coupon for its price and participating locations."
                 }}
             }},
             {{
@@ -656,11 +656,8 @@ def generate_city_page(slug, data):
                 in the suburbs, or anywhere in between, there's a Great Clips near you.
             </p>
             <p class="text-slate-600 mb-4">
-                Our coupons are pulled from official Great Clips Facebook ads and are typically accepted at participating salons in {name}.
-                Prices typically start at <strong>{FLOOR}</strong> with a coupon, compared to $15-19 regular price.
-            </p>
-            <p class="text-slate-600">
-                <strong>Pro tip:</strong> Use the Great Clips app to check wait times at {name} locations before you go!
+                Our coupons are pulled from official Great Clips Facebook ads. Check each coupon to see which participating salons accept it.
+                <!--gc-live-price--><!--/gc-live-price-->
             </p>
         </div>
 
@@ -707,14 +704,16 @@ def main():
     for slug, data in STATES.items():
         filepath = f'pages/{slug}.html'
         with open(filepath, 'w', encoding='utf-8') as f:
-            f.write(generate_state_page(slug, data))
+            from refresh_state_pages import clean_prose, load_board, state_fixed
+            f.write(clean_prose(generate_state_page(slug, data), data['name'], state_fixed(load_board(), data['code'])))
         print(f"  Created: {filepath}")
     
     print("\nGenerating City Pages...")
     for slug, data in CITIES.items():
         filepath = f'pages/cities/{slug}.html'
         with open(filepath, 'w', encoding='utf-8') as f:
-            f.write(generate_city_page(slug, data))
+            from refresh_state_pages import clean_prose, load_board, state_fixed
+            f.write(clean_prose(generate_city_page(slug, data), data['state'], state_fixed(load_board(), data['state_code'])))
         print(f"  Created: {filepath}")
     
     print(f"\nCreated {len(STATES)} state pages and {len(CITIES)} city pages.")
