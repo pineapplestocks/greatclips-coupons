@@ -615,8 +615,14 @@ def historical_duration_sentence():
             return ""
         label = f"{days:g}"
         unit = "day" if days == 1 else "days"
+        total = b.get("count")
+        if isinstance(total, int) and total > sample:
+            lead = (f" Of the {total:,} fixed-price coupons we tracked from {fmt(start)} to {fmt(end)}, "
+                    f"{sample:,} had a listed expiration date. For those, ")
+        else:
+            lead = f" For the {sample:,} fixed-price coupons we tracked from {fmt(start)} to {fmt(end)}, "
         return (
-            f" For {sample:,} fixed-price coupons we tracked from {fmt(start)} to {fmt(end)}, "
+            lead +
             f"the median time from first seeing a coupon to its expiration was {label} {unit} "
             f'(<a href="/blog/great-clips-coupon-prices-data-study" class="text-purple-600 hover:underline">'
             "our data study</a>)."
