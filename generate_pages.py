@@ -321,7 +321,7 @@ def generate_state_page(slug, data):
                 "name": "Where can I find Great Clips coupons for {name}?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "GreatClipsDeal.com has daily updated coupons that work at participating Great Clips salons in {name}. We pull coupons from official Great Clips Facebook ads. Filter by {code} to see {name} deals and confirm locally before visiting."
+                    "text": "GreatClipsDeal.com checks for new coupons several times a day and lists coupons that work at participating Great Clips salons in {name}. We pull coupons from official Great Clips Facebook ads. Filter by {code} to see {name} deals and confirm locally before visiting."
                 }}
             }},
             {{
@@ -445,7 +445,7 @@ def generate_state_page(slug, data):
                 </div>
                 <div>
                     <h3 class="font-bold text-slate-900 mb-2">How often are {name} coupons updated?</h3>
-                    <p class="text-slate-600">We update coupons daily by scanning official Great Clips Facebook ads. Check back regularly for new deals.</p>
+                    <p class="text-slate-600">We update coupons several times a day by scanning official Great Clips Facebook ads. Check back regularly for new deals.</p>
                 </div>
             </div>
         </div>

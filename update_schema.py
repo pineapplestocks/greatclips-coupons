@@ -75,7 +75,7 @@ HOMEPAGE_SCHEMA = '''
             "width": 512,
             "height": 512
         },
-        "description": "Find daily updated Great Clips coupons and save on haircuts",
+        "description": "Find Great Clips coupons checked several times a day and save on haircuts",
         "foundingDate": "2024",
         "sameAs": [
             "https://twitter.com/greatclipsdeal",
@@ -140,7 +140,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "How do I get a Great Clips coupon?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Visit greatclipsdeal.com to find daily updated Great Clips coupons. Click any coupon to reveal the offer, then show it at checkout on your phone or print it. Coupons are pulled from official Great Clips Facebook ads."
+                    "text": "Visit greatclipsdeal.com to find Great Clips coupons, which we check several times a day. Click any coupon to reveal the offer, then show it at checkout on your phone or print it. Coupons are pulled from official Great Clips Facebook ads."
                 }
             },
             {
@@ -148,7 +148,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "Are Great Clips $5.99 coupons real?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes! Great Clips regularly offers $5.99 haircut coupons through their official Facebook ads. GreatClipsDeal.com collects these coupons daily. They are valid at most of the 4,400+ US Great Clips locations."
+                    "text": "Yes! Great Clips regularly offers $5.99 haircut coupons through their official Facebook ads. GreatClipsDeal.com collects these coupons several times a day. They are valid at most of the 4,400+ US Great Clips locations."
                 }
             },
             {
@@ -172,7 +172,7 @@ HOMEPAGE_SCHEMA = '''
                 "name": "How long are Great Clips coupons valid?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Each Great Clips coupon has its own terms and expiration date, shown on the official offer page when available. GreatClipsDeal.com updates daily so you can check current offers before you visit."
+                    "text": "Each Great Clips coupon has its own terms and expiration date, shown on the official offer page when available. GreatClipsDeal.com checks for new offers several times a day so you can check current offers before you visit."
                 }
             },
             {
@@ -249,7 +249,7 @@ HOMEPAGE_SCHEMA = '''
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Great Clips Coupons - ''' + CURRENT_MONTH + ''' ''' + CURRENT_YEAR + '''",
-        "description": "Current Great Clips haircut coupons updated daily",
+        "description": "Current Great Clips haircut coupons checked several times a day",
         "numberOfItems": 50,
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "itemListElement": [
@@ -351,7 +351,7 @@ def get_price_page_schema(price, url_slug):
                 "name": "Is the Great Clips ${price} coupon real?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Yes! The ${price} Great Clips coupon is real and comes from official Great Clips Facebook advertising. These coupons are updated daily on greatclipsdeal.com."
+                    "text": "Yes! The ${price} Great Clips coupon is real and comes from official Great Clips Facebook advertising. These coupons are checked several times a day and updated on greatclipsdeal.com."
                 }}
             }},
             {{
@@ -465,7 +465,7 @@ def get_state_page_schema(state_name, state_code):
                 "name": "Are there Great Clips coupons for {state_name}?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Yes! GreatClipsDeal.com has daily updated coupons that work at {state_name} Great Clips locations. Filter by {state_code} to see deals in your area."
+                    "text": "Yes! GreatClipsDeal.com checks for new coupons several times a day and lists coupons that work at {state_name} Great Clips locations. Filter by {state_code} to see deals in your area."
                 }}
             }}
         ]
@@ -494,7 +494,7 @@ def get_how_to_page_schema():
             {{
                 "@type": "HowToStep",
                 "name": "Visit GreatClipsDeal.com",
-                "text": "Go to greatclipsdeal.com to browse all available Great Clips coupons. The site is updated daily with fresh deals from official Great Clips ads.",
+                "text": "Go to greatclipsdeal.com to browse all available Great Clips coupons. The site checks official Great Clips ads for fresh deals several times a day.",
                 "url": "https://greatclipsdeal.com/",
                 "position": 1
             }},
