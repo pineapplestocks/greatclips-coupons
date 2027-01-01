@@ -12,11 +12,13 @@ from datetime import datetime
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 
 import national_offer  # noqa: E402
+import historical_coupon_prices  # noqa: E402
 
 # Current date for freshness signals
 CURRENT_DATE = datetime.now().strftime("%Y-%m-%d")
 CURRENT_YEAR = datetime.now().strftime("%Y")
 CURRENT_MONTH = datetime.now().strftime("%B")
+HISTORICAL_COUPON_SENTENCE = historical_coupon_prices.load()["sentence"]
 SITE_URL = "https://greatclipsdeal.com"
 SITE_ROOT = f"{SITE_URL}/"
 # The live coupon floor, so the state-page schema below quotes a price that is
@@ -564,7 +566,7 @@ def get_prices_page_schema():
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Great Clips Prices {CURRENT_YEAR} - Haircut Costs & Coupon Savings",
-        "description": "Current Great Clips haircut prices for adults, seniors, and kids. Compare regular prices vs coupon prices and save up to $10.",
+        "description": "Great Clips haircut prices for adults, seniors, and kids vary by salon. {HISTORICAL_COUPON_SENTENCE}",
         "url": "https://greatclipsdeal.com/prices",
         "dateModified": "{CURRENT_DATE}"
     }}
@@ -594,7 +596,7 @@ def get_prices_page_schema():
                 "name": "How much does a Great Clips haircut cost?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Great Clips adult haircuts cost $15-19, senior haircuts (65+) cost $13-17, and kids haircuts cost $13-16. Prices vary by location. With coupons from greatclipsdeal.com, you can pay as little as $5.99."
+                    "text": "Great Clips adult, senior and kids haircut prices vary by salon. {HISTORICAL_COUPON_SENTENCE}",
                 }}
             }},
             {{
@@ -602,7 +604,7 @@ def get_prices_page_schema():
                 "name": "Does Great Clips have senior discounts?",
                 "acceptedAnswer": {{
                     "@type": "Answer",
-                    "text": "Yes! Great Clips offers senior discounts for customers 65 and older. Senior haircuts are typically $2-3 less than adult prices. This can sometimes be combined with coupons."
+                    "text": "Ask your Great Clips salon about senior discounts and whether they can be combined with coupons."
                 }}
             }},
             {{

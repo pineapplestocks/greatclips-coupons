@@ -137,9 +137,29 @@ def build(now: datetime | None = None) -> tuple[str, dict]:
                     </div>
                 </section>""")
 
+    included = {id(c) for c in national + us_fixed + us_off_local}
+    other = [c for c in coupons if id(c) not in included]
+    if other:
+        other_cards = []
+        for c in other:
+            off = national_offer.is_dollar_off(c)
+            label = national_offer.deal_label(c)
+            where = ", ".join(str(c.get(k) or "").strip() for k in ("location_name", "city", "state", "country")
+                              if str(c.get(k) or "").strip())
+            other_cards.append(card(
+                c, label.upper() + (" (DISCOUNT)" if off else ""),
+                esc(where or "Check the coupon for participating locations"),
+                "DISCOUNT" if off else "LIVE",
+            ))
+        state_sections.append(
+            '<section class="mb-8" id="other-offers"><h3 class="text-xl font-bold text-slate-900 mb-3">'
+            f'Other live offers &middot; {len(other)}</h3><div class="space-y-4">'
+            + "".join(other_cards) + "</div></section>"
+        )
+
     prices = sorted(c["price_value"] for c in us_fixed)
     low = f"${prices[0]:.2f}" if prices else None
-    total = len(us_fixed) + len(us_off_local) + len(national)
+    total = len(us_fixed) + len(us_off_local) + len(national) + len(other)
     nat_label = national_offer.deal_label(national[0]) if national else ""
 
     desc = (f"All {total} live Great Clips coupons for {period}, grouped by state"

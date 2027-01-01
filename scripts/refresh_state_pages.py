@@ -18,7 +18,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -364,6 +364,78 @@ def fix_texas_claims(text: str, name: str, code: str, low: float | None) -> str:
     return text
 
 
+def state_title(name: str, fixed: list[dict], year: int) -> str:
+    """Name the city of the lowest live coupon instead of implying a statewide price."""
+    prefix = f"Great Clips Coupons {name} {year} - "
+    if not fixed:
+        return prefix + "Live Coupons and Participating Salons"
+    c = fixed[0]
+    city = html.unescape(str(c.get("city") or "").strip())
+    place = f" in {city}" if city else " at a participating salon"
+    price = "$%.2f" % _fixed(c)
+    title = prefix + "Live Coupons, Lowest " + price + place
+    return html.escape(title, quote=True).replace('&#x27;', '&#39;')
+
+
+def fix_lowest_stats(text: str, code: str, low: float | None) -> str:
+    """Keep the tracked-data block's 'lowest live' card in sync with the live board."""
+    start = text.find("<!-- Tracked Data -->")
+    if start == -1:
+        return text
+    head_end = text.find("</div>", start)
+    grid = re.compile(r'<div class="grid md:grid-cols-[23] gap-6 mb-6">').search(text, start)
+    if not grid or grid.start() - start > 1000:
+        return text
+    end = text.find('<p class="text-slate-600">These figures come from', grid.end())
+    if end == -1:
+        return text
+    section = text[grid.end():end]
+    card = re.compile(
+        r'\s*<div class="rounded-xl border border-slate-200 p-5 text-center">'
+        r'<div class="text-3xl font-bold text-purple-600">[^<]*</div>'
+        r'<p class="text-slate-600">lowest live ' + re.escape(code) + r' price</p></div>'
+    )
+    existing = card.search(section)
+    if low is None:
+        new_section = card.sub("", section)
+    else:
+        new_card = (
+            '<div class="rounded-xl border border-slate-200 p-5 text-center">'
+            '<div class="text-3xl font-bold text-purple-600">$%.2f</div>'
+            '<p class="text-slate-600">lowest live %s price</p></div>'
+        ) % (low, code)
+        if existing:
+            new_section = section[:existing.start()] + "\n                " + new_card + section[existing.end():]
+        else:
+            median = re.search(
+                r'<p class="text-slate-600">median coupon price in ' + re.escape(code) + r'</p>\s*</div>',
+                section,
+            )
+            if not median:
+                return text
+            new_section = section[:median.end()] + "\n                " + new_card + section[median.end():]
+    cols = "3" if low is not None else "2"
+    new_grid = f'<div class="grid md:grid-cols-{cols} gap-6 mb-6">'
+    return text[:grid.start()] + new_grid + new_section + text[end:]
+
+
+def fix_state_titles(text: str, name: str, code: str, fixed: list[dict], year: int) -> str:
+    from inject_local_links import remove_national_body
+    title = state_title(name, fixed, year)
+    text = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title}</title>", text, count=1, flags=re.S)
+    text = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), text, count=1)
+    text = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + title + m.group(2), text, count=1)
+    low = _fixed(fixed[0]) if fixed else None
+    text = fix_lowest_stats(text, code, low)
+    now = datetime.now()
+    month = now.strftime("%B")
+    text = re.sub(
+        r'("name":\s*"Great Clips Coupons in ' + re.escape(name) + r' - )[A-Z][a-z]+ 20\d\d(")',
+        lambda m: m.group(1) + f"{month} {year}" + m.group(2), text,
+    )
+    return remove_national_body(text)
+
+
 def refresh(today: date | None = None, check: bool = False) -> int:
     board = load_board(today)
     counts = salon_counts()
@@ -383,6 +455,7 @@ def refresh(today: date | None = None, check: bool = False) -> int:
         text = fix_itemlist(text, name, fixed)
         text = fix_texas_claims(text, name, code, low)
         text = clean_prose(text, name, fixed)
+        text = fix_state_titles(text, name, code, fixed, (today or datetime.now()).year)
         if 'id="couponGrid"' not in text:
             block = live_list_html(name, code, fixed, board)
             if STATE_LIST_START in text:
@@ -416,7 +489,10 @@ def refresh_city_and_source_prose(board: list[dict], check: bool = False) -> int
         if not path.is_file():
             continue
         orig = path.read_text(encoding="utf-8")
-        text = clean_prose(orig, name, state_fixed(board, code))
+        fixed = state_fixed(board, code)
+        text = clean_prose(orig, name, fixed)
+        if path.parent == ROOT / "pages":
+            text = fix_state_titles(text, name, code, fixed, datetime.now().year)
         if text != orig:
             changed += 1
             if not check:
