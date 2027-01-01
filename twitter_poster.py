@@ -15,7 +15,10 @@ import os
 import random
 import re
 import tempfile
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
+
+from scrape_freshness import stale_reason
 from pathlib import Path
 from typing import Any
 
@@ -148,10 +151,34 @@ def is_universal(coupon: dict[str, Any]) -> bool:
     return state in {"US", "AREA"} or market == "US" or "participating us" in note or "all us" in location
 
 
+def phoenix_today() -> date:
+    return datetime.now(ZoneInfo("America/Phoenix")).date()
+
+
 def is_current(coupon: dict[str, Any], today: date | None = None) -> bool:
-    today = today or date.today()
-    expiration = parse_date(coupon.get("expiration"))
-    return expiration is None or expiration >= today
+    today = today or phoenix_today()
+    raw = str(coupon.get("expiration") or "").strip()
+    if not raw or raw.upper() == "N/A":
+        return True
+    expiration = parse_date(raw)
+    # Don't promote an offer whose expiration date cannot be understood.
+    return expiration is not None and expiration >= today
+
+
+def current_data_stale_reason(now: datetime | None = None) -> str | None:
+    """Both the source data and the published feed must be fresh before posting."""
+    now = now or datetime.now(timezone.utc)
+    for path in (COUPONS_FILE, ROOT_DIR / "docs" / "data" / "coupons.json"):
+        try:
+            data = load_json(path, {})
+            value = data.get("scraped_at") if isinstance(data, dict) else None
+            reason = stale_reason(value, now)
+        except (OSError, ValueError):
+            reason = "could not be read"
+        if reason:
+            location = path.relative_to(ROOT_DIR) if path.is_relative_to(ROOT_DIR) else path
+            return f"{location}: {reason}"
+    return None
 
 
 def location_text(coupon: dict[str, Any]) -> str:
@@ -510,6 +537,11 @@ def main() -> int:
     args = parse_args()
     max_posts = max(1, args.max_posts)
 
+    reason = current_data_stale_reason()
+    if reason:
+        print(f"Skipping posting because coupon data is stale: {reason}")
+        return 0
+
     coupons = load_coupons()
     posted_data = load_posted()
     to_post = select_coupons(coupons, posted_data, max_posts)
@@ -536,6 +568,14 @@ def main() -> int:
             raise RuntimeError(f"Unsupported provider: {provider}")
 
     for index, coupon in enumerate(to_post, start=1):
+        # Recheck immediately before each post in case the data or coupon aged.
+        reason = current_data_stale_reason()
+        if reason:
+            print(f"Stopping posting because coupon data is stale: {reason}")
+            break
+        if not is_current(coupon):
+            print(f"Skipping expired coupon: {coupon_key(coupon)}")
+            continue
         text = create_tweet_text(coupon, args.website_url)
         print(f"\n[{index}/{len(to_post)}] {coupon.get('price', 'Deal')} - {location_text(coupon)}")
         print(text)

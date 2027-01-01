@@ -591,10 +591,38 @@ def parse_expiration_date(coupon):
     expiration = coupon.get("expiration")
     if not expiration or expiration == "N/A":
         return None
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(str(expiration).strip(), fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def historical_duration_sentence():
+    """Describe the data study's computed median lifespan, if it is available."""
     try:
-        return datetime.strptime(expiration, "%m/%d/%Y")
-    except ValueError:
-        return None
+        path = Path(SCRIPT_DIR) / "data" / "state_history_stats.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        b = data["benchmark"]["fixed_only"]
+        days = b.get("median_life_days")
+        sample = b.get("life_sample")
+        start, end = data["period"].split(" to ")
+        fmt = lambda s: datetime.strptime(s, "%Y-%m-%d").strftime("%b %Y")
+        if isinstance(days, bool) or not isinstance(days, (int, float)) or days <= 0:
+            return ""
+        if not isinstance(sample, int) or sample <= 0:
+            return ""
+        label = f"{days:g}"
+        unit = "day" if days == 1 else "days"
+        return (
+            f" For {sample:,} fixed-price coupons we tracked from {fmt(start)} to {fmt(end)}, "
+            f"the median time from first seeing a coupon to its expiration was {label} {unit} "
+            f'(<a href="/blog/great-clips-coupon-prices-data-study" class="text-purple-600 hover:underline">'
+            "our data study</a>)."
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ""
 
 
 def compute_deal_stats(coupons, scraped_dt):
@@ -682,13 +710,24 @@ def compute_deal_stats(coupons, scraped_dt):
             by_state.setdefault(code, 0)
             by_state[code] += 1
     stats["state_codes"] = sorted(by_state)
-    stats["top_states"] = sorted(by_state.items(), key=lambda kv: -kv[1])[:3]
+    # List every state, with a stable order when counts are tied.
+    stats["top_states"] = sorted(by_state.items(), key=lambda kv: (-kv[1], kv[0]))
     stats["has_canada"] = any(code.upper() in CANADIAN_PROVINCES for code in by_state)
 
-    week_out = scraped_dt + timedelta(days=7)
-    for coupon in regular:
+    # Expiration is a calendar date, valid through that whole day. Count each
+    # distinct offer once, including nationwide and regional offers.
+    start_day = scraped_dt.date()
+    end_day = start_day + timedelta(days=7)
+    seen_offers = set()
+    for index, coupon in enumerate(coupons):
+        if coupon.get("from_market"):
+            continue
+        key = coupon.get("url") or coupon.get("coupon_code") or index
+        if key in seen_offers:
+            continue
+        seen_offers.add(key)
         expires = parse_expiration_date(coupon)
-        if expires and scraped_dt.replace(tzinfo=None) <= expires <= week_out.replace(tzinfo=None):
+        if expires and start_day <= expires.date() <= end_day:
             stats["expiring_week_count"] += 1
 
     scan_day = scraped_dt.strftime("%Y-%m-%d")
@@ -733,6 +772,19 @@ def coverage_noun(stats):
     return "states and provinces" if stats["has_canada"] else "states"
 
 
+def location_noun(stats):
+    if len(stats["state_codes"]) == 1:
+        return "province" if stats["has_canada"] else "state"
+    return coverage_noun(stats)
+
+
+def coupons_count_phrase(count, singular, plural, active_count=None):
+    if count == 1 and active_count == 1:
+        return f"Today's only coupon {singular}"
+    verb = singular if count == 1 else plural
+    return f"{count} of today's coupons {verb}"
+
+
 def render_stats_strip(stats, formatted_date):
     if not stats["priced_count"] and not stats["national"]:
         return ""
@@ -757,7 +809,7 @@ def render_stats_strip(stats, formatted_date):
     if stats["national"]:
         reach_phrase = (
             f"one of them valid at participating salons in all 50 states and the rest "
-            f"concentrated in {local_states} {coverage_noun(stats)}"
+            f"concentrated in {local_states} {location_noun(stats)}"
             if local_states
             else "valid at participating salons in all 50 states"
         )
@@ -765,7 +817,7 @@ def render_stats_strip(stats, formatted_date):
         reach_phrase = f"across {local_states} {coverage_noun(stats)}"
 
     tiles = [
-        (str(stats["active_count"]), "active coupons"),
+        (str(stats["active_count"]), "active coupon" if stats["active_count"] == 1 else "active coupons"),
         (coverage_value, coverage_label),
         (format_price(stats["best_price"]), "lowest price today"),
         (format_price(stats["median_price"]), "typical local price"),
@@ -790,7 +842,7 @@ def render_stats_strip(stats, formatted_date):
                         <p class="text-slate-600 text-sm md:text-base leading-relaxed">
                             Several times a day our system scans Great Clips' official Facebook advertising and indexes each live
                             coupon it finds — as of {escape_html(formatted_date)}, that's
-                            <strong>{stats["active_count"]} active offers</strong>, {escape_html(reach_phrase)}.
+                            <strong>{stats["active_count"]} active {"offer" if stats["active_count"] == 1 else "offers"}</strong>, {escape_html(reach_phrase)}.
                             The cheapest haircut on the board right now is
                             <strong>{escape_html(format_price(stats["best_price"]))}</strong>{escape_html(cheapest_where)}.
                             Every card links straight to the official offer page on offers.greatclips.com — no codes to type and
@@ -807,6 +859,7 @@ def render_deal_report(stats, scraped_dt):
         return ""
 
     report_date = scraped_dt.strftime("%B %d, %Y").replace(" 0", " ")
+    duration_sentence = historical_duration_sentence()
     cheapest = stats["cheapest"]
     cheapest_place = format_city_state(cheapest) if cheapest else ""
     cheapest_location = (cheapest.get("location_name") or "").strip() if cheapest else ""
@@ -872,18 +925,22 @@ def render_deal_report(stats, scraped_dt):
         runners = ", ".join(
             f"{state_display_name(code)} ({count})" for code, count in top_states[1:]
         )
-        coverage_sentence = f"{leader_name} leads the board with {leader_count} active coupons"
+        coupon_noun = "coupon" if leader_count == 1 else "coupons"
         if runners:
-            coverage_sentence += f", followed by {runners}"
+            coverage_sentence = f"{leader_name} leads the board with {leader_count} active {coupon_noun}, followed by {runners}"
+        else:
+            coverage_sentence = f"{leader_name} is the only {'province' if leader_code.upper() in CANADIAN_PROVINCES else 'state'} on the board, with {leader_count} active {coupon_noun}"
         coverage_sentence += "."
     else:
         coverage_sentence = ""
 
     expiring = stats["expiring_week_count"]
     if expiring:
+        phrase = coupons_count_phrase(expiring, "expires", "expire", stats["active_count"])
+        advice = "If it matches your salon" if expiring == 1 else "If one of them matches your salon"
         expiring_sentence = (
-            f"<strong>{expiring} of today's coupons expire within the next seven days.</strong> "
-            "If one of them matches your salon, plan your visit this week — once a franchise promotion "
+            f"<strong>{phrase} within the next seven days.</strong> "
+            f"{advice}, plan your visit this week — once a franchise promotion "
             "ends, there is no guarantee the next one will match the price."
         )
     else:
@@ -891,16 +948,19 @@ def render_deal_report(stats, scraped_dt):
             "None of today's coupons expire in the next seven days, so you have some breathing room "
             "to plan your visit."
         )
+    under_10 = stats["under_10_count"]
+    under_10_sentence = coupons_count_phrase(under_10, "gets", "get", stats["active_count"]) + " you a haircut for under $10."
 
     area_count = stats["area_count"]
     loc_count = stats["location_count"]
     loc_noun = "salon" if loc_count == 1 else "salons"
     if area_count > 0:
         area_noun = "regional offer" if area_count == 1 else "regional offers"
+        valid_word = "valid at" if area_count == 1 else "valid between them at"
         lead_sentence = (
-            f"Our latest scan indexed {area_count} {area_noun}, valid between them at "
+            f"Our latest scan indexed {area_count} {area_noun}, {valid_word} "
             f'<strong class="text-slate-900">{loc_count} {loc_noun}</strong> across '
-            f"{len(stats['state_codes'])} {coverage_noun(stats)}{escape_html(national_clause)}."
+            f"{len(stats['state_codes'])} {location_noun(stats)}{escape_html(national_clause)}."
         )
         fallback_phrase = "fall back to the best regional offer above"
     elif loc_count > 0:
@@ -908,7 +968,7 @@ def render_deal_report(stats, scraped_dt):
         lead_sentence = (
             f"Our latest scan indexed "
             f'<strong class="text-slate-900">{loc_count} {offer_noun}</strong> across '
-            f"{len(stats['state_codes'])} {coverage_noun(stats)}{escape_html(national_clause)}."
+            f"{len(stats['state_codes'])} {location_noun(stats)}{escape_html(national_clause)}."
         )
         fallback_phrase = "check the nationwide offer above" if stats["national"] else "check back after our next scan"
     else:
@@ -939,7 +999,7 @@ def render_deal_report(stats, scraped_dt):
                                 {escape_html(cheapest_sentence)} The typical (median) local coupon today is
                                 <strong class="text-slate-900">{escape_html(format_price(stats["median_price"]))}</strong>, with prices running as high as
                                 {escape_html(format_price(stats["max_price"]))} in higher-cost metro areas —
-                                {stats["under_10_count"]} of today's coupons get you a haircut for under $10.
+                                {under_10_sentence}
                             </p>
                             <p>
                                 {escape_html(coverage_sentence)} That distribution isn't random: Great Clips coupons are funded by
@@ -949,12 +1009,11 @@ def render_deal_report(stats, scraped_dt):
                                 today, check the <a href="/states" class="text-purple-600 hover:underline font-medium">state directory</a> or {fallback_phrase}.
                             </p>
                             <p>
-                                {expiring_sentence} In our experience tracking these promotions, most franchise offers run for roughly two weeks
-                                from the day they first appear, and the lowest-priced offers tend to be replaced quickly.
+                                {expiring_sentence}{duration_sentence}
                             </p>
                             <p class="text-sm text-slate-500 border-t border-slate-100 pt-4">
                                 <strong class="text-slate-600">Methodology:</strong> every figure above is computed from our live dataset —
-                                {stats["verified_today"]} offers were re-verified on {escape_html(verified_label)}.
+                                {stats["verified_today"]} {"offer was" if stats["verified_today"] == 1 else "offers were"} re-verified on {escape_html(verified_label)}.
                                 Coupons are collected exclusively from Great Clips' official Facebook advertising and link directly to
                                 offers.greatclips.com. We don't create, modify, or exaggerate offers.
                                 Full process: <a href="/how-we-verify-coupons" class="text-purple-700 underline hover:text-purple-900">how we verify coupons</a> ·
@@ -1419,7 +1478,7 @@ def build_static_app_html(coupons, scraped_at):
                             <div class="space-y-4 text-sm">
                                 <div>
                                     <h4 class="font-medium text-white">How do I use a Great Clips coupon?</h4>
-                                    <p class="text-slate-400">Click "Get Coupon" and enter your email. Open the offer link in your inbox. Show it to the stylist before your haircut, either on your phone or printed. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
+                                    <p class="text-slate-400">Click "Get Coupon" to open the official Great Clips offer page. Save or print the coupon and show it to the stylist before your haircut. <a href="/how-to-use" class="text-purple-300 underline hover:text-white">See full guide</a>.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Are these Great Clips coupons legitimate?</h4>
@@ -1427,7 +1486,7 @@ def build_static_app_html(coupons, scraped_at):
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">How often are coupons updated?</h4>
-                                    <p class="text-slate-400">We automatically scan for new Great Clips coupons every day and update this page with the latest deals.</p>
+                                    <p class="text-slate-400">We automatically scan for new Great Clips coupons several times a day and update this page with the latest deals.</p>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-white">Can I use multiple Great Clips coupons?</h4>
@@ -1438,7 +1497,7 @@ def build_static_app_html(coupons, scraped_at):
                         </div>
 
                         <div class="border-t border-slate-800 pt-6 text-center">
-                            <p class="mb-2">Coupons sourced from public Facebook ads • Updated daily</p>
+                            <p class="mb-2">Coupons sourced from public Facebook ads • Checked several times a day</p>
                             <p class="text-sm text-slate-500">© 2025-2026 GreatClipsDeal.com. Not affiliated with Great Clips Inc.</p>
                         </div>
                     </div>
@@ -1552,7 +1611,7 @@ def generate_website():
     })
     item_list_body = (
         f'"name": "Great Clips Coupons - {homepage_period}",\n'
-        f'        "description": "Current Great Clips haircut coupons updated daily",\n'
+        f'        "description": "Current Great Clips haircut coupons checked several times a day",\n'
         f'        "numberOfItems": {len(item_list_elements)},\n'
         f'        "itemListOrder": "https://schema.org/ItemListOrderDescending",\n'
         f'        "itemListElement": {json.dumps(item_list_elements, indent=12)}'
