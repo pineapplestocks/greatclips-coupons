@@ -704,8 +704,9 @@ def main():
     for slug, data in STATES.items():
         filepath = f'pages/{slug}.html'
         with open(filepath, 'w', encoding='utf-8') as f:
-            from refresh_state_pages import clean_prose, load_board, state_fixed
-            f.write(clean_prose(generate_state_page(slug, data), data['name'], state_fixed(load_board(), data['code'])))
+            from refresh_state_pages import clean_prose, load_board, state_fixed, fix_state_titles
+            state_offers = state_fixed(load_board(), data['code'])
+            f.write(fix_state_titles(clean_prose(generate_state_page(slug, data), data['name'], state_offers), data['name'], data['code'], state_offers, datetime.now().year))
         print(f"  Created: {filepath}")
     
     print("\nGenerating City Pages...")

@@ -7,6 +7,9 @@ Targets major US metros for local SEO.
 import sys
 from pathlib import Path
 
+from datetime import datetime as _datetime
+CURRENT_YEAR = _datetime.now().year
+
 SITE_URL = "https://greatclipsdeal.com"
 OUTPUT_DIR = "docs/cities"
 
@@ -186,7 +189,7 @@ def generate_city_page(city):
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3200720519944493" crossorigin="anonymous"></script>
     
-    <title>Great Clips Coupons {name} {state_abbr} - Local Haircut Deals (2026)</title>
+    <title>Great Clips Coupons {name} {state_abbr} - Local Haircut Deals ({CURRENT_YEAR})</title>
     <meta name="description" content="Find Great Clips coupons in {name}, {state}. Current haircut coupons at {locations} {name} area locations. Daily updated {name} coupon codes.">
     <meta name="keywords" content="Great Clips {name}, Great Clips coupons {name}, Great Clips {name} {state_abbr}, haircut coupons {name}, cheap haircuts {name}">
     <meta name="robots" content="noindex, follow">

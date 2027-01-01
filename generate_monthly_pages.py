@@ -463,7 +463,7 @@ def generate_monthly_page(month, year, data=None, now=None):
         <!-- CTA Section -->
         <section class="bg-white rounded-2xl shadow-lg p-8 mb-10 text-center">
             <h2 class="text-2xl font-bold text-slate-900 mb-4">
-                {month_name} {year} Great Clips Coupons
+                Which {month_name} coupons work where you live
             </h2>
             <p class="text-slate-600 mb-6 max-w-2xl mx-auto">
                 We check for new Great Clips deals several times a day.
@@ -573,7 +573,7 @@ def generate_monthly_page(month, year, data=None, now=None):
             <div class="space-y-6">
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">Are {month_name} {year} Great Clips coupons still valid?</h3>
-                    <p class="text-slate-600">Yes! We update our coupon database several times a day. All coupons shown on our site are currently active and sourced from official Great Clips Facebook ads.</p>
+                    <p class="text-slate-600">Yes! We update our coupon database several times a day. All coupons shown on our site are currently active and sourced from official Great Clips Facebook ads and checked on offers.greatclips.com.</p>
                 </div>
                 <div>
                     <h3 class="font-semibold text-slate-900 mb-2">What's the best Great Clips deal in {month_name} {year}?</h3>

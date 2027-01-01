@@ -93,28 +93,71 @@ def remove_published_template() -> bool:
     return False
 
 
+PROTECTED_STUDY = {
+    "blog/great-clips-coupon-prices-data-study.html",
+    "blog/great-clips-coupon-prices-data-study/index.html",
+}
+
+
 def fix_copyright_years() -> int:
-    """Footer copyright starting 2024 -> 2025-<current year> on every published page."""
+    """Set footer copyrights to 2025-<current year> on every published page."""
     import re
     from datetime import datetime
     year = datetime.now().year
-    pat = re.compile(r"((?:©|&copy;)\s*)2024(\s*[-–]\s*)\d{4}")
+    pat = re.compile(
+        r"((?:©|&copy;|&#169;)\s*)(?:(?:2024|2025)\s*[-–]\s*)?20\d\d(?=\s*GreatClipsDeal)"
+    )
     changed = 0
+    targets = []
     for base in (DOCS, ROOT / "pages"):
-        if not base.exists():
-            continue
-        for path in base.rglob("*.html"):
-            text = path.read_text(encoding="utf-8")
-            new = pat.sub(lambda m: f"{m.group(1)}2025{m.group(2)}{year}", text)
-            rel = path.relative_to(base)
-            if re.fullmatch(r"\d+-\d+-coupon(?:\.html|/index\.html)", rel.as_posix()):
-                new = re.sub(
-                    r"((?:©|&copy;)\s*)(?:2025\s*[-–]\s*)?20\d\d(?=\s)",
-                    lambda m: f"{m.group(1)}2025-{year}", new,
-                )
-            if new != text:
-                path.write_text(new, encoding="utf-8")
-                changed += 1
+        if base.exists():
+            targets += [p for p in base.rglob("*.html")
+                        if p.relative_to(base).as_posix() not in PROTECTED_STUDY]
+    if (ROOT / "template.html").is_file():
+        targets.append(ROOT / "template.html")
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        new = pat.sub(lambda m: f"{m.group(1)}2025-{year}", text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def fix_social_images(text: str) -> str:
+    """Use our own logo instead of hotlinking Great Clips promotional images."""
+    import re
+    meta = re.compile(
+        r'<meta\b[^>]*\b(?:property|name)\s*=\s*["\'](?:og:image(?::url|:secure_url)?|twitter:image(?::src)?)["\'][^>]*>',
+        re.I,
+    )
+    def replace(m):
+        tag = m.group(0)
+        if re.search(r'rackcdn\.com|greatclips\.com|sparkfly\.|promotion_images', tag, re.I):
+            return re.sub(
+                r'(\bcontent\s*=\s*)(["\']).*?\2',
+                lambda c: c.group(1) + c.group(2) + "https://greatclipsdeal.com/logo.png" + c.group(2),
+                tag, flags=re.I | re.S,
+            )
+        return tag
+    return meta.sub(replace, text)
+
+
+def fix_all_social_images() -> int:
+    changed = 0
+    targets = []
+    for base in (DOCS, ROOT / "pages"):
+        if base.exists():
+            targets += [p for p in base.rglob("*.html")
+                        if p.relative_to(base).as_posix() not in PROTECTED_STUDY]
+    if (ROOT / "template.html").is_file():
+        targets.append(ROOT / "template.html")
+    for path in targets:
+        text = path.read_text(encoding="utf-8")
+        new = fix_social_images(text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed += 1
     return changed
 
 
@@ -130,6 +173,8 @@ def main() -> None:
     if repointed:
         print(f"Repointed /icon-512.png -> /logo.png in {repointed} file(s)")
 
+    images = fix_all_social_images()
+    print(f"Social images replaced with site logo on {images} pages")
     synced = sync_directory_duplicates()
     if synced:
         print(f"Synced {synced} directory duplicate(s) with their .html source")

@@ -91,12 +91,23 @@ def splice(html_text: str, block: str) -> tuple[str, bool]:
 # whatever produced them, and re-runs on every scrape so the price cannot drift.
 
 
+NATIONAL_BODY_RE = re.compile(
+    r'\s*<p class="text-slate-700 mb-4">\s*A <strong>.*?</strong> from Great Clips is currently running.*?</p>',
+    re.S,
+)
+
+
+def remove_national_body(text: str) -> str:
+    return NATIONAL_BODY_RE.sub("", text)
+
+
 def national_block(
     offer: dict,
     place: str,
     canonical: str,
     salon_count: int,
     reach: str,
+    omit_body: bool = False,
 ) -> str:
     """Visible nationwide-offer section plus its schema.org Offer.
 
@@ -164,6 +175,9 @@ def national_block(
         <script type="application/ld+json">
 {json.dumps(offer_node, indent=8)}
         </script>"""
+    # On state pages the FAQ immediately below repeats this paragraph.
+    if omit_body:
+        inner = remove_national_body(inner)
     return f"{NAT_START}\n{inner}\n        {NAT_END}"
 
 
@@ -528,6 +542,7 @@ def inject_state_pages(
                 f"https://greatclipsdeal.com/{slug}",
                 state_salons,
                 state_name,
+                omit_body=True,
             )
             if offer
             else None
@@ -807,6 +822,11 @@ def refresh_stale_months(cities: dict, check: bool) -> tuple[int, int]:
     targets = [DOCS / f"{c['state_name'].lower().replace(' ', '-')}.html"
                for c in cities.values()]
     targets += [DOCS / name for name in EVERGREEN_WITH_MONTH]
+    targets += sorted((DOCS / "cities").glob("*.html"))
+    source_pages = REPO_ROOT / "pages"
+    if source_pages.exists():
+        targets += sorted((source_pages / "cities").glob("*.html"))
+        targets += [source_pages / name for name in EVERGREEN_WITH_MONTH]
 
     scanned = updated = 0
     seen = set()
@@ -821,6 +841,25 @@ def refresh_stale_months(cities: dict, check: bool) -> tuple[int, int]:
             return MONTH_TOKEN_RE.sub(current, match.group(0))
 
         text = original
+        def fix_title_year(match: re.Match) -> str:
+            value = MONTH_TOKEN_RE.sub(current, match.group(0))
+            if path.parent.name == "cities" or path.name in EVERGREEN_WITH_MONTH:
+                value = re.sub(r"\b20(?:2[4-9])\b",
+                               lambda m: str(now.year) if int(m.group(0)) < now.year else m.group(0),
+                               value)
+            return value
+
+        text = original
+        for pattern in (r"<title>.*?</title>", r'<meta property="og:title" content="[^"]*"',
+                        r'<meta name="twitter:title" content="[^"]*"'):
+            text = re.sub(pattern, fix_title_year, text, flags=re.S)
+
+        if path.parent.name == "cities":
+            text = re.sub(
+                r'("name":\s*"Great Clips Coupons in [^"\n]+ - )[A-Z][a-z]+ 20\d\d(")',
+                lambda m: m.group(1) + current + m.group(2), text,
+            )
+
         for pattern in (
             r"<title>.*?</title>",
             r'<meta name="description" content="[^"]*"',
